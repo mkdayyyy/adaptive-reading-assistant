@@ -1,0 +1,422 @@
+import * as pdfjs from '/vendor/pdfjs/pdf.mjs';
+import { bboxToViewportRect } from '/shared/coordinates.mjs';
+
+pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.mjs';
+
+const $ = (id) => document.getElementById(id);
+const state = {
+  document: null,
+  metadata: null,
+  pdf: null,
+  page: 1,
+  zoom: 1,
+  focusSource: null,
+  selectedSource: null,
+  answer: null,
+  history: [],
+  suggestion: null,
+  ready: false,
+  asking: false,
+  feedbackBusy: false,
+};
+let renderVersion = 0;
+let renderTask = null;
+let renderQueue = Promise.resolve();
+let resizeTimer;
+let lastStageWidth = 0;
+let retryAction = initialize;
+
+async function api(path, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(`/api/v1${path}`, {
+      ...options,
+      headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
+      signal: controller.signal,
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error?.message || `Yêu cầu không thành công (${response.status}).`);
+    return body;
+  } catch (error) {
+    if (error.name === 'AbortError') throw new Error('Kết nối mất quá nhiều thời gian. Hãy thử lại.');
+    if (error instanceof TypeError) throw new Error('Không kết nối được API. Kiểm tra backend rồi thử lại.');
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function setStatus(message = '', isError = false, retry = null) {
+  $('global-status').hidden = !message;
+  $('global-status').classList.toggle('error', isError);
+  $('global-status-text').textContent = message;
+  $('retry-button').hidden = !retry;
+  if (retry) retryAction = retry;
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function sourceName(source) {
+  return source.section || `Đoạn nguồn ${source.id}`;
+}
+
+function refreshSourceList() {
+  const container = $('source-list');
+  container.replaceChildren();
+  for (const source of state.metadata.sources) {
+    const button = makeElement('button', 'source-link');
+    button.type = 'button';
+    button.dataset.sourceId = source.id;
+    button.classList.toggle('active', state.focusSource?.id === source.id);
+    button.setAttribute('aria-pressed', String(state.selectedSource?.id === source.id));
+    const copy = makeElement('span', 'source-copy');
+    copy.append(makeElement('strong', '', sourceName(source)), makeElement('small', '', `Trang ${source.page_number} · Đoạn có dẫn nguồn`));
+    button.append(makeElement('span', 'source-page', String(source.page_number).padStart(2, '0')), copy);
+    button.addEventListener('click', () => activateSource(source, true));
+    container.append(button);
+  }
+  $('source-count').textContent = String(state.metadata.sources.length).padStart(2, '0');
+}
+
+function refreshSelection() {
+  const source = state.selectedSource;
+  $('selected-passage').hidden = !source;
+  $('question-context').hidden = !source;
+  if (source) {
+    $('passage-location').textContent = `NGUỒN ĐÃ CHỌN · TRANG ${source.page_number}`;
+    $('passage-text').textContent = source.text;
+    $('question-context-text').textContent = `Đang hỏi về: ${sourceName(source)}`;
+  }
+  refreshSourceList();
+}
+
+function activateSource(source, selectForQuestion = false) {
+  state.focusSource = source;
+  if (selectForQuestion) {
+    state.selectedSource = source;
+    refreshSelection();
+  } else {
+    refreshSourceList();
+  }
+  if (state.page !== source.page_number) {
+    state.page = source.page_number;
+    queueRender(true);
+  } else {
+    drawOverlays();
+    scrollToSource(source);
+  }
+}
+
+function scrollToSource(source) {
+  const overlay = [...$('source-overlays').children].find((element) => element.dataset.sourceId === source.id);
+  if (!overlay) return;
+  const stage = $('pdf-stage');
+  const stageRect = stage.getBoundingClientRect();
+  const overlayRect = overlay.getBoundingClientRect();
+  if (overlayRect.top < stageRect.top + 20 || overlayRect.bottom > stageRect.bottom - 20) {
+    stage.scrollTop += overlayRect.top - stageRect.top - stage.clientHeight / 3;
+  }
+}
+
+let currentViewport = null;
+let currentPageHeight = null;
+
+function drawOverlays() {
+  const layer = $('source-overlays');
+  layer.replaceChildren();
+  if (!currentViewport || !state.metadata) return;
+  for (const source of state.metadata.sources.filter((item) => item.page_number === state.page)) {
+    const rect = bboxToViewportRect(source.bbox, currentPageHeight, currentViewport);
+    const button = makeElement('button', 'source-highlight');
+    button.type = 'button';
+    button.dataset.testid = 'source-highlight';
+    button.dataset.sourceId = source.id;
+    button.dataset.pageNumber = String(source.page_number);
+    button.classList.toggle('active', state.focusSource?.id === source.id);
+    button.setAttribute('aria-label', `Chọn nguồn: ${sourceName(source)}, trang ${source.page_number}`);
+    button.setAttribute('aria-pressed', String(state.selectedSource?.id === source.id));
+    button.title = `${sourceName(source)} · Bấm để hỏi về đoạn này`;
+    Object.assign(button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+    button.addEventListener('click', () => activateSource(source, true));
+    layer.append(button);
+  }
+}
+
+function updateReaderControls() {
+  $('page-number').textContent = String(state.page);
+  $('previous-page').disabled = !state.pdf || state.page <= 1;
+  $('next-page').disabled = !state.pdf || state.page >= state.pdf.numPages;
+  $('zoom-out').disabled = !state.pdf || state.zoom <= 0.75;
+  $('zoom-in').disabled = !state.pdf || state.zoom >= 2;
+  $('zoom-value').textContent = `${Math.round(state.zoom * 100)}%`;
+  $('pdf-canvas').setAttribute('aria-label', `Trang ${state.page} của tài liệu ${state.document?.title || 'PDF'}`);
+}
+
+function queueRender(scrollToFocusedSource = false) {
+  if (!state.pdf) return Promise.resolve();
+  const version = ++renderVersion;
+  renderTask?.cancel();
+  updateReaderControls();
+  renderQueue = renderQueue.catch(() => {}).then(async () => {
+    if (version !== renderVersion) return;
+    $('pdf-loading').hidden = false;
+    $('paper-shell').hidden = true;
+    currentViewport = null;
+    $('source-overlays').replaceChildren();
+    try {
+      const page = await state.pdf.getPage(state.page);
+      if (version !== renderVersion) return;
+      const stage = $('pdf-stage');
+      const stageStyle = getComputedStyle(stage);
+      const availableWidth = stage.clientWidth - parseFloat(stageStyle.paddingLeft) - parseFloat(stageStyle.paddingRight);
+      const originalViewport = page.getViewport({ scale: 1 });
+      const scale = (Math.max(150, availableWidth) / originalViewport.width) * state.zoom;
+      const viewport = page.getViewport({ scale });
+      const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+      const canvas = $('pdf-canvas');
+      canvas.width = Math.floor(viewport.width * outputScale);
+      canvas.height = Math.floor(viewport.height * outputScale);
+      canvas.style.width = `${viewport.width}px`;
+      canvas.style.height = `${viewport.height}px`;
+      $('paper-shell').style.width = `${viewport.width}px`;
+      $('paper-shell').style.height = `${viewport.height}px`;
+      const context = canvas.getContext('2d', { alpha: false });
+      renderTask = page.render({
+        canvasContext: context,
+        viewport,
+        transform: outputScale === 1 ? null : [outputScale, 0, 0, outputScale, 0, 0],
+        background: '#ffffff',
+      });
+      await renderTask.promise;
+      if (version !== renderVersion) return;
+      currentViewport = viewport;
+      const pageMetadata = state.metadata.pages.find((item) => item.page_number === state.page);
+      currentPageHeight = pageMetadata.height;
+      drawOverlays();
+      $('page-size').textContent = `${Math.round(pageMetadata.width)} × ${Math.round(pageMetadata.height)} pt`;
+      $('pdf-loading').hidden = true;
+      $('paper-shell').hidden = false;
+      if (scrollToFocusedSource && state.focusSource?.page_number === state.page) scrollToSource(state.focusSource);
+    } catch (error) {
+      if (error.name !== 'RenderingCancelledException' && version === renderVersion) {
+        $('pdf-loading').hidden = true;
+        setStatus(`Không hiển thị được trang PDF: ${error.message}`, true, () => queueRender());
+      }
+    } finally {
+      renderTask = null;
+    }
+  });
+  return renderQueue;
+}
+
+function renderHistory() {
+  $('history-section').hidden = !state.history.length;
+  $('history-count').textContent = `${state.history.length}`;
+  const container = $('history-list');
+  container.replaceChildren();
+  for (const answer of state.history.slice(0, 5)) {
+    const button = makeElement('button', 'history-item');
+    button.type = 'button';
+    button.title = answer.question;
+    button.append(makeElement('span', '', '↶'), makeElement('span', '', answer.question), makeElement('small', '', answer.level));
+    button.addEventListener('click', () => {
+      showAnswer(answer);
+      if (answer.citations.length) activateSource(answer.citations[0]);
+    });
+    container.append(button);
+  }
+}
+
+function showAnswer(answer) {
+  state.answer = answer;
+  state.suggestion = null;
+  $('answer-empty').hidden = true;
+  $('answer-card').hidden = false;
+  $('answer-level').textContent = answer.level;
+  $('answer-question').textContent = answer.question;
+  $('answer-text').textContent = answer.answer;
+  $('answer-text').classList.toggle('insufficient', answer.status === 'insufficient_evidence');
+  $('adaptation-prompt').hidden = true;
+  $('feedback-status').textContent = '';
+  $('feedback-area').hidden = answer.status !== 'answered';
+  for (const id of ['understood', 'not-understood']) {
+    $(id).setAttribute('aria-pressed', 'false');
+    $(id).disabled = false;
+  }
+  const container = $('citations');
+  container.replaceChildren();
+  if (answer.citations.length) container.append(makeElement('p', '', 'KIỂM CHỨNG TRONG TÀI LIỆU'));
+  answer.citations.forEach((source, index) => {
+    const button = makeElement('button', 'citation-button');
+    button.type = 'button';
+    button.dataset.testid = 'citation-button';
+    button.dataset.sourceId = source.id;
+    button.setAttribute('aria-label', `Xem nguồn ${index + 1}: ${sourceName(source)}, trang ${source.page_number}`);
+    const copy = makeElement('span', 'citation-copy');
+    copy.append(makeElement('strong', '', sourceName(source)), makeElement('small', '', `Trang ${source.page_number} · Xem đoạn được tô sáng`));
+    button.append(makeElement('span', 'citation-index', `[${index + 1}]`), copy, makeElement('span', '', '↗'));
+    button.addEventListener('click', () => activateSource(source));
+    container.append(button);
+  });
+}
+
+async function askQuestion(event) {
+  event.preventDefault();
+  if (!state.ready || state.asking) return;
+  const question = $('question').value.trim();
+  if (question.length < 3) {
+    setStatus('Hãy nhập câu hỏi có ít nhất 3 ký tự.', true);
+    $('question').focus();
+    return;
+  }
+  state.asking = true;
+  $('ask-button').disabled = true;
+  $('ask-form').setAttribute('aria-busy', 'true');
+  $('ask-button-text').textContent = 'Đang đọc lại tài liệu…';
+  setStatus();
+  try {
+    const request = { document_id: state.document.id, question, level: $('level').value };
+    if (state.selectedSource) request.source_id = state.selectedSource.id;
+    const answer = await api('/questions', { method: 'POST', body: JSON.stringify(request) });
+    showAnswer(answer);
+    state.history = [answer, ...state.history.filter((item) => item.id !== answer.id)];
+    renderHistory();
+    if (answer.citations.length) activateSource(answer.citations[0]);
+  } catch (error) {
+    setStatus(error.message, true, () => askQuestion({ preventDefault() {} }));
+  } finally {
+    state.asking = false;
+    $('ask-button').disabled = !state.ready;
+    $('ask-form').setAttribute('aria-busy', 'false');
+    $('ask-button-text').textContent = 'Giải thích giúp tôi';
+  }
+}
+
+async function sendFeedback(understood) {
+  if (!state.answer || state.feedbackBusy) return;
+  const answerId = state.answer.id;
+  state.feedbackBusy = true;
+  for (const id of ['understood', 'not-understood']) $(id).disabled = true;
+  $('feedback-status').textContent = 'Đang lưu phản hồi…';
+  try {
+    const response = await api(`/questions/${encodeURIComponent(answerId)}/feedback`, {
+      method: 'POST', body: JSON.stringify({ understood }),
+    });
+    if (state.answer?.id !== answerId) return;
+    $('understood').setAttribute('aria-pressed', String(understood));
+    $('not-understood').setAttribute('aria-pressed', String(!understood));
+    $('feedback-status').textContent = understood ? 'Đã ghi nhận. Cảm ơn bạn đã chia sẻ!' : 'Đã ghi nhận. Bạn có thể thử một cách giải thích rõ hơn.';
+    state.suggestion = response.suggested_level;
+    $('adaptation-prompt').hidden = !response.suggested_level || response.suggested_level === $('level').value;
+    if (!$('adaptation-prompt').hidden) {
+      $('adaptation-text').textContent = `Gợi ý chuyển từ ${response.current_level} sang ${response.suggested_level} cho câu hỏi tiếp theo. Bạn quyết định mức phù hợp với mình.`;
+      $('confirm-level').textContent = `Chuyển sang ${response.suggested_level}`;
+    }
+  } catch (error) {
+    if (state.answer?.id === answerId) $('feedback-status').textContent = `Chưa lưu được phản hồi: ${error.message}`;
+  } finally {
+    state.feedbackBusy = false;
+    if (state.answer?.id === answerId) for (const id of ['understood', 'not-understood']) $(id).disabled = false;
+  }
+}
+
+function updateLevelDescription() {
+  $('level-description').textContent = {
+    M1: 'Ngắn gọn, vào ý chính', M2: 'Có diễn giải và ví dụ', M3: 'Chia nhỏ theo từng bước',
+  }[$('level').value];
+}
+
+async function initialize() {
+  state.ready = false;
+  $('ask-button').disabled = true;
+  setStatus();
+  $('connection-text').textContent = 'Đang kết nối';
+  $('connection').classList.remove('error', 'connected');
+  try {
+    const [, documentResponse] = await Promise.all([api('/health'), api('/documents')]);
+    const sourceDocument = documentResponse.documents[0];
+    if (!sourceDocument) throw new Error('Chưa có tài liệu mẫu trong cơ sở dữ liệu.');
+    state.document = sourceDocument;
+    const [metadata, history] = await Promise.all([
+      api(`/documents/${encodeURIComponent(sourceDocument.id)}/sources`),
+      api(`/questions?document_id=${encodeURIComponent(sourceDocument.id)}`),
+    ]);
+    state.metadata = metadata;
+    state.history = history.questions;
+    $('document-title').textContent = sourceDocument.title;
+    $('document-description').textContent = `${sourceDocument.file_name} · ${sourceDocument.page_count} trang`;
+    $('document-hash').textContent = sourceDocument.sha256;
+    $('provenance-text').textContent = typeof sourceDocument.provenance === 'string' ? sourceDocument.provenance : JSON.stringify(sourceDocument.provenance);
+    $('open-pdf').href = sourceDocument.pdf_url;
+    refreshSourceList();
+    renderHistory();
+    if (state.pdf) await state.pdf.destroy();
+    state.pdf = await pdfjs.getDocument({ url: sourceDocument.pdf_url, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
+    state.page = Math.min(state.page, state.pdf.numPages);
+    $('page-total').textContent = String(state.pdf.numPages);
+    await queueRender();
+    state.ready = true;
+    $('ask-button').disabled = false;
+    $('connection-text').textContent = 'API & DB sẵn sàng';
+    $('connection').classList.add('connected');
+    updateReaderControls();
+  } catch (error) {
+    $('connection-text').textContent = 'Chưa kết nối';
+    $('connection').classList.add('error');
+    $('pdf-loading').hidden = true;
+    setStatus(error.message, true, initialize);
+  }
+}
+
+$('ask-form').addEventListener('submit', askQuestion);
+$('retry-button').addEventListener('click', () => retryAction());
+$('level').addEventListener('change', updateLevelDescription);
+$('clear-source').addEventListener('click', () => {
+  state.selectedSource = null;
+  state.focusSource = null;
+  refreshSelection();
+  drawOverlays();
+});
+$('previous-page').addEventListener('click', () => {
+  if (state.page > 1) { state.page -= 1; $('pdf-stage').scrollTop = 0; queueRender(); }
+});
+$('next-page').addEventListener('click', () => {
+  if (state.pdf && state.page < state.pdf.numPages) { state.page += 1; $('pdf-stage').scrollTop = 0; queueRender(); }
+});
+$('zoom-in').addEventListener('click', () => { state.zoom = Math.min(2, Math.round((state.zoom + 0.25) * 100) / 100); queueRender(); });
+$('zoom-out').addEventListener('click', () => { state.zoom = Math.max(0.75, Math.round((state.zoom - 0.25) * 100) / 100); queueRender(); });
+$('fit-page').addEventListener('click', () => { state.zoom = 1; queueRender(); });
+$('understood').addEventListener('click', () => sendFeedback(true));
+$('not-understood').addEventListener('click', () => sendFeedback(false));
+$('confirm-level').addEventListener('click', () => {
+  if (!state.suggestion) return;
+  $('level').value = state.suggestion;
+  updateLevelDescription();
+  $('adaptation-prompt').hidden = true;
+  $('feedback-status').textContent = `Đã chuyển sang ${state.suggestion} cho câu hỏi tiếp theo.`;
+  state.suggestion = null;
+});
+$('dismiss-level').addEventListener('click', () => { state.suggestion = null; $('adaptation-prompt').hidden = true; });
+for (const button of document.querySelectorAll('[data-question]')) {
+  button.addEventListener('click', () => {
+    $('question').value = button.dataset.question;
+    const source = state.metadata?.sources.find((item) => item.id.includes(button.dataset.concept));
+    if (source) activateSource(source, true);
+    $('question').focus();
+  });
+}
+new ResizeObserver((entries) => {
+  const width = Math.round(entries[0].contentRect.width);
+  if (width === lastStageWidth) return;
+  lastStageWidth = width;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => queueRender(), 100);
+}).observe($('pdf-stage'));
+
+initialize();

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "document": {
+    "id": "hci-reading-sample",
+    "title": "HCI Reading Notes",
+    "file_name": "hci-reading-sample.pdf",
+    "page_count": 2,
+    "pdf_url": "/files/hci-reading-sample.pdf",
+    "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+    "provenance": {
+      "kind": "self_authored",
+      "author": "Nhom 4",
+      "license": "CC0-1.0",
+      "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+    }
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 612,
+      "height": 792,
+      "rotation": 0
+    },
+    {
+      "page_number": 2,
+      "width": 612,
+      "height": 792,
+      "rotation": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1-visibility",
+      "document_id": "hci-reading-sample",
+      "page_number": 1,
+      "bbox": {
+        "x": 48,
+        "y": 244.589,
+        "width": 389.252,
+        "height": 72.848
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response.",
+      "section": "Visibility of system status"
+    },
+    {
+      "id": "s2-control",
+      "document_id": "hci-reading-sample",
+      "page_number": 1,
+      "bbox": {
+        "x": 48,
+        "y": 446.589,
+        "width": 395.669,
+        "height": 72.848
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Learners need a clear way to undo actions and leave an unwanted state. Provide controls to cancel a request, clear a selection, and return to a source. Ask for consent before changing the explanation level or replacing an answer. Keep the previous explanation available so the learner can compare versions.",
+      "section": "User control and freedom"
+    },
+    {
+      "id": "s3-feedback",
+      "document_id": "hci-reading-sample",
+      "page_number": 2,
+      "bbox": {
+        "x": 48,
+        "y": 244.589,
+        "width": 367.552,
+        "height": 72.848
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Feedback should connect an action with a clear, useful result. After a learner asks a question, show an answer with a page reference. Highlight the supporting passage so the learner can check the evidence. If the source is insufficient, state that limitation and ask for more context.",
+      "section": "Meaningful feedback"
+    },
+    {
+      "id": "s4-adaptation",
+      "document_id": "hci-reading-sample",
+      "page_number": 2,
+      "bbox": {
+        "x": 48,
+        "y": 446.589,
+        "width": 382.237,
+        "height": 72.848
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Adaptive help offers different levels of detail for the same learning goal. Start with a short explanation and offer examples or step-by-step guidance. Use learner feedback and quiz results to suggest a different level of help. Change the level only after the learner accepts the suggestion.",
+      "section": "Adaptive help"
+    }
+  ]
+}

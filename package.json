@@ -1,0 +1,29 @@
+{
+  "name": "nhom4-course-reading-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skeleton đọc hiểu PDF có dẫn nguồn: frontend, mock API và SQLite.",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch backend/server.mjs",
+    "start": "node --env-file-if-exists=.env backend/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "verify:sources": "node scripts/verify-fixture.mjs",
+    "fixture:build": "node scripts/build-fixture.mjs",
+    "contract:build": "node scripts/generate-openapi.mjs",
+    "contract:check": "node scripts/generate-openapi.mjs --check",
+    "check": "npm run contract:check && npm run verify:sources && npm test"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "pdfjs-dist": "^5.4.624"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "@playwright/test": "^1.64.1"
+  }
+}
