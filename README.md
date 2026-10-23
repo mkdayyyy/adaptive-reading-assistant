@@ -2,19 +2,24 @@
 
 Ứng dụng mẫu của Nhóm 4 gồm giao diện đọc PDF, HTTP API, SQLite và hợp đồng dữ liệu dùng chung. Mở PDF hai trang, chọn một đoạn nguồn, gửi câu hỏi, nhận giải thích ở mức M1/M2/M3 rồi bấm dẫn nguồn để quay về đúng trang và vùng văn bản. Câu hỏi và phản hồi được lưu vào DB.
 
-Backend hiện chạy bằng Node.js để cả nhóm dùng chung một runtime khi khởi tạo project. API đã được tách thành contract; backend Python/RAG về sau có thể triển khai cùng request/response mà frontend vẫn giữ cách gọi hiện tại.
+Backend chạy bằng **Python + FastAPI**, dùng SQLite tích hợp của Python để lưu dữ liệu. Frontend giữ nguyên giao diện và API contract; Node.js/npm phục vụ dependency PDF.js cùng các công cụ kiểm tra frontend, PDF và trình duyệt.
 
 ## Chạy trên máy thành viên
 
-Cần **Node.js 24.x**, npm đi kèm và trình duyệt hiện đại. Chạy các lệnh từ thư mục gốc repo. Không cần Docker, cài SQLite riêng hay API key.
+Cần **Python 3.10 trở lên**, **Node.js 24.x**, npm đi kèm và trình duyệt hiện đại. Chạy các lệnh từ thư mục gốc repo. Không cần Docker, cài SQLite riêng hay API key.
 
 ```powershell
+python --version
 node --version
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 npm ci
-npm run dev
+.venv\Scripts\python -m backend.server --reload
 ```
 
-Mở **http://localhost:3000**. Máy chủ mặc định lắng nghe ở `127.0.0.1:3000`, phục vụ cả frontend và API nên không cần chạy thêm một terminal frontend. `npm run dev` theo dõi thay đổi backend; sau khi sửa HTML/CSS/JS frontend, tải lại trang trình duyệt.
+Nếu Windows nhận lệnh `py` thay vì `python`, dùng `py -3 -m venv .venv` để tạo môi trường. Không cần kích hoạt venv khi gọi trực tiếp `.venv\Scripts\python`. Trên macOS/Linux, tạo venv bằng `python3 -m venv .venv` và thay `.venv\Scripts\python` bằng `.venv/bin/python` trong các lệnh.
+
+Mở **http://localhost:3000**. Máy chủ FastAPI mặc định lắng nghe ở `127.0.0.1:3000`, phục vụ cả frontend và API nên không cần chạy thêm một terminal frontend. `--reload` theo dõi thay đổi backend Python; sau khi sửa HTML/CSS/JS frontend, tải lại trang trình duyệt. Kiểm tra máy chủ tại **http://localhost:3000/api/v1/health**; tài liệu API tương tác có tại **http://localhost:3000/docs** và **http://localhost:3000/redoc**.
 
 Nếu muốn cấu hình riêng, sao chép file mẫu **trước khi chạy**:
 
@@ -25,10 +30,12 @@ Copy-Item .env.example .env
 Trên Bash dùng `cp .env.example .env`. Bỏ qua bước này vẫn chạy được với giá trị mặc định. Khi chạy không cần chế độ theo dõi file:
 
 ```powershell
-npm start
+.venv\Scripts\python -m backend.server
 ```
 
-Lần đầu khởi động, backend tự tạo `data/app.sqlite`, áp dụng migration trong `backend/migrations/` rồi seed tài liệu, hai trang và bốn đoạn nguồn từ `data/source-metadata.json`. Khởi động lại vẫn giữ câu hỏi và phản hồi đã lưu; migration có bảng ghi phiên bản để không chạy lặp. Nếu Node in `ExperimentalWarning` cho `node:sqlite`, đó là cảnh báo API SQLite tích hợp của Node 24, không phải thông báo khởi động thất bại.
+Có thể dùng `npm run dev` (có reload) hoặc `npm start` (không reload) làm lệnh tắt để khởi động cùng backend Python. Script tìm Python theo biến `PYTHON_EXECUTABLE`, môi trường `.venv` của repo rồi đến `python`/`py` trên máy. Cài dependency Python vào đúng môi trường trước khi chạy.
+
+Lần đầu khởi động, backend tự tạo `data/app.sqlite`, áp dụng migration trong `backend/migrations/` rồi seed tài liệu, hai trang và bốn đoạn nguồn từ `data/source-metadata.json`. Khởi động lại vẫn giữ câu hỏi và phản hồi đã lưu; migration có bảng ghi phiên bản để không chạy lặp. Cấu trúc DB và API được giữ nguyên khi chuyển từ backend Node.js sang FastAPI nên có thể tiếp tục dùng dữ liệu đã lưu.
 
 | Biến môi trường | Mặc định | Ý nghĩa |
 | --- | --- | --- |
@@ -36,6 +43,7 @@ Lần đầu khởi động, backend tự tạo `data/app.sqlite`, áp dụng mi
 | `PORT` | `3000` | Cổng HTTP; đổi khi máy đang có tiến trình dùng cổng này |
 | `DATABASE_PATH` | `./data/app.sqlite` | Đường dẫn SQLite, tương đối với thư mục đang chạy lệnh |
 | `API_MODE` | `mock` | Phiên bản này chỉ chấp nhận `mock` |
+| `PYTHON_EXECUTABLE` | Không đặt | Đặt trong terminal cho lệnh npm: đường dẫn tới Python đã cài dependency, ví dụ `$env:PYTHON_EXECUTABLE = 'C:\Python312\python.exe'` |
 | `PLAYWRIGHT_EXECUTABLE_PATH` | Không đặt | Tùy chọn khi chạy E2E: đường dẫn đầy đủ đến Chrome/Edge/Chromium |
 
 `.env.example` chỉ chứa cấu hình local, không chứa API key thật. `.env`, file SQLite và file phụ WAL/SHM được Git bỏ qua. Không thêm khóa dịch vụ vào frontend hoặc file mẫu khi tích hợp AI sau này.
@@ -44,10 +52,11 @@ Lần đầu khởi động, backend tự tạo `data/app.sqlite`, áp dụng mi
 
 ```text
 backend/
-  server.mjs                 Điểm khởi động HTTP
-  app.mjs                    Route, kiểm tra payload, phục vụ frontend/PDF
-  database.mjs               SQLite, migration và seed
-  mock.mjs                   Chọn nguồn và trả lời mẫu theo M1/M2/M3
+  server.py                  Điểm khởi động FastAPI/Uvicorn, đọc cấu hình .env
+  app.py                     Route, kiểm tra payload, phục vụ frontend/PDF
+  database.py                SQLite, migration và seed
+  mock.py                    Chọn nguồn và trả lời mẫu theo M1/M2/M3
+  contracts.py               Kiểm tra request/response theo JSON Schema chung
   migrations/001_initial.sql Bảng tài liệu, trang, nguồn, câu hỏi, phản hồi
 frontend/
   index.html                 Giao diện đọc và hỏi
@@ -57,22 +66,25 @@ contracts/
   schemas.json               JSON Schema chính thức cho request/response
   openapi.json               OpenAPI 3.1 được sinh từ schemas.json
 shared/
-  contracts.mjs              Hàm validate contract bằng Ajv
+  contracts.mjs              Kiểm tra contract bằng Ajv cho công cụ JavaScript
   coordinates.mjs            Chuyển bbox PDF sang vùng hiển thị
 data/
   hci-reading-sample.pdf      PDF nguồn thật, 2 trang
   source-metadata.json       Xuất xứ, SHA-256, page và bbox trích từ PDF
   app.sqlite                 DB runtime tự tạo, không commit
 scripts/
+  python.mjs                 Chọn Python để chạy server và test từ lệnh npm
   build-fixture.mjs           Tái tạo PDF và metadata
   verify-fixture.mjs          Đối chiếu metadata với PDF thực tế
   generate-openapi.mjs        Sinh/kiểm tra OpenAPI
 tests/                       Kiểm tra API, DB và chuyển đổi tọa độ
+requirements.txt             Dependency backend Python
+requirements-dev.txt         Dependency backend và HTTP client cho test
 ```
 
 ## API contract chung
 
-Base URL: `http://localhost:3000/api/v1`. Tất cả request POST dùng `Content-Type: application/json`, body tối đa **16 KiB**. `contracts/schemas.json` là nguồn định nghĩa chính thức; `shared/contracts.mjs` kiểm tra cả request và response tại backend, không tự ép kiểu hoặc bỏ trường dư.
+Base URL: `http://localhost:3000/api/v1`. Tất cả request POST dùng `Content-Type: application/json`, body tối đa **16 KiB**. `contracts/schemas.json` là nguồn định nghĩa chính thức; backend Python kiểm tra cả request và response theo schema này, không tự ép kiểu hoặc bỏ trường dư. FastAPI phục vụ cùng contract OpenAPI tại `/api/v1/openapi.json`; `/docs` và `/redoc` sử dụng contract này.
 
 | Phương thức | Đường dẫn sau `/api/v1` | Kết quả |
 | --- | --- | --- |
@@ -200,11 +212,18 @@ Với cùng script và dependency trong lockfile, PDF và metadata được tạ
 ## Kiểm tra trước khi bàn giao
 
 ```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
 npm run check
 npm run test:e2e
 ```
 
-`check` kiểm tra OpenAPI, đối chiếu PDF/metadata và chạy các test API/DB/tọa độ. Test API dùng DB riêng; E2E khởi động máy chủ với **DB tạm độc lập**, không dùng dữ liệu học trong `data/app.sqlite`.
+`check` kiểm tra OpenAPI, đối chiếu PDF/metadata, chạy test API/DB bằng Python và test tọa độ bằng Node.js. Chỉ chạy test Python bằng:
+
+```powershell
+.venv\Scripts\python -m unittest discover -s tests -p 'test_*.py'
+```
+
+Test API dùng DB riêng; E2E khởi động máy chủ FastAPI với **DB tạm độc lập**, không dùng dữ liệu học trong `data/app.sqlite`.
 
 E2E dùng Playwright. Cấu hình tự tìm Chrome/Edge được hỗ trợ trên máy; nếu không tìm thấy trình duyệt, cài Chromium của Playwright rồi chạy lại:
 
@@ -227,4 +246,4 @@ Kiểm tra thủ công trên giao diện sau khi chạy `npm run dev`:
 
 ## Phạm vi hiện tại
 
-Đây là skeleton có frontend gọi API và DB thật. Câu trả lời là nội dung mẫu viết sẵn, được chọn theo đoạn nguồn hoặc từ khóa, có ba mức chi tiết; chế độ `mock` không gọi mô hình AI và chưa thực hiện truy xuất RAG. Các bước tiếp theo của nhóm có thể thay phần mock bằng backend Python/RAG theo contract, bổ sung upload, quiz và đánh giá người dùng. Phiên bản hiện tại chưa có đăng nhập/phân quyền production, upload tài liệu hay luồng quiz.
+Đây là skeleton có frontend gọi API FastAPI và DB thật. Câu trả lời là nội dung mẫu viết sẵn, được chọn theo đoạn nguồn hoặc từ khóa, có ba mức chi tiết; chế độ `mock` không gọi mô hình AI và chưa thực hiện truy xuất RAG. Các bước tiếp theo của nhóm có thể thay phần mock bằng dịch vụ RAG trong backend Python theo contract, bổ sung upload, quiz và đánh giá người dùng. Phiên bản hiện tại chưa có đăng nhập/phân quyền production, upload tài liệu hay luồng quiz.
