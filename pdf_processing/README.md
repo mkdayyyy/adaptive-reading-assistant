@@ -77,6 +77,6 @@ python scripts/verify-pdf-processing.py --manifest ../t03-bao/data/source-manife
 python scripts/check-fastapi-compatibility.py --backend-root . --results data/processed/t04-release
 ```
 
-Nhánh local `feat/t04-pdf-processing` dựa trên FastAPI commit `b1cab16`; không thay module backend bằng bản Node.js cũ. Kết quả dữ liệu nằm trong ZIP bàn giao vì `data/processed/` là đầu ra runtime được Git bỏ qua.
+Nhánh GitHub [`feat/t04-pdf-processing`](https://github.com/mkdayyyy/adaptive-reading-assistant/tree/feat/t04-pdf-processing) đã được push, dựa trên FastAPI commit `b1cab16`. Kết quả dữ liệu nằm trong ZIP bàn giao vì `data/processed/` là đầu ra runtime được Git bỏ qua.
 
 Bộ ZIP bàn giao có manifest/PDF tại `data/source-manifest.json` và `data/documents/`. Khi giải nén, dùng đường dẫn manifest này thay cho `../t03-bao/data/source-manifest.json`. Gói là phần bổ sung T04; để kiểm tra backend/API, chép code vào checkout FastAPI hoặc trỏ `--backend-root` tới checkout đầy đủ.
