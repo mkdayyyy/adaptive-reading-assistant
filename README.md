@@ -4,6 +4,8 @@
 
 Backend chạy bằng **Python + FastAPI**, dùng SQLite tích hợp của Python để lưu dữ liệu. Frontend giữ nguyên giao diện và API contract; Node.js/npm phục vụ dependency PDF.js cùng các công cụ kiểm tra frontend, PDF và trình duyệt.
 
+T04 bổ sung [module xử lý PDF](pdf_processing/README.md) để trích chữ, chia đoạn, giữ trang/box và xuất metadata theo contract chung. Kết quả chạy và hướng dẫn bàn giao ở [tiến độ T04](pdf_processing/TIEN-DO-T04.md); luồng upload/serving PDF và mở nguồn trên giao diện vẫn cần nối ở T06/T13.
+
 ## Chạy trên máy thành viên
 
 Cần **Python 3.10 trở lên**, **Node.js 24.x**, npm đi kèm và trình duyệt hiện đại. Chạy các lệnh từ thư mục gốc repo. Không cần Docker, cài SQLite riêng hay API key.
