@@ -12,6 +12,9 @@ const state = {
   zoom: 1,
   focusSource: null,
   selectedSource: null,
+  // Free-text selection drawn by the user directly on the PDF text layer.
+  // Shape: { text, page_number, document_id } or null.
+  textSelection: null,
   answer: null,
   history: [],
   suggestion: null,
@@ -21,8 +24,10 @@ const state = {
 };
 let renderVersion = 0;
 let renderTask = null;
+let textLayerTask = null;
 let renderQueue = Promise.resolve();
 let resizeTimer;
+let selectionDebounce;
 let lastStageWidth = 0;
 let retryAction = initialize;
 
@@ -86,12 +91,19 @@ function refreshSourceList() {
 
 function refreshSelection() {
   const source = state.selectedSource;
-  $('selected-passage').hidden = !source;
-  $('question-context').hidden = !source;
+  const textSel = state.textSelection;
+  const hasSelection = Boolean(source || textSel);
+  $('selected-passage').hidden = !hasSelection;
+  $('question-context').hidden = !hasSelection;
   if (source) {
     $('passage-location').textContent = `NGUỒN ĐÃ CHỌN · TRANG ${source.page_number}`;
     $('passage-text').textContent = source.text;
     $('question-context-text').textContent = `Đang hỏi về: ${sourceName(source)}`;
+  } else if (textSel) {
+    $('passage-location').textContent = `ĐOẠN BÔI ĐEN · TRANG ${textSel.page_number}`;
+    $('passage-text').textContent = textSel.text;
+    const preview = textSel.text.length > 60 ? `${textSel.text.slice(0, 57)}…` : textSel.text;
+    $('question-context-text').textContent = `Đang hỏi về đoạn đã bôi đen: “${preview}”`;
   }
   refreshSourceList();
 }
@@ -100,6 +112,7 @@ function activateSource(source, selectForQuestion = false) {
   state.focusSource = source;
   if (selectForQuestion) {
     state.selectedSource = source;
+    state.textSelection = null;
     refreshSelection();
   } else {
     refreshSourceList();
@@ -162,6 +175,7 @@ function queueRender(scrollToFocusedSource = false) {
   if (!state.pdf) return Promise.resolve();
   const version = ++renderVersion;
   renderTask?.cancel();
+  textLayerTask?.cancel();
   updateReaderControls();
   renderQueue = renderQueue.catch(() => {}).then(async () => {
     if (version !== renderVersion) return;
@@ -169,6 +183,7 @@ function queueRender(scrollToFocusedSource = false) {
     $('paper-shell').hidden = true;
     currentViewport = null;
     $('source-overlays').replaceChildren();
+    clearTextLayer();
     try {
       const page = await state.pdf.getPage(state.page);
       if (version !== renderVersion) return;
@@ -203,6 +218,10 @@ function queueRender(scrollToFocusedSource = false) {
       $('pdf-loading').hidden = true;
       $('paper-shell').hidden = false;
       if (scrollToFocusedSource && state.focusSource?.page_number === state.page) scrollToSource(state.focusSource);
+      // Render the selectable text layer without blocking page readiness. The
+      // canvas, overlays and ask-button must be usable even if the text layer
+      // is slow or fails; selection is an enhancement layered on top.
+      renderTextLayer(page, viewport, version);
     } catch (error) {
       if (error.name !== 'RenderingCancelledException' && version === renderVersion) {
         $('pdf-loading').hidden = true;
@@ -213,6 +232,91 @@ function queueRender(scrollToFocusedSource = false) {
     }
   });
   return renderQueue;
+}
+
+function clearTextLayer() {
+  const layer = $('text-layer');
+  layer.replaceChildren();
+  layer.removeAttribute('data-page-number');
+}
+
+async function renderTextLayer(page, viewport, version) {
+  const layer = $('text-layer');
+  clearTextLayer();
+  // Size and position the HTML text layer so every glyph lines up 1:1 with the
+  // canvas bitmap below it. pdf.js sizes text divs from --total-scale-factor,
+  // so it must equal viewport.scale (user_unit is 1 for this fixture).
+  layer.style.setProperty('--scale-factor', String(viewport.scale));
+  layer.style.setProperty('--total-scale-factor', String(viewport.scale));
+  layer.style.width = `${viewport.width}px`;
+  layer.style.height = `${viewport.height}px`;
+  if (typeof pdfjs.TextLayer !== 'function') return;
+  try {
+    const textContent = await page.getTextContent();
+    if (version !== renderVersion) return;
+    const task = new pdfjs.TextLayer({ textContentSource: textContent, container: layer, viewport });
+    textLayerTask = task;
+    await task.render();
+    if (version !== renderVersion || textLayerTask !== task) {
+      task.cancel?.();
+      clearTextLayer();
+      return;
+    }
+    layer.dataset.pageNumber = String(state.page);
+  } catch (error) {
+    if (error?.name !== 'AbortException' && error?.name !== 'RenderingCancelledException' && version === renderVersion) {
+      // A failed text layer must not break page rendering; selection simply stays off for this page.
+      clearTextLayer();
+    }
+  } finally {
+    if (version === renderVersion) textLayerTask = null;
+  }
+}
+
+function normalizeSelectedText(raw) {
+  // PDF text layers insert line-break elements; collapse runs of whitespace so
+  // the passage reads naturally and survives schema length checks.
+  return raw.replace(/\s+/g, ' ').trim();
+}
+
+function captureTextSelection() {
+  const layer = $('text-layer');
+  if (layer.hidden || layer.offsetParent === null) return;
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+  // Only accept selections that start and end inside the current page text layer.
+  const range = selection.getRangeAt(0);
+  if (!layer.contains(range.commonAncestorContainer)) return;
+  const text = normalizeSelectedText(selection.toString());
+  if (text.length < 3) return;
+  state.textSelection = {
+    text,
+    page_number: state.page,
+    document_id: state.document?.id ?? null,
+  };
+  // A free-text selection replaces any previously chosen predefined source.
+  state.selectedSource = null;
+  state.focusSource = null;
+  refreshSelection();
+  drawOverlays();
+  // Make the quoted passage immediately actionable: prefill a question so the
+  // user can press "Giải thích giúp tôi" right away for what they highlighted.
+  const questionBox = $('question');
+  if (state.ready && questionBox.value.trim().length === 0) {
+    const preview = text.length > 120 ? `${text.slice(0, 117)}…` : text;
+    questionBox.value = `Giải thích giúp tôi đoạn: “${preview}”`;
+  }
+  if (state.ready) $('ask-button').disabled = false;
+}
+
+function clearSelectionContext() {
+  state.selectedSource = null;
+  state.focusSource = null;
+  state.textSelection = null;
+  const selection = window.getSelection();
+  if (selection) selection.removeAllRanges();
+  refreshSelection();
+  drawOverlays();
 }
 
 function renderHistory() {
@@ -378,10 +482,17 @@ $('ask-form').addEventListener('submit', askQuestion);
 $('retry-button').addEventListener('click', () => retryAction());
 $('level').addEventListener('change', updateLevelDescription);
 $('clear-source').addEventListener('click', () => {
-  state.selectedSource = null;
-  state.focusSource = null;
-  refreshSelection();
-  drawOverlays();
+  clearSelectionContext();
+});
+// Capture free-text selections drawn directly on the PDF text layer.
+$('text-layer').addEventListener('mouseup', () => {
+  // Defer to let the browser finalize the selection range after mouseup.
+  setTimeout(captureTextSelection, 0);
+});
+// Keyboard/touch selections that end outside mouseup still fire selectionchange.
+document.addEventListener('selectionchange', () => {
+  clearTimeout(selectionDebounce);
+  selectionDebounce = setTimeout(captureTextSelection, 180);
 });
 $('previous-page').addEventListener('click', () => {
   if (state.page > 1) { state.page -= 1; $('pdf-stage').scrollTop = 0; queueRender(); }

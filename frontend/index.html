@@ -58,7 +58,7 @@
             </div>
             <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="Nội dung PDF, có thể cuộn khi phóng to">
               <div class="pdf-loading" id="pdf-loading"><span class="spinner" aria-hidden="true"></span><span>Đang mở trang tài liệu…</span></div>
-              <div class="paper-shell" id="paper-shell" hidden><canvas id="pdf-canvas" data-testid="pdf-canvas" role="img" aria-label="Trang 1 của tài liệu PDF"></canvas><div id="source-overlays" class="source-overlays" aria-label="Vị trí các đoạn nguồn"></div></div>
+              <div class="paper-shell" id="paper-shell" hidden><canvas id="pdf-canvas" data-testid="pdf-canvas" role="img" aria-label="Trang 1 của tài liệu PDF"></canvas><div id="text-layer" class="textLayer" data-testid="text-layer" aria-label="Lớp văn bản có thể chọn"></div><div id="source-overlays" class="source-overlays" aria-label="Vị trí các đoạn nguồn"></div></div>
             </div>
             <footer class="reader-footer"><span><span class="highlight-key" aria-hidden="true"></span> Bấm đoạn tô màu để chọn nguồn</span><span id="page-size">PDF gốc</span></footer>
             <div class="selected-passage" id="selected-passage" hidden><div class="passage-label"><span id="passage-location"></span><button id="clear-source" class="text-button" type="button">Bỏ chọn</button></div><blockquote id="passage-text"></blockquote></div>
