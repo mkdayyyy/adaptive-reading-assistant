@@ -1,0 +1,21 @@
+{
+  "task": "T09.a",
+  "verified_at": "2026-10-29T08:54:30.694063+00:00",
+  "status": "passed",
+  "document_id": "hci-the-human",
+  "pdf_sha256_valid": true,
+  "index_checksums_valid": true,
+  "source_snapshot_matches": true,
+  "raw_responses_match_vectors": true,
+  "cosine_self_checks": 41,
+  "total_chunks": 71,
+  "eligible_vectors": 41,
+  "dimensions": 3072,
+  "successful_document_embedding_calls": 41,
+  "failed_document_attempts": 0,
+  "replay_without_api_key": true,
+  "replay_network_calls": 0,
+  "replay_cache_hits": 1,
+  "replay_top5_identical": true,
+  "holdout_read": false
+}

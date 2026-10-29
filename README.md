@@ -6,6 +6,8 @@ Backend chạy bằng **Python + FastAPI**, dùng SQLite tích hợp của Pytho
 
 T04 bổ sung [module xử lý PDF](pdf_processing/README.md) để trích chữ, chia đoạn, giữ trang/box và xuất metadata theo contract chung. Kết quả chạy và hướng dẫn bàn giao ở [tiến độ T04](pdf_processing/TIEN-DO-T04.md); luồng upload/serving PDF và mở nguồn trên giao diện vẫn cần nối ở T06/T13.
 
+T09.a bổ sung [package truy xuất ngữ nghĩa HCI](retrieval/README.md), có hàm `Retriever.retrieve`, cấu hình index và [báo cáo kiểm tra](retrieval/BAO-CAO-T09A.md). PDF/index runtime được bàn giao bằng ZIP đính kèm task; truy vấn trực tuyến mới cần API key. Module được bàn giao để T13.a/T16 tích hợp, chưa tự thay luồng mock của backend.
+
 ## Chạy trên máy thành viên
 
 Cần **Python 3.10 trở lên**, **Node.js 24.x**, npm đi kèm và trình duyệt hiện đại. Chạy các lệnh từ thư mục gốc repo. Không cần Docker, cài SQLite riêng hay API key.

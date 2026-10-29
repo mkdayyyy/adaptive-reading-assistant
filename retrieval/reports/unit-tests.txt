@@ -1,0 +1,20 @@
+test_bad_provider_vector_not_cached_as_success (test_retrieval.ClientTests) ... ok
+test_cache_replays_exact_request_without_key (test_retrieval.ClientTests) ... ok
+test_long_retry_after_does_not_retry (test_retrieval.ClientTests) ... ok
+test_checksum_tamper_rejected (test_retrieval.RetrievalTests) ... ok
+test_context_does_not_cross_sections (test_retrieval.RetrievalTests) ... ok
+test_context_only_never_ranked_and_reverse_context_mapping (test_retrieval.RetrievalTests) ... ok
+test_cosine_rank_and_scale_invariance (test_retrieval.RetrievalTests) ... ok
+test_duplicate_vector_ids_rejected_even_with_updated_checksum (test_retrieval.RetrievalTests) ... ok
+test_failed_build_not_loadable_and_can_resume (test_retrieval.RetrievalTests) ... ok
+test_invalid_queries_rejected_before_network (test_retrieval.RetrievalTests) ... ok
+test_invalid_vectors (test_retrieval.RetrievalTests) ... ok
+test_old_release_without_eligibility_rejected (test_retrieval.RetrievalTests) ... ok
+test_pdf_mismatch_rejected (test_retrieval.RetrievalTests) ... ok
+test_persistence_and_original_source_geometry (test_retrieval.RetrievalTests) ... ok
+test_source_metadata_mismatch_rejected (test_retrieval.RetrievalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.520s
+
+OK

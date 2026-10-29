@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+*.tmp
+data/
+index/
+evaluation/
+runtime/
+SHA256SUMS.json
