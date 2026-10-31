@@ -1,7 +1,5 @@
 # Báo cáo T09.a — Chỉ mục và cấu hình truy xuất cơ sở
 
-**Ngày bàn giao:** 29/10/2026.
-
 **Trạng thái:** Hoàn thành module, index và kiểm tra cơ sở cho một PDF HCI.
 
 **Bản source trên GitHub:** package nằm tại `retrieval/`; kết quả kiểm tra rút gọn nằm trong `reports/`, cấu hình tham chiếu tại `config/hci-v1.json`. Các đường dẫn dữ liệu/index/evaluation bên dưới mô tả gói ZIP bàn giao; xem README để khôi phục runtime vào checkout.
@@ -25,12 +23,12 @@ Kết quả DEV-01 đạt Hit@5 cho một câu smoke. Nguồn đúng đứng h�
 
 ## Nội dung bàn giao
 
-- `rag_retrieval/`: client embedding, builder và `Retriever.retrieve(question, document_id, top_k=5)`.
+- Code lấy từ [nhánh T09.a trên GitHub](https://github.com/mkdayyyy/adaptive-reading-assistant/tree/feat/t09a-rag/retrieval); không đóng kèm code trong ZIP.
 - `data/hci-the-human/`: PDF gốc, chunks và source metadata nhất quán của T04.
 - `index/hci-v1/`: cấu hình, vector, metadata và các request/response kỹ thuật.
 - `evaluation/smoke-dev01/`: response truy xuất thật, đối chiếu quote và request embedding câu hỏi.
 - `evaluation/verification.json`, `evaluation/unit-tests.json`, `evaluation/unit-tests.txt`: bằng chứng xác minh.
-- `README.md`: lệnh chạy, ví dụ callable, cấu trúc kết quả và hướng dẫn tích hợp.
+- `HUONG-DAN.md`: link code GitHub, cách dùng dữ liệu và xác minh bàn giao.
 - `SHA256SUMS.json`: hash các file trong gói, được tạo khi đóng gói.
 
 Kết quả retrieve có text, source ID, document ID, file/PDF URL, trang, điểm cosine và tọa độ. Các đoạn chỉ làm ngữ cảnh giữ ID riêng và không tính thêm thành kết quả top 5. Cấu hình kỹ thuật ghi rõ model, số chiều, template embedding và hash nguồn để có thể chạy lại. Khóa truy cập không nằm trong gói.
@@ -49,4 +47,4 @@ Backend cần nạp `source-metadata.json` và phục vụ PDF tại `/files/hci
 4. Các chunk hình/công thức/nhãn chỉ giữ nội dung đã trích và cảnh báo T04; chưa có OCR hoặc diễn giải hình.
 5. Chỉ kiểm tra một client; chưa kiểm thử quota đồng thời, tải lớn hoặc độ trễ đầu cuối của ứng dụng.
 
-Holdout không được đọc, gửi đi hoặc dùng để chỉnh cấu hình trong đợt này. Bộ T02/T04 gốc được giữ nguyên. Thời điểm chạy chi tiết trong JSON dùng UTC; ngày bàn giao dùng UTC+7.
+Holdout không được đọc, gửi đi hoặc dùng để chỉnh cấu hình trong đợt này. Bộ T02/T04 gốc được giữ nguyên. Thời điểm chạy kỹ thuật trong JSON được giữ nguyên để đối chiếu.

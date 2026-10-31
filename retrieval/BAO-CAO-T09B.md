@@ -1,7 +1,5 @@
 # Báo cáo T09.b — Truy xuất và đánh giá HCI/DSA
 
-**Ngày bàn giao:** 31/10/2026.
-
 **Trạng thái:** Hoàn thành index HCI/DSA, callable và phép đo 16 câu dev; mục tiêu nội bộ Hit@5 ≥14/16 **chưa đạt**. Kết quả thật là **13/16 (81,25%)**; các lỗi còn lại được bàn giao cùng code.
 
 ## Phạm vi và kết quả
@@ -66,10 +64,10 @@ Phép đo nhỏ, trên dev, không phải kiểm định tổng quát hoặc đ�
 
 ## Bàn giao và tiếp nhận
 
-- Code: `rag_retrieval/`; `open_retriever(...)` hỗ trợ cả index đơn T09.a và collection mới, giao diện `.retrieve(question, document_id=None, top_k=5)`.
-- Cấu hình tham chiếu: `config/hci-dsa-v1.json`, `config/hci-v1.json`, `config/dsa-v1.json`.
-- Bằng chứng: `reports/evaluation-plan-t09b.json`, `reports/retrieval-dev.json`, `reports/failure-cases-t09b.json`, `reports/verification-t09b.json`, `reports/unit-tests-t09b.*`.
+- Code lấy từ [nhánh T09.b trên GitHub](https://github.com/mkdayyyy/adaptive-reading-assistant/tree/feat/t09b-rag/retrieval); không đóng kèm code trong ZIP. `open_retriever(...)` hỗ trợ cả index đơn và collection.
+- Cấu hình chạy thật nằm trong `index/hci-dsa-v1/` và hai index con; không đóng kèm bản cấu hình tham chiếu trùng lặp.
+- Bằng chứng đo nằm trong `evaluation/t09b-dev-v1/`; báo cáo lỗi, xác minh và kết quả kiểm thử tóm tắt nằm trong `reports/`. Trên GitHub có bản kết quả để review trực tiếp.
 - Runtime: ZIP **T09b-RAG-HCI-DSA.zip** có `data/`, `index/`, `evaluation/`, raw responses và `SHA256SUMS.json`; không có key/holdout.
-- [README](README.md) có lệnh chạy, tải index và hướng dẫn T13/T16. Backend cần phục vụ PDF/nạp source metadata đúng snapshot; code này chưa tự tạo route hoặc sửa luồng mock.
+- [Hướng dẫn GitHub](https://github.com/mkdayyyy/adaptive-reading-assistant/tree/feat/t09b-rag/retrieval) có lệnh chạy và hướng dẫn T13/T16; `HUONG-DAN.md` trong ZIP mô tả cách nạp dữ liệu. Backend cần phục vụ PDF/nạp source metadata đúng snapshot; code này chưa tự tạo route hoặc sửa luồng mock.
 
-T09.a và ZIP cũ giữ nguyên. Hạn đợt b được đáp ứng bằng index/callable, đủ 16 kết quả dev và lỗi còn lại; việc chưa đạt 14/16 được ghi rõ để phía tích hợp cân nhắc giới hạn. JSON ghi thời điểm UTC, ngày bàn giao dùng UTC+7.
+T09.a và ZIP cũ giữ nguyên. Hạn đợt b được đáp ứng bằng index/callable, đủ 16 kết quả dev và lỗi còn lại; việc chưa đạt 14/16 được ghi rõ để phía tích hợp cân nhắc giới hạn. Thời điểm chạy kỹ thuật trong JSON được giữ nguyên để đối chiếu.

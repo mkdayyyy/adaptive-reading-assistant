@@ -8,6 +8,8 @@ Package Python độc lập, phiên bản 0.2.0, dùng embedding API và cosine 
 
 Code, tests, cấu hình tham chiếu và kết quả đo nằm trên Git. **T09b-RAG-HCI-DSA.zip** đính kèm task chứa PDF, index/vector và các request/response kỹ thuật. ZIP không chứa API key hoặc tập holdout.
 
+Gói bàn giao chỉ giữ dữ liệu, index và bằng chứng cần để chạy/xác minh; không đóng kèm code, scripts, tests hoặc dependency files. Lấy các phần đó từ GitHub. Tên thư mục bàn giao và báo cáo không ghi ngày; timestamp kỹ thuật trong JSON được giữ để đối chiếu.
+
 Sau khi clone nhánh T09.b, giải nén ZIP rồi chép ba thư mục `T09b/data/`, `T09b/index/`, `T09b/evaluation/` vào `retrieval/`. Giữ source của checkout hiện tại. Khi đó có:
 
 ```text
