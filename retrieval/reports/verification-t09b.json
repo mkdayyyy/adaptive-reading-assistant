@@ -1,0 +1,32 @@
+{
+  "task": "T09.b",
+  "verified_at": "2026-10-31T01:43:41.081813+00:00",
+  "status": "passed",
+  "documents": 2,
+  "chunks": 148,
+  "vectors_verified_against_raw_responses": 63,
+  "failed_document_attempts": 0,
+  "dev_cases_replayed": 16,
+  "scopes_verified": [
+    "selected_document",
+    "all_documents"
+  ],
+  "source_mapping_verified": true,
+  "query_cache_hits": 32,
+  "network_calls": 0,
+  "pdf_hashes_valid": true,
+  "index_hashes_valid": true,
+  "holdout_read": false,
+  "selected_document": {
+    "hits": 13,
+    "questions": 16,
+    "hit_at_5": 0.8125,
+    "all_evidence_cases": 12
+  },
+  "all_documents": {
+    "hits": 13,
+    "questions": 16,
+    "hit_at_5": 0.8125,
+    "all_evidence_cases": 12
+  }
+}

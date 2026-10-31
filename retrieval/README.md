@@ -1,110 +1,111 @@
-# T09.a — Chỉ mục và truy xuất HCI
+# T09 — Truy xuất ngữ nghĩa HCI/DSA
 
-Module Python độc lập cho truy xuất ngữ nghĩa trên PDF **The Human**. Đầu vào là snapshot T04 1.1.0: 71 chunk, gồm 41 ứng viên độc lập và 30 đoạn chỉ làm ngữ cảnh. PDF, text, ID nguồn và tọa độ được giữ nguyên.
+Package Python độc lập, phiên bản 0.2.0, dùng embedding API và cosine similarity cục bộ. Bản T09.b có 2 PDF/56 trang, 148 chunk gốc T04 1.1.0 và 63 vector thật: 41 HCI, 22 DSA. Snapshot/ID/trang/tọa độ T04 được giữ nguyên; 85 đoạn chỉ dùng cùng ngữ cảnh không được tự xếp hạng.
 
-## Source GitHub và dữ liệu bàn giao
+**Kết quả dev:** Hit@5 **13/16 (81,25%)**, chưa đạt mục tiêu nội bộ 14/16. HCI 10/13, DSA 3/3. Có 12/16 câu lấy đủ mọi quote chuẩn. Xem [báo cáo T09.b](BAO-CAO-T09B.md), [kết quả từng câu](reports/retrieval-dev.json) và [các lỗi còn lại](reports/failure-cases-t09b.json).
 
-Thư mục `retrieval/` là package độc lập trên nền nhánh T04. Code, tests, cấu hình tham chiếu và báo cáo kiểm tra được lưu trên Git; dữ liệu runtime nằm trong **T09a-RAG-HCI.zip** đính kèm task T09.a.
+## Lấy dữ liệu bàn giao
 
-Sau khi clone repository, giải nén ZIP rồi chép ba thư mục `T09a/data/`, `T09a/index/`, `T09a/evaluation/` vào `retrieval/`. Khi đó có `retrieval/data/hci-the-human/`, `retrieval/index/hci-v1/`, `retrieval/evaluation/smoke-dev01/`. Giữ source code của checkout hiện tại. Sau đó `cd retrieval` và chạy các lệnh bên dưới.
+Code, tests, cấu hình tham chiếu và kết quả đo nằm trên Git. **T09b-RAG-HCI-DSA.zip** đính kèm task chứa PDF, index/vector và các request/response kỹ thuật. ZIP không chứa API key hoặc tập holdout.
 
-`config/hci-v1.json` là bản cấu hình tham chiếu của index đã bàn giao; khi chạy, Retriever đọc `index/hci-v1/config.json` cùng vector/metadata trong ZIP. `reports/` lưu kết quả smoke, xác minh và 15 kiểm tra offline để review trực tiếp trên GitHub. `.env`, PDF, vector, cache, raw API responses và đầu ra runtime được Git bỏ qua.
+Sau khi clone nhánh T09.b, giải nén ZIP rồi chép ba thư mục `T09b/data/`, `T09b/index/`, `T09b/evaluation/` vào `retrieval/`. Giữ source của checkout hiện tại. Khi đó có:
 
-Để backend ở thư mục gốc import được module, chạy `python -m pip install -e ./retrieval` từ gốc repository. Các thay đổi này chưa tự nối retrieval vào endpoint hỏi đáp.
+```text
+retrieval/
+  data/hci-the-human/             PDF + chunks + metadata
+  data/dsa-elementary-sorts/      PDF + chunks + metadata
+  index/hci-dsa-v1/
+    collection.json              Collection có 2 index con
+    hci-the-human/               Index HCI tái sử dụng từ T09.a
+    dsa-elementary-sorts/        Index DSA mới
+  evaluation/t09b-dev-v1/        Plan, 16 kết quả và raw embedding câu hỏi
+```
+
+Thư mục `config/` trên Git là bản cấu hình tham chiếu. Khi chạy, module dùng cấu hình và vector thật dưới `index/`. `.env`, PDF/index, cache và runtime được Git bỏ qua.
 
 ## Chạy nhanh
 
-Yêu cầu Python 3.10 trở lên; phần retrieval chỉ dùng thư viện chuẩn, không cần cài thư viện ngoài. Chạy các lệnh sau từ thư mục chứa README này.
-
-1. Tạo `.env` từ `.env.example`, điền `GEMINI_API_KEY`; hoặc đặt biến môi trường cùng tên. File khóa không thuộc gói bàn giao.
-2. Gọi chỉ mục đã dựng:
+Yêu cầu Python 3.10 trở lên; retrieval chỉ dùng thư viện chuẩn. Chạy từ `retrieval/`. Tạo `.env` từ `.env.example` và điền key, hoặc đặt biến môi trường `GEMINI_API_KEY`.
 
 ```powershell
-python -m rag_retrieval query --index index/hci-v1 --document-id hci-the-human --question "Tri giác thị giác gồm hai giai đoạn nào?" --env-file .env --audit-dir runtime/query-01 --out runtime/query-01-response.json
+python -m rag_retrieval query --index index/hci-dsa-v1 --document-id dsa-elementary-sorts --question "Selection sort tìm và đổi chỗ phần tử nào ở mỗi vòng?" --env-file .env --audit-dir runtime/query-01 --out runtime/query-01-response.json
 ```
 
-Mỗi câu hỏi mới gọi embedding API; phép tính cosine chạy cục bộ. Không cần dựng lại index cho mỗi câu hỏi. `--out` phải là file mới. Nếu tái sử dụng cùng `--audit-dir`, đúng request đã lưu được đọc từ cache; câu hỏi khác vẫn cần API key.
+Truy vấn mới gọi embedding API rồi tính cosine tại máy. Không cần dựng lại index. `--out` phải là file mới. Đúng request đã có trong `--audit-dir` được phát lại từ cache; câu hỏi khác vẫn cần API key. Bỏ `--document-id` để tìm trên cả bộ HCI/DSA; trong luồng đọc PDF nên truyền document ID hiện tại.
 
-## Callable bàn giao cho T13.a
+## Callable cho T13/T16
+
+Cài từ gốc repository bằng `python -m pip install -e ./retrieval`, sau đó:
 
 ```python
-from rag_retrieval import Retriever, load_env
+from rag_retrieval import open_retriever, load_env
 
-load_env(".env")  # Bỏ dòng này nếu đã đặt biến môi trường.
-retriever = Retriever("index/hci-v1")  # Khởi tạo một lần khi ứng dụng chạy.
+load_env(".env")  # Có thể bỏ nếu đã đặt biến môi trường.
+retriever = open_retriever("retrieval/index/hci-dsa-v1")
 
-def retrieve(question, document_id="hci-the-human", top_k=5):
+def retrieve(question, document_id=None, top_k=5):
     return retriever.retrieve(question, document_id=document_id, top_k=top_k)
 
-context = retrieve("Theo slide, tri giác thị giác gồm hai giai đoạn nào?")
+context = retrieve("Insertion sort đưa phần tử về đúng chỗ thế nào?",
+                   document_id="dsa-elementary-sorts")
 ```
 
-Nếu tích hợp từ repository khác, chép thư mục `rag_retrieval/` và bộ dữ liệu/index vào dự án, hoặc cài package bằng `python -m pip install /duong/dan/toi/t09-rag`. Đặt đường dẫn index theo cấu hình ứng dụng, không cố định đường dẫn máy cá nhân. Callable là đồng bộ; backend bất đồng bộ nên gọi trong worker/thread pool.
+Khởi tạo một lần khi ứng dụng chạy. Hàm đồng bộ; backend bất đồng bộ nên gọi trong worker/thread pool. `Retriever` và index đơn T09.a vẫn tương thích; `open_retriever` tự chọn loader index đơn hoặc collection. Một truy vấn chỉ cần một vector câu hỏi dù tìm qua hai index con.
 
-Mỗi kết quả có:
+Mỗi hit có `rank`, `score`, `text`, `section`, `source_id`, `document_id`, `file_name`, `pdf_url`, `page_number`, `original_page_number`, `bbox`, `bounding_boxes`, `coordinate_system`, chỉ dẫn chất lượng và `context_sources`. Score là cosine, không phải xác suất đủ căn cứ.
 
-| Trường | Ý nghĩa |
-| --- | --- |
-| `rank`, `score` | Thứ hạng và cosine similarity; score không phải xác suất đủ căn cứ |
-| `text`, `section` | Nguyên văn chunk và tiêu đề vùng |
-| `source_id`, `document_id` | ID từ snapshot T04, dùng nhất quán trong citation |
-| `file_name`, `pdf_url` | File gốc và hợp đồng URL phục vụ PDF |
-| `page_number`, `original_page_number` | Trang vật lý từ 1 và trang gốc |
-| `bbox`, `bounding_boxes`, `coordinate_system` | Tọa độ PDF points, gốc trên trái, trang chưa xoay |
-| `retrieval_eligible`, `quality_warnings` | Chỉ dẫn chất lượng từ T04 |
-| `context_sources` | Đoạn ngữ cảnh phụ có ID riêng; không tính thêm vào top k |
+Các đoạn ngữ cảnh giữ ID riêng, không tính thêm vào top k và không trở thành bằng chứng độc lập. Module đi ngược quan hệ `page_context_source_ids` của T04, chỉ ghép đoạn phụ cùng trang/cùng section với hit. Hiện chưa mở rộng sang chunk độc lập liền kề, vì vậy DEV-06 thiếu một phần danh sách trí nhớ dù Hit@5 đạt.
 
-T04 dùng `page_context_source_ids` ở các đoạn phụ để trỏ về ứng viên độc lập. Retriever đi theo quan hệ ngược này, chỉ ghép ngữ cảnh cùng trang và cùng section. Các đoạn phụ không được tự xếp hạng hoặc trở thành bằng chứng độc lập.
+Để tạo public `Source` theo contract, đổi `source_id` thành `id`, chỉ lấy `id`, `document_id`, `page_number`, `bbox`, `coordinate_system`, `text`, `section`. Không gán text ngữ cảnh vào ID của hit. Backend cần nạp metadata và phục vụ hai PDF tại `/files/hci-the-human.pdf`, `/files/dsa-elementary-sorts.pdf`. DSA trang vật lý 1–16 ứng với trang gốc 19–34. Tọa độ là PDF points, gốc trên trái của trang chưa xoay; viewer xử lý zoom/xoay.
 
-Khi trả `Source` theo API contract, đổi `source_id` thành `id` và chỉ lấy các trường public: `id`, `document_id`, `page_number`, `bbox`, `coordinate_system`, `text`, `section`. Các trường chấm điểm/chất lượng là dữ liệu nội bộ. Đối với ngữ cảnh phụ, dùng chính ID của đoạn phụ; không gán text của đoạn phụ vào ID của hit.
+Module chưa tự nối endpoint hoặc sinh đáp án. T13 cần kiểm tra đủ căn cứ và citation; luôn có top 5 không chứng minh nguồn chứa câu trả lời.
 
-T13 dùng danh sách trên làm context và kiểm tra citation trước khi trả đáp án. Module này chưa sinh đáp án hoặc xác nhận câu hỏi đủ căn cứ. Luôn có top k gần nhất không có nghĩa tài liệu chứa câu trả lời.
+## Cấu hình cố định của phép đo
 
-## Chỉ mục và cấu hình
+- Model `gemini-embedding-2`, 3072 chiều; một text/request `embedContent`.
+- Tài liệu: `title: {document title / section} | text: {chunk text}`.
+- Câu hỏi: `task: question answering | query: {question}`.
+- Chỉ xếp hạng chunk `retrieval_eligible=true`; vector được chuẩn hóa L2 khi load/query, cosine giảm dần, phân xử bằng source ID khi bằng điểm.
+- Không có reranker, ngưỡng loại bỏ hoặc sửa eligibility để đạt điểm. HCI giữ nguyên vector của T09.a; DSA bổ sung 22 vector.
+- Cấu hình/index có checksum; collection chỉ tham chiếu index con trong cùng cây thư mục, từ chối path thoát ra ngoài hoặc dữ liệu sai hash.
+- Giãn tối thiểu 5 giây giữa thời điểm bắt đầu request trong một client; tối đa một retry cho lỗi tạm thời. Không retry nếu provider yêu cầu chờ quá 60 giây. Chưa điều phối quota giữa nhiều tiến trình.
 
-- Model cố định của release: `gemini-embedding-2`, vector 3072 chiều, một request `embedContent` cho một text.
-- Dữ liệu embedding: `title: {document title / section} | text: {chunk text}`.
-- Câu hỏi embedding: `task: question answering | query: {question}`.
-- Tính cosine bằng tích vô hướng của vector đã chuẩn hóa L2. Xếp theo điểm giảm dần, dùng source ID để phân xử khi bằng điểm; không có ngưỡng loại bỏ hoặc reranker.
-- `index/hci-v1/config.json` ghi hash đầu vào, số vector, template, chính sách ứng viên/ngữ cảnh và hash file index.
-- `index/hci-v1/requests/` lưu request/response kỹ thuật, không lưu khóa hoặc header xác thực. API response không trả model version thì ghi `model_returned: null`, không suy ra version.
-- Mặc định giãn ít nhất 5 giây giữa thời điểm bắt đầu các request trong một client; tối đa một lượt retry cho lỗi tạm thời. Không retry nếu nhà cung cấp yêu cầu chờ quá 60 giây. Đây không phải bộ điều phối quota giữa nhiều tiến trình.
+Định dạng input theo [hướng dẫn embedding](https://ai.google.dev/gemini-api/docs/embeddings); REST theo [API reference](https://ai.google.dev/api/embeddings). Các record lưu model yêu cầu; nếu API không trả model version thì giữ `model_returned: null`. Header/key không được ghi vào record.
 
-Định dạng embedding theo [hướng dẫn embedding](https://ai.google.dev/gemini-api/docs/embeddings); phương thức REST theo [API reference](https://ai.google.dev/api/embeddings).
+## Đo dev và xác minh
 
-## Xác minh offline
+16 câu đủ căn cứ của dev T02 v0.2.0 được chốt trong plan trước khi gửi câu hỏi đi. Đáp án/quote chuẩn chỉ dùng để chấm tại máy. Bốn câu thiếu căn cứ không thuộc mẫu số 16. Holdout không được đọc hoặc gửi đến API.
+
+Hit@5 đạt khi có ít nhất một chunk độc lập trong top 5 chứa một phần hoặc toàn bộ quote chuẩn đúng document/page. Quote được ánh xạ bằng chuỗi word tokens liên tiếp sau NFKC/casefold; không coi “đúng trang” là đủ. Một quote có thể trải qua nhiều chunk. **Độ bao phủ đầy đủ** chỉ đạt khi top 5 cộng ngữ cảnh chứa đủ mọi span quote; kết quả này được báo riêng để không đồng nhất hit với đủ căn cứ.
+
+Phạm vi chính: tài liệu được chọn. Phạm vi phụ: cả collection. Cả hai đạt 13/16 Hit@5, 12/16 đủ quote. Đây là kết quả trên dev; chưa đo khả năng khái quát trên holdout.
 
 ```powershell
 python -m unittest discover -s tests -v
-python scripts/verify_release.py
+python scripts/verify_t09b.py
 ```
 
-Lệnh xác minh đối chiếu PDF/hash, metadata, vector với raw response và phát lại đúng câu hỏi smoke từ cache mà không có API key, không gọi mạng. Đây là phát lại kết quả đã có, không phải một lượt truy xuất trực tuyến mới. Các unit test dùng vector tổng hợp để kiểm tra logic, không tính vào kết quả truy xuất thật.
+Có 27 kiểm tra offline với vector tổng hợp, không tính là phép đo truy xuất thật. Lệnh xác minh đối chiếu 63 vector với raw response, PDF/snapshot/checksum, ánh xạ quote và phát lại 16 câu trong cả hai phạm vi, không có API key và không gọi mạng.
 
-Kết quả trực tuyến của câu DEV-01 được lưu tại `evaluation/smoke-dev01/response.json`; phiếu đối chiếu quote tại `evaluation/smoke-dev01/review.json`. ID chuẩn cũ theo trang được ánh xạ bằng document, page và quote, không so trực tiếp với ID chunk mới.
-
-## Dựng lại từ dữ liệu bàn giao
+Để chạy một đợt dev mới từ cùng bộ T02 (đường dẫn có thể thay theo nơi lưu dữ liệu):
 
 ```powershell
-python -m rag_retrieval build --bundle data/hci-the-human --out index/hci-v2 --env-file .env
+python scripts/evaluate_dev.py prepare --collection index/hci-dsa-v1 --out evaluation/dev-new --dev-file ../../t03-bao/data/dev.json --bundle data/hci-the-human --bundle data/dsa-elementary-sorts
+python scripts/evaluate_dev.py run --collection index/hci-dsa-v1 --out evaluation/dev-new --env-file .env
 ```
 
-Chọn thư mục mới khi chỉ mục đã sẵn sàng. Nếu một đợt bị lỗi giữa chừng, chạy lại cùng lệnh để dùng các request thành công đã cache; đầu vào và cấu hình phải khớp build plan. Không chạy hai builder đồng thời trên cùng thư mục. `config.json` chỉ được xuất sau khi đủ vector; Retriever từ chối index thiếu, sai hash hoặc cấu hình không tương thích.
+Lệnh prepare tạo plan/gold mapping trước khi chạy. Lệnh run có thể tiếp tục đợt dở bằng cache và các case đã lưu; không thay đổi plan/index giữa chừng. Chỉ chạy một tiến trình trên mỗi output directory. Mọi thay đổi chính sách tiếp theo cần đợt/config mới, giữ kết quả baseline này.
 
-Để đóng băng lại đầu vào từ T04:
+## Dựng index mới
+
+Đặt các bundle T04 đã xác minh dưới `data/`, chọn output mới:
 
 ```powershell
-python scripts/prepare_hci.py --release-document ../../adaptive-reading-assistant-t04/data/processed/t04-release/hci-the-human --pdf ../../t03-bao/data/documents/the-human.pdf --out data/hci-new-snapshot
+python -m rag_retrieval build --bundle data/hci-the-human --out index/hci-dsa-v2/hci-the-human --env-file .env
+python -m rag_retrieval build --bundle data/dsa-elementary-sorts --out index/hci-dsa-v2/dsa-elementary-sorts --env-file .env
+python -m rag_retrieval collection --out index/hci-dsa-v2 --index index/hci-dsa-v2/hci-the-human --index index/hci-dsa-v2/dsa-elementary-sorts
 ```
 
-Để chạy smoke trực tuyến mới với bộ dev T02:
+Index chỉ sẵn sàng sau khi đủ vector. Nếu builder dở, cùng lệnh/cùng đầu vào sẽ dùng request thành công đã cache. Không chạy hai builder cùng thư mục. `scripts/prepare_document.py` sao chép/kiểm tra bundle cho một PDF; script `prepare_hci.py` cũ vẫn phục vụ T09.a.
 
-```powershell
-python scripts/smoke_dev.py --dev-file ../../t03-bao/data/dev.json --case-id DEV-01 --index index/hci-v1 --out evaluation/smoke-new --env-file .env
-```
-
-## Phạm vi và phần tích hợp tiếp
-
-Bản này phục vụ một tài liệu `hci-the-human`. Document ID khác bị từ chối trước khi gọi API. `pdf_url` là hợp đồng; module không tự đăng ký file vào FastAPI hoặc phục vụ HTTP. Bên tích hợp cần phục vụ `data/hci-the-human/the-human.pdf` tại `/files/hci-the-human.pdf`, đồng thời nạp snapshot `source-metadata.json` tương ứng.
-
-T09.b mở rộng HCI/DSA và đo 16 câu dev đủ căn cứ. Kết quả một câu smoke của T09.a không thay phép đo đó. Holdout không được đưa vào luồng build, smoke hoặc bàn giao này. Code/dữ liệu nguồn T02 và T04 được giữ nguyên.
+T09.a và gói ZIP cũ được giữ nguyên để đối chiếu. T09.b hoàn thành code/index/phép đo và ghi lỗi còn lại; mục tiêu nội bộ 14/16 chưa đạt. Các hướng cải thiện đề xuất chưa được triển khai: rà exclusion của văn bản dạng danh sách, mở rộng ngữ cảnh liền kề có giới hạn và cải thiện thứ hạng trên dev.

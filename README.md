@@ -8,6 +8,8 @@ T04 bổ sung [module xử lý PDF](pdf_processing/README.md) để trích chữ
 
 T09.a bổ sung [package truy xuất ngữ nghĩa HCI](retrieval/README.md), có hàm `Retriever.retrieve`, cấu hình index và [báo cáo kiểm tra](retrieval/BAO-CAO-T09A.md). PDF/index runtime được bàn giao bằng ZIP đính kèm task; truy vấn trực tuyến mới cần API key. Module được bàn giao để T13.a/T16 tích hợp, chưa tự thay luồng mock của backend.
 
+T09.b mở rộng [collection HCI/DSA](retrieval/README.md) với 63 vector, hỗ trợ lọc tài liệu và tìm trên cả bộ nguồn. [Kết quả 16 câu dev](retrieval/BAO-CAO-T09B.md): Hit@5 13/16, đủ mọi bằng chứng 12/16; mục tiêu nội bộ 14/16 chưa đạt, các ca trượt được giữ trong báo cáo. Runtime nằm trong ZIP T09.b đính kèm task.
+
 ## Chạy trên máy thành viên
 
 Cần **Python 3.10 trở lên**, **Node.js 24.x**, npm đi kèm và trình duyệt hiện đại. Chạy các lệnh từ thư mục gốc repo. Không cần Docker, cài SQLite riêng hay API key.

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "module_version": "0.1.0",
+  "status": "ready",
+  "created_at": "2026-10-31T01:41:36.460432+00:00",
+  "document_id": "dsa-elementary-sorts",
+  "input_sha256": {
+    "chunks.json": "544b4d92cc9c4255a6337bf54c087add561eff1c12f32d9afcc8e54e1950e3da",
+    "source-metadata.json": "7597e0a975e375993bee022ef4ba9dda45c3e8862ca1ec50dd1f3a893b8cbeb8",
+    "dsa-elementary-sorts.pdf": "f96fe86e31a8f67fb213834f3f10d3837e6c1ace5a1015829aaf754c0e098a2c"
+  },
+  "model": "gemini-embedding-2",
+  "dimensions": 3072,
+  "document_template": "title: {title} | text: {text}",
+  "query_template": "task: question answering | query: {question}",
+  "document_count": 1,
+  "chunk_count": 77,
+  "vector_count": 22,
+  "similarity": "cosine",
+  "normalization": "L2 at load/query",
+  "top_k_default": 5,
+  "candidate_policy": "retrieval_eligible=true",
+  "context_policy": "same-page same-section context-only chunks referencing a hit",
+  "index_sha256": {
+    "vectors.json": "9e448aad46df4d3b9620a980e1bec2c8839cb64d14610446005b83c79bde1ba0",
+    "sources.json": "c8d4eee23789d61aa38e3edc78a9476cac377e67bbf035bfb900602093eb76c0"
+  }
+}
