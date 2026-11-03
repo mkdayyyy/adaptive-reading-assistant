@@ -71,6 +71,19 @@ function sourceName(source) {
   return source.section || `Đoạn nguồn ${source.id}`;
 }
 
+function sourceQuote(source, maxLength = 90) {
+  const text = (source.text || '').replace(/\s+/g, ' ').trim();
+  return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
+}
+
+// A source may carry per-line boxes (bounding_boxes) extracted in T04, letting a
+// multi-line passage highlight each wrapped line precisely. Older/mock sources
+// provide only a single bbox; both shapes resolve to a non-empty box array here.
+function sourceBoxes(source) {
+  if (Array.isArray(source.bounding_boxes) && source.bounding_boxes.length) return source.bounding_boxes;
+  return source.bbox ? [source.bbox] : [];
+}
+
 function refreshSourceList() {
   const container = $('source-list');
   container.replaceChildren();
@@ -109,6 +122,12 @@ function refreshSelection() {
 }
 
 function activateSource(source, selectForQuestion = false) {
+  // Prepare for multi-document reading: a citation may point at a different
+  // document than the one on screen. Until that navigation exists, surface it
+  // rather than silently highlighting the wrong page.
+  if (source.document_id && state.document && source.document_id !== state.document.id) {
+    console.warn(`Dẫn nguồn thuộc tài liệu khác (${source.document_id}); chưa hỗ trợ mở đa tài liệu.`);
+  }
   state.focusSource = source;
   if (selectForQuestion) {
     state.selectedSource = source;
@@ -127,14 +146,17 @@ function activateSource(source, selectForQuestion = false) {
 }
 
 function scrollToSource(source) {
-  const overlay = [...$('source-overlays').children].find((element) => element.dataset.sourceId === source.id);
-  if (!overlay) return;
+  const overlays = [...$('source-overlays').children].filter((element) => element.dataset.sourceId === source.id);
+  if (!overlays.length) return;
   const stage = $('pdf-stage');
   const stageRect = stage.getBoundingClientRect();
-  const overlayRect = overlay.getBoundingClientRect();
-  if (overlayRect.top < stageRect.top + 20 || overlayRect.bottom > stageRect.bottom - 20) {
-    stage.scrollTop += overlayRect.top - stageRect.top - stage.clientHeight / 3;
-  }
+  // Center on the union of the source's line boxes so a multi-line passage is
+  // framed as one block rather than snapping to its first line.
+  const top = Math.min(...overlays.map((element) => element.getBoundingClientRect().top));
+  const bottom = Math.max(...overlays.map((element) => element.getBoundingClientRect().bottom));
+  const targetTop = stage.scrollTop + (top - stageRect.top) - (stage.clientHeight - (bottom - top)) / 2;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  stage.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
 let currentViewport = null;
@@ -145,19 +167,34 @@ function drawOverlays() {
   layer.replaceChildren();
   if (!currentViewport || !state.metadata) return;
   for (const source of state.metadata.sources.filter((item) => item.page_number === state.page)) {
-    const rect = bboxToViewportRect(source.bbox, currentPageHeight, currentViewport);
-    const button = makeElement('button', 'source-highlight');
-    button.type = 'button';
-    button.dataset.testid = 'source-highlight';
-    button.dataset.sourceId = source.id;
-    button.dataset.pageNumber = String(source.page_number);
-    button.classList.toggle('active', state.focusSource?.id === source.id);
-    button.setAttribute('aria-label', `Chọn nguồn: ${sourceName(source)}, trang ${source.page_number}`);
-    button.setAttribute('aria-pressed', String(state.selectedSource?.id === source.id));
-    button.title = `${sourceName(source)} · Bấm để hỏi về đoạn này`;
-    Object.assign(button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
-    button.addEventListener('click', () => activateSource(source, true));
-    layer.append(button);
+    const boxes = sourceBoxes(source);
+    const isActive = state.focusSource?.id === source.id;
+    const isSelected = state.selectedSource?.id === source.id;
+    boxes.forEach((box, lineIndex) => {
+      let rect;
+      try {
+        rect = bboxToViewportRect(box, currentPageHeight, currentViewport);
+      } catch {
+        // Skip a malformed line box rather than dropping the whole highlight.
+        return;
+      }
+      const button = makeElement('button', 'source-highlight');
+      button.type = 'button';
+      button.dataset.testid = 'source-highlight';
+      button.dataset.sourceId = source.id;
+      button.dataset.pageNumber = String(source.page_number);
+      button.dataset.lineIndex = String(lineIndex);
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-label', `Chọn nguồn: ${sourceName(source)}, trang ${source.page_number}`);
+      button.setAttribute('aria-pressed', String(isSelected));
+      // Only the first line box carries the accessible label/title; extra line
+      // boxes are decorative companions of the same source to avoid repetition.
+      if (lineIndex > 0) button.setAttribute('aria-hidden', 'true');
+      button.title = `${sourceName(source)} · Bấm để hỏi về đoạn này`;
+      Object.assign(button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+      button.addEventListener('click', () => activateSource(source, true));
+      layer.append(button);
+    });
   }
 }
 
@@ -340,12 +377,13 @@ function renderHistory() {
 function showAnswer(answer) {
   state.answer = answer;
   state.suggestion = null;
+  const insufficient = answer.status === 'insufficient_evidence';
   $('answer-empty').hidden = true;
   $('answer-card').hidden = false;
   $('answer-level').textContent = answer.level;
   $('answer-question').textContent = answer.question;
   $('answer-text').textContent = answer.answer;
-  $('answer-text').classList.toggle('insufficient', answer.status === 'insufficient_evidence');
+  $('answer-text').classList.toggle('insufficient', insufficient);
   $('adaptation-prompt').hidden = true;
   $('feedback-status').textContent = '';
   $('feedback-area').hidden = answer.status !== 'answered';
@@ -355,7 +393,15 @@ function showAnswer(answer) {
   }
   const container = $('citations');
   container.replaceChildren();
-  if (answer.citations.length) container.append(makeElement('p', '', 'KIỂM CHỨNG TRONG TÀI LIỆU'));
+  if (insufficient) {
+    // No fabricated citations: say plainly there is not enough evidence and
+    // clear any lingering highlight from a previous answer.
+    container.append(makeElement('p', 'citations-empty', 'Chưa đủ căn cứ trong tài liệu để dẫn nguồn cho câu hỏi này.'));
+    state.focusSource = null;
+    drawOverlays();
+    return;
+  }
+  container.append(makeElement('p', '', 'KIỂM CHỨNG TRONG TÀI LIỆU'));
   answer.citations.forEach((source, index) => {
     const button = makeElement('button', 'citation-button');
     button.type = 'button';
@@ -363,7 +409,11 @@ function showAnswer(answer) {
     button.dataset.sourceId = source.id;
     button.setAttribute('aria-label', `Xem nguồn ${index + 1}: ${sourceName(source)}, trang ${source.page_number}`);
     const copy = makeElement('span', 'citation-copy');
-    copy.append(makeElement('strong', '', sourceName(source)), makeElement('small', '', `Trang ${source.page_number} · Xem đoạn được tô sáng`));
+    copy.append(
+      makeElement('strong', '', sourceName(source)),
+      makeElement('small', 'citation-location', `Trang ${source.page_number} · Xem đoạn được tô sáng`),
+      makeElement('small', 'citation-quote', `“${sourceQuote(source)}”`),
+    );
     button.append(makeElement('span', 'citation-index', `[${index + 1}]`), copy, makeElement('span', '', '↗'));
     button.addEventListener('click', () => activateSource(source));
     container.append(button);
