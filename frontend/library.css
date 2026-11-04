@@ -1,0 +1,85 @@
+.library-list {
+  display: grid;
+  gap: 4px;
+  margin: -20px -4px 25px;
+}
+
+.library-item {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #78897d;
+  background: transparent;
+  text-align: left;
+}
+
+.library-item:hover {
+  border-color: #e2eade;
+  background: #f5f8f2;
+  color: #376954;
+}
+
+.library-item[aria-current="page"] {
+  border-color: #dfeadf;
+  color: #2d6a59;
+  background: #eef5ef;
+}
+
+.library-item[aria-current="page"] .library-open {
+  color: #4a8069;
+  font-size: 7px;
+}
+
+.library-file-badge {
+  flex: 0 0 auto;
+  padding: 4px 3px;
+  border: 1px solid #e3c6b6;
+  border-radius: 3px;
+  color: #9b6c4d;
+  background: #fffaf6;
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: .3px;
+}
+
+.library-item-copy {
+  min-width: 0;
+}
+
+.library-item-copy strong,
+.library-item-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-item-copy strong {
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.library-item-copy small {
+  margin-top: 2px;
+  color: #9da89e;
+  font-size: 8px;
+}
+
+.library-open {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #99a58f;
+  font-size: 11px;
+}
+
+@media (max-width: 1200px) {
+  .library-item-copy strong {
+    font-size: 8px;
+  }
+}

@@ -4,7 +4,15 @@ const schemas = JSON.parse(readFileSync(new URL('../contracts/schemas.json', imp
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const response = (name, description = 'Success') => ({ description, content: { 'application/json': { schema: ref(name) } } });
 const errors = Object.fromEntries([400, 404, 413, 415, 422, 500].map((code) => [code, response('ErrorResponse', `HTTP ${code}`)]));
+const quizErrors = {
+  ...errors,
+  502: response('ErrorResponse', 'Quiz service returned an invalid response'),
+  503: response('ErrorResponse', 'Quiz service is unavailable'),
+};
 const documentParam = { name: 'documentId', in: 'path', required: true, schema: { type: 'string' } };
+const quizDocumentParam = { name: 'document_id', in: 'query', required: true, schema: { type: 'string', minLength: 1 } };
+const quizTopicParam = { name: 'topic_id', in: 'query', required: true, schema: { type: 'string', minLength: 1 } };
+const quizSourceParam = { name: 'source_id', in: 'query', required: false, schema: { type: 'string', minLength: 1 } };
 const request = (name) => ({ required: true, content: { 'application/json': { schema: ref(name) } } });
 export const openapi = {
   openapi: '3.1.0',
@@ -18,7 +26,13 @@ export const openapi = {
       get: { operationId: 'listQuestions', description: 'Latest 50 questions, newest first.', parameters: [{ name: 'document_id', in: 'query', required: true, schema: { type: 'string', minLength: 1 } }], responses: { 200: response('HistoryResponse'), 404: errors[404], 422: errors[422], 500: errors[500] } },
       post: { operationId: 'askQuestion', requestBody: request('QuestionRequest'), responses: { 201: response('QuestionResponse'), ...errors } }
     },
-    '/questions/{questionId}/feedback': { post: { operationId: 'submitFeedback', parameters: [{ name: 'questionId', in: 'path', required: true, schema: { type: 'string' } }], requestBody: request('FeedbackRequest'), responses: { 200: response('FeedbackResponse'), ...errors } } }
+    '/questions/{questionId}/feedback': { post: { operationId: 'submitFeedback', parameters: [{ name: 'questionId', in: 'path', required: true, schema: { type: 'string' } }], requestBody: request('FeedbackRequest'), responses: { 200: response('FeedbackResponse'), ...errors } } },
+    '/quizzes/catalog': { get: { operationId: 'getQuizCatalog', responses: { 200: response('QuizCatalog'), ...quizErrors } } },
+    '/quizzes': { get: { operationId: 'listQuizzes', parameters: [quizDocumentParam, quizTopicParam, quizSourceParam], responses: { 200: response('QuizList'), ...quizErrors } } },
+    '/quiz-attempts': {
+      get: { operationId: 'listQuizAttempts', parameters: [quizDocumentParam], responses: { 200: response('QuizAttemptHistory'), ...quizErrors } },
+      post: { operationId: 'submitQuiz', requestBody: request('QuizAttemptRequest'), responses: { 201: response('QuizAttemptResult'), ...quizErrors } }
+    }
   },
   components: { schemas: JSON.parse(JSON.stringify(schemas.$defs).replaceAll('#/$defs/', '#/components/schemas/')) }
 };

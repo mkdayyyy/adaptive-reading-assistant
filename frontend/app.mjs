@@ -4,6 +4,26 @@ import { bboxToViewportRect } from '/shared/coordinates.mjs';
 pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.mjs';
 
 const $ = (id) => document.getElementById(id);
+const libraryDocuments = {
+  'hci-reading-sample': {
+    title: 'HCI Reading Notes',
+    file_name: 'hci-reading-sample.pdf',
+    pdf_url: '/files/hci-reading-sample.pdf',
+    supportsQuestions: true,
+  },
+  'hci-the-human': {
+    title: 'HCI · The Human',
+    file_name: 'the-human.pdf',
+    pdf_url: '/files/documents/hci-the-human.pdf',
+    supportsQuestions: false,
+  },
+  'dsa-elementary-sorts': {
+    title: 'DSA · Elementary Sorts',
+    file_name: 'dsa-elementary-sorts.pdf',
+    pdf_url: '/files/documents/dsa-elementary-sorts.pdf',
+    supportsQuestions: false,
+  },
+};
 const state = {
   document: null,
   metadata: null,
@@ -18,6 +38,9 @@ const state = {
   answer: null,
   history: [],
   suggestion: null,
+  quizCatalog: null,
+  quizQuestions: [],
+  quizBusy: false,
   ready: false,
   asking: false,
   feedbackBusy: false,
@@ -30,6 +53,7 @@ let resizeTimer;
 let selectionDebounce;
 let lastStageWidth = 0;
 let retryAction = initialize;
+let documentLoadVersion = 0;
 
 async function api(path, options = {}) {
   const controller = new AbortController();
@@ -87,6 +111,9 @@ function sourceBoxes(source) {
 function refreshSourceList() {
   const container = $('source-list');
   container.replaceChildren();
+  if (!state.metadata.sources.length) {
+    container.append(makeElement('p', 'muted', 'Chưa có metadata đoạn nguồn cho tài liệu này.'));
+  }
   for (const source of state.metadata.sources) {
     const button = makeElement('button', 'source-link');
     button.type = 'button';
@@ -248,7 +275,10 @@ function queueRender(scrollToFocusedSource = false) {
       await renderTask.promise;
       if (version !== renderVersion) return;
       currentViewport = viewport;
-      const pageMetadata = state.metadata.pages.find((item) => item.page_number === state.page);
+      const pageMetadata = state.metadata.pages.find((item) => item.page_number === state.page) ?? {
+        width: originalViewport.width,
+        height: originalViewport.height,
+      };
       currentPageHeight = pageMetadata.height;
       drawOverlays();
       $('page-size').textContent = `${Math.round(pageMetadata.width)} × ${Math.round(pageMetadata.height)} pt`;
@@ -480,6 +510,226 @@ async function sendFeedback(understood) {
   }
 }
 
+function setQuizStatus(message, isError = false) {
+  $('quiz-status').textContent = message;
+  $('quiz-status').classList.toggle('error', isError);
+}
+
+function quizDocumentLabel(documentId) {
+  return {
+    'hci-reading-sample': `${state.document?.title ?? 'HCI Reading Notes'} · đang đọc`,
+    'hci-the-human': 'HCI · The Human',
+    'dsa-elementary-sorts': 'DSA · Elementary Sorts',
+  }[documentId] ?? documentId;
+}
+
+function clearQuizResults() {
+  state.quizQuestions = [];
+  $('quiz-form').hidden = true;
+  $('quiz-list').replaceChildren();
+  $('quiz-result').hidden = true;
+  $('quiz-result').replaceChildren();
+}
+
+function updateQuizTopics() {
+  const documentId = $('quiz-document').value;
+  const topics = state.quizCatalog.topics.filter((item) => item.document_id === documentId);
+  const topicSelect = $('quiz-topic');
+  topicSelect.replaceChildren(new Option('Chọn chủ đề', ''));
+  for (const topic of topics) {
+    const label = `${topic.subject} · ${topic.topic_id.split('.').slice(1).join(' ').replaceAll('-', ' ')}`;
+    topicSelect.add(new Option(label, topic.topic_id));
+  }
+  topicSelect.disabled = topics.length === 0;
+  const sourceSelect = $('quiz-source');
+  sourceSelect.replaceChildren(new Option('Tất cả nguồn trong chủ đề', ''));
+  sourceSelect.disabled = true;
+  $('quiz-load').disabled = true;
+  clearQuizResults();
+  if (!topics.length) {
+    setQuizStatus(`Chưa có quiz phù hợp với tài liệu “${quizDocumentLabel(documentId)}”. Bạn vẫn có thể đặt câu hỏi và chọn mức giải thích bên dưới.`);
+    return;
+  }
+  setQuizStatus('Chọn chủ đề đang học để chỉ xem quiz tương ứng.');
+}
+
+function updateQuizSources() {
+  const documentId = $('quiz-document').value;
+  const topicId = $('quiz-topic').value;
+  const sources = state.quizCatalog.sources.filter((item) => item.document_id === documentId && item.topic_id === topicId);
+  const sourceSelect = $('quiz-source');
+  sourceSelect.replaceChildren(new Option('Tất cả nguồn trong chủ đề', ''));
+  for (const source of sources) {
+    const label = `${source.source_id} · trang ${source.page_number}`;
+    sourceSelect.add(new Option(label, source.source_id));
+  }
+  sourceSelect.disabled = !topicId || sources.length === 0;
+  $('quiz-load').disabled = !topicId;
+  clearQuizResults();
+  if (topicId) setQuizStatus('Bấm “Tải quiz phù hợp” để xem câu hỏi theo chủ đề và nguồn đã chọn.');
+  else setQuizStatus('Chọn chủ đề đang học để chỉ xem quiz tương ứng.');
+}
+
+function quizSourceLink(source) {
+  const link = makeElement('a', 'quiz-source-link', `Nguồn ${source.source_id} · trang ${source.page_number}`);
+  link.href = `/files/documents/${encodeURIComponent(source.document_id)}.pdf#page=${source.page_number}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  return link;
+}
+
+function renderQuizQuestions(questions) {
+  const container = $('quiz-list');
+  container.replaceChildren();
+  for (const [index, question] of questions.entries()) {
+    const card = makeElement('fieldset', 'quiz-question');
+    const legend = makeElement('legend', '', `${index + 1}. ${question.stem}`);
+    const meta = makeElement('div', 'quiz-question-meta');
+    meta.append(makeElement('span', '', question.difficulty), quizSourceLink(question.source));
+    card.append(legend, meta);
+    for (const option of question.options) {
+      const optionId = `quiz-${question.id}-${option.id}`;
+      const label = makeElement('label', 'quiz-option');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `answer-${question.id}`;
+      input.value = option.id;
+      input.required = true;
+      input.dataset.questionId = question.id;
+      input.id = optionId;
+      label.htmlFor = optionId;
+      label.append(input, makeElement('span', 'quiz-option-id', option.id), makeElement('span', '', option.text));
+      card.append(label);
+    }
+    container.append(card);
+  }
+}
+
+async function loadQuizzes() {
+  const documentId = $('quiz-document').value;
+  const topicId = $('quiz-topic').value;
+  if (!documentId || !topicId) {
+    updateQuizTopics();
+    return;
+  }
+  clearQuizResults();
+  $('quiz-load').disabled = true;
+  setQuizStatus('Đang tải quiz theo chủ đề và nguồn đã chọn…');
+  const query = new URLSearchParams({ document_id: documentId, topic_id: topicId });
+  if ($('quiz-source').value) query.set('source_id', $('quiz-source').value);
+  try {
+    const response = await api(`/quizzes?${query}`);
+    state.quizQuestions = response.questions;
+    if (!response.questions.length) {
+      $('quiz-form').hidden = true;
+      setQuizStatus('Không có quiz phù hợp với chủ đề và nguồn đang chọn. Bạn vẫn có thể tiếp tục hỏi đáp và chọn mức hỗ trợ.');
+      return;
+    }
+    renderQuizQuestions(response.questions);
+    $('quiz-form').hidden = false;
+    setQuizStatus(`${response.questions.length} câu hỏi phù hợp với chủ đề và nguồn đang học.`);
+  } catch (error) {
+    setQuizStatus(`Chưa tải được quiz: ${error.message} Hỏi đáp vẫn hoạt động bình thường.`, true);
+  } finally {
+    $('quiz-load').disabled = !topicId;
+  }
+}
+
+function renderQuizAttempt(attempt, questions = state.quizQuestions) {
+  const result = $('quiz-result');
+  result.replaceChildren();
+  result.hidden = false;
+  const { correct, total, percentage } = attempt.score;
+  result.append(makeElement('h4', '', `Kết quả: ${correct}/${total} câu đúng · ${percentage}%`));
+  const stems = new Map(questions.map((question) => [question.id, question.stem]));
+  for (const answer of attempt.answers) {
+    const item = makeElement('article', `quiz-answer-result ${answer.is_correct ? 'correct' : 'incorrect'}`);
+    item.append(
+      makeElement('strong', '', `${answer.is_correct ? 'Đúng' : 'Chưa đúng'} · ${stems.get(answer.question_id) ?? answer.question_id}`),
+      makeElement('p', '', `Đáp án của bạn: ${answer.selected_option} · Đáp án đúng: ${answer.correct_option}`),
+      makeElement('p', 'quiz-explanation', answer.explanation),
+      quizSourceLink(answer.source),
+    );
+    result.append(item);
+  }
+}
+
+async function loadQuizHistory(documentId) {
+  try {
+    const response = await api(`/quiz-attempts?document_id=${encodeURIComponent(documentId)}`);
+    const container = $('quiz-history-list');
+    container.replaceChildren();
+    $('quiz-history').hidden = response.attempts.length === 0;
+    for (const attempt of response.attempts.slice(0, 5)) {
+      const date = new Date(attempt.created_at).toLocaleString('vi-VN');
+      const item = makeElement('p', 'quiz-history-item', `${attempt.topic_id} · ${attempt.score.correct}/${attempt.score.total} (${attempt.score.percentage}%) · ${date}`);
+      container.append(item);
+    }
+  } catch (error) {
+    $('quiz-history').hidden = true;
+    setQuizStatus(`Chưa tải được kết quả quiz đã lưu: ${error.message} Hỏi đáp vẫn hoạt động bình thường.`, true);
+  }
+}
+
+async function submitQuiz(event) {
+  event.preventDefault();
+  if (state.quizBusy || !state.quizQuestions.length) return;
+  const selected = new Map([...$('quiz-form').querySelectorAll('input[type="radio"]:checked')]
+    .map((input) => [input.dataset.questionId, input.value]));
+  if (selected.size !== state.quizQuestions.length) {
+    setQuizStatus('Hãy chọn một đáp án cho mỗi câu trước khi nộp.', true);
+    $('quiz-form').querySelector('input[type="radio"]:not(:checked)')?.focus();
+    return;
+  }
+  const request = {
+    document_id: $('quiz-document').value,
+    topic_id: $('quiz-topic').value,
+    answers: state.quizQuestions.map((question) => ({ question_id: question.id, selected_option: selected.get(question.id) })),
+  };
+  const submittedQuestions = [...state.quizQuestions];
+  if ($('quiz-source').value) request.source_id = $('quiz-source').value;
+  state.quizBusy = true;
+  $('quiz-submit').disabled = true;
+  for (const id of ['quiz-document', 'quiz-topic', 'quiz-source', 'quiz-load']) $(id).disabled = true;
+  setQuizStatus('Đang chấm và lưu kết quả…');
+  try {
+    const attempt = await api('/quiz-attempts', { method: 'POST', body: JSON.stringify(request) });
+    renderQuizAttempt(attempt, submittedQuestions);
+    setQuizStatus('Đã chấm điểm và lưu kết quả vào SQLite.');
+    await loadQuizHistory(request.document_id);
+  } catch (error) {
+    setQuizStatus(`Chưa nộp được quiz: ${error.message}`, true);
+  } finally {
+    state.quizBusy = false;
+    $('quiz-submit').disabled = false;
+    $('quiz-document').disabled = false;
+    $('quiz-topic').disabled = $('quiz-topic').options.length <= 1;
+    $('quiz-source').disabled = $('quiz-source').options.length <= 1;
+    $('quiz-load').disabled = !$('quiz-topic').value;
+  }
+}
+
+async function initializeQuiz() {
+  try {
+    state.quizCatalog = await api('/quizzes/catalog');
+    const documentSelect = $('quiz-document');
+    documentSelect.replaceChildren();
+    const documents = [
+      { document_id: state.document.id },
+      ...state.quizCatalog.documents.filter((item) => item.document_id !== state.document.id),
+    ];
+    for (const document of documents) {
+      documentSelect.add(new Option(quizDocumentLabel(document.document_id), document.document_id));
+    }
+    documentSelect.value = state.document.id;
+    documentSelect.disabled = false;
+    updateQuizTopics();
+    await loadQuizHistory(state.document.id);
+  } catch (error) {
+    setQuizStatus(`Không kết nối được dịch vụ quiz: ${error.message} Hỏi đáp và chọn mức hỗ trợ vẫn hoạt động bình thường.`, true);
+  }
+}
+
 function updateLevelDescription() {
   $('level-description').textContent = {
     M1: 'Ngắn gọn, vào ý chính', M2: 'Có diễn giải và ví dụ', M3: 'Chia nhỏ theo từng bước',
@@ -487,48 +737,139 @@ function updateLevelDescription() {
 }
 
 async function initialize() {
-  state.ready = false;
-  $('ask-button').disabled = true;
-  setStatus();
-  $('connection-text').textContent = 'Đang kết nối';
-  $('connection').classList.remove('error', 'connected');
-  try {
-    const [, documentResponse] = await Promise.all([api('/health'), api('/documents')]);
-    const sourceDocument = documentResponse.documents[0];
-    if (!sourceDocument) throw new Error('Chưa có tài liệu mẫu trong cơ sở dữ liệu.');
-    state.document = sourceDocument;
-    const [metadata, history] = await Promise.all([
-      api(`/documents/${encodeURIComponent(sourceDocument.id)}/sources`),
-      api(`/questions?document_id=${encodeURIComponent(sourceDocument.id)}`),
-    ]);
-    state.metadata = metadata;
-    state.history = history.questions;
-    $('document-title').textContent = sourceDocument.title;
-    $('document-description').textContent = `${sourceDocument.file_name} · ${sourceDocument.page_count} trang`;
-    $('document-hash').textContent = sourceDocument.sha256;
-    $('provenance-text').textContent = typeof sourceDocument.provenance === 'string' ? sourceDocument.provenance : JSON.stringify(sourceDocument.provenance);
-    $('open-pdf').href = sourceDocument.pdf_url;
-    refreshSourceList();
-    renderHistory();
-    if (state.pdf) await state.pdf.destroy();
-    state.pdf = await pdfjs.getDocument({ url: sourceDocument.pdf_url, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
-    state.page = Math.min(state.page, state.pdf.numPages);
-    $('page-total').textContent = String(state.pdf.numPages);
-    await queueRender();
-    state.ready = true;
-    $('ask-button').disabled = false;
-    $('connection-text').textContent = 'API & DB sẵn sàng';
-    $('connection').classList.add('connected');
-    updateReaderControls();
-  } catch (error) {
-    $('connection-text').textContent = 'Chưa kết nối';
-    $('connection').classList.add('error');
-    $('pdf-loading').hidden = true;
-    setStatus(error.message, true, initialize);
+  await openDocument('hci-reading-sample');
+}
+
+function updateLibrarySelection(documentId) {
+  for (const button of document.querySelectorAll('.library-item[data-document-id]')) {
+    const active = button.dataset.documentId === documentId;
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+    button.querySelector('.library-open').textContent = active ? '●' : '↗';
   }
 }
 
+async function openDocument(documentId) {
+  const documentConfig = libraryDocuments[documentId];
+  if (!documentConfig) {
+    setStatus('Không tìm thấy tài liệu đã chọn.', true);
+    return;
+  }
+  if (state.document?.id === documentId) return;
+  const version = ++documentLoadVersion;
+  state.ready = false;
+  $('ask-button').disabled = true;
+  $('question').disabled = true;
+  $('connection-text').textContent = 'Đang mở tài liệu';
+  $('connection').classList.remove('error', 'connected');
+  $('pdf-loading').hidden = false;
+  $('paper-shell').hidden = true;
+  setStatus();
+  renderTask?.cancel();
+  textLayerTask?.cancel();
+  try {
+    let sourceDocument;
+    let metadata;
+    let history;
+    const setupRequests = documentId === 'hci-reading-sample'
+      ? Promise.all([
+        api('/documents'),
+        api(`/documents/${encodeURIComponent(documentId)}/sources`),
+        api(`/questions?document_id=${encodeURIComponent(documentId)}`),
+      ])
+      : Promise.resolve(null);
+    const [setup, pdf] = await Promise.all([
+      setupRequests,
+      pdfjs.getDocument({ url: documentConfig.pdf_url, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise,
+    ]);
+    const [documentResponse, sourceMetadata, questionHistory] = setup ?? [null, null, null];
+    if (version !== documentLoadVersion) {
+      await pdf.destroy();
+      return;
+    }
+    sourceDocument = documentResponse?.documents.find((item) => item.id === documentId) ?? {
+      id: documentId,
+      ...documentConfig,
+      page_count: pdf.numPages,
+    };
+    metadata = sourceMetadata ?? {
+      schema_version: '1.0.0',
+      document: sourceDocument,
+      pages: [],
+      sources: [],
+    };
+    history = questionHistory?.questions ?? [];
+    if (state.pdf) await state.pdf.destroy();
+    state.document = sourceDocument;
+    state.metadata = metadata;
+    state.history = history;
+    state.pdf = pdf;
+    state.page = 1;
+    state.zoom = 1;
+    state.focusSource = null;
+    state.selectedSource = null;
+    state.textSelection = null;
+    state.answer = null;
+    state.suggestion = null;
+    $('question').value = '';
+    $('question').disabled = !documentConfig.supportsQuestions;
+    $('answer-empty').hidden = false;
+    $('answer-card').hidden = true;
+    $('selected-passage').hidden = true;
+    $('question-context').hidden = true;
+    $('document-title').textContent = sourceDocument.title;
+    $('document-description').textContent = `${sourceDocument.file_name} · ${pdf.numPages} trang`;
+    $('document-hash').textContent = sourceDocument.sha256 ?? 'Chưa có metadata SHA-256.';
+    $('provenance-text').textContent = sourceDocument.provenance
+      ? (typeof sourceDocument.provenance === 'string' ? sourceDocument.provenance : JSON.stringify(sourceDocument.provenance))
+      : 'Tài liệu tham khảo được cung cấp trong bộ tài liệu học tập.';
+    $('open-pdf').href = sourceDocument.pdf_url;
+    $('page-total').textContent = String(pdf.numPages);
+    $('document-support').hidden = documentConfig.supportsQuestions;
+    $('suggested-questions').hidden = !documentConfig.supportsQuestions;
+    $('ask-button').disabled = true;
+    $('document-support').textContent = documentConfig.supportsQuestions
+      ? ''
+      : 'Đang đọc PDF. Hỏi đáp hiện được bật cho HCI Reading Notes; bạn vẫn có thể làm quiz theo tài liệu này.';
+    updateLibrarySelection(documentId);
+    refreshSourceList();
+    renderHistory();
+    $('source-count').textContent = String(metadata.sources.length).padStart(2, '0');
+    if (state.quizCatalog) {
+      $('quiz-document').value = documentId;
+      updateQuizTopics();
+      void loadQuizHistory(documentId);
+    }
+    await queueRender();
+    state.ready = true;
+    $('question').disabled = !documentConfig.supportsQuestions;
+    $('ask-button').disabled = !documentConfig.supportsQuestions;
+    $('connection-text').textContent = 'API & DB sẵn sàng';
+    $('connection').classList.add('connected');
+    updateReaderControls();
+    if (!state.quizCatalog) void initializeQuiz();
+  } catch (error) {
+    if (version !== documentLoadVersion) return;
+    $('connection-text').textContent = 'Chưa kết nối';
+    $('connection').classList.add('error');
+    $('pdf-loading').hidden = true;
+    setStatus(error.message, true, () => openDocument(documentId));
+  }
+}
+
+$('library-list')?.addEventListener('click', (event) => {
+  const button = event.target.closest('.library-item[data-document-id]');
+  if (!button) return;
+  void openDocument(button.dataset.documentId);
+});
 $('ask-form').addEventListener('submit', askQuestion);
+$('quiz-document').addEventListener('change', () => {
+  updateQuizTopics();
+  if (state.quizCatalog) void loadQuizHistory($('quiz-document').value);
+});
+$('quiz-topic').addEventListener('change', updateQuizSources);
+$('quiz-load').addEventListener('click', loadQuizzes);
+$('quiz-form').addEventListener('submit', submitQuiz);
 $('retry-button').addEventListener('click', () => retryAction());
 $('level').addEventListener('change', updateLevelDescription);
 $('clear-source').addEventListener('click', () => {

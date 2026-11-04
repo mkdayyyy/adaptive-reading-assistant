@@ -2,19 +2,24 @@
 
 Ứng dụng mẫu của Nhóm 4 gồm giao diện đọc PDF, HTTP API, SQLite và hợp đồng dữ liệu dùng chung. Mở PDF hai trang, chọn một đoạn nguồn, gửi câu hỏi, nhận giải thích ở mức M1/M2/M3 rồi bấm dẫn nguồn để quay về đúng trang và vùng văn bản. Câu hỏi và phản hồi được lưu vào DB.
 
-Backend hiện chạy bằng Node.js để cả nhóm dùng chung một runtime khi khởi tạo project. API đã được tách thành contract; backend Python/RAG về sau có thể triển khai cùng request/response mà frontend vẫn giữ cách gọi hiện tại.
+Node.js phục vụ trình đọc, hỏi đáp và proxy API; Python/FastAPI phụ trách lọc, chấm quiz và lưu kết quả vào cùng SQLite. Hai dịch vụ được khởi động cùng nhau, frontend chỉ gọi một origin và API contract dùng chung được định nghĩa trong repo.
 
 ## Chạy trên máy thành viên
 
-Cần **Node.js 24.x**, npm đi kèm và trình duyệt hiện đại. Chạy các lệnh từ thư mục gốc repo. Không cần Docker, cài SQLite riêng hay API key.
+Cần **Node.js 24.x**, **Python 3.10+**, npm/pip và trình duyệt hiện đại. SQLite dùng thư viện có sẵn của Node/Python; không cần cài SQLite riêng hay API key.
 
 ```powershell
 node --version
+python --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 npm ci
 npm run dev
 ```
 
-Mở **http://localhost:3000**. Máy chủ mặc định lắng nghe ở `127.0.0.1:3000`, phục vụ cả frontend và API nên không cần chạy thêm một terminal frontend. `npm run dev` theo dõi thay đổi backend; sau khi sửa HTML/CSS/JS frontend, tải lại trang trình duyệt.
+Mở **http://localhost:3000**. `npm run dev` khởi động FastAPI cho quiz ở cổng 8000 và Node.js cho giao diện/API hiện có ở cổng 3000; cả hai dùng chung SQLite. Một lệnh Ctrl+C dừng cả hai. Node theo dõi thay đổi backend; sau khi sửa HTML/CSS/JS frontend, tải lại trang.
+
+Trên Bash/macOS/Linux, tạo môi trường và cài gói bằng `python3 -m venv .venv` và `./.venv/bin/python -m pip install -r requirements.txt`. Sau đó vẫn chạy `npm run dev`.
 
 Nếu muốn cấu hình riêng, sao chép file mẫu **trước khi chạy**:
 
@@ -28,7 +33,7 @@ Trên Bash dùng `cp .env.example .env`. Bỏ qua bước này vẫn chạy đư
 npm start
 ```
 
-Lần đầu khởi động, backend tự tạo `data/app.sqlite`, áp dụng migration trong `backend/migrations/` rồi seed tài liệu, hai trang và bốn đoạn nguồn từ `data/source-metadata.json`. Khởi động lại vẫn giữ câu hỏi và phản hồi đã lưu; migration có bảng ghi phiên bản để không chạy lặp. Nếu Node in `ExperimentalWarning` cho `node:sqlite`, đó là cảnh báo API SQLite tích hợp của Node 24, không phải thông báo khởi động thất bại.
+Lần đầu khởi động, FastAPI tạo bảng lưu kết quả quiz; Node tạo `data/app.sqlite`, áp dụng migration trong `backend/migrations/` rồi seed tài liệu, hai trang và bốn đoạn nguồn từ `data/source-metadata.json`. Cả hai dùng chung đường dẫn DB. Khởi động lại vẫn giữ câu hỏi, phản hồi và kết quả quiz; migration có bảng ghi phiên bản để không chạy lặp. Nếu Node in `ExperimentalWarning` cho `node:sqlite`, đó là cảnh báo API SQLite tích hợp của Node 24, không phải thông báo khởi động thất bại.
 
 | Biến môi trường | Mặc định | Ý nghĩa |
 | --- | --- | --- |
@@ -36,6 +41,7 @@ Lần đầu khởi động, backend tự tạo `data/app.sqlite`, áp dụng mi
 | `PORT` | `3000` | Cổng HTTP; đổi khi máy đang có tiến trình dùng cổng này |
 | `DATABASE_PATH` | `./data/app.sqlite` | Đường dẫn SQLite, tương đối với thư mục đang chạy lệnh |
 | `API_MODE` | `mock` | Phiên bản này chỉ chấp nhận `mock` |
+| `QUIZ_API_URL` | `http://127.0.0.1:8000` | URL nội bộ của dịch vụ FastAPI chấm quiz |
 | `PLAYWRIGHT_EXECUTABLE_PATH` | Không đặt | Tùy chọn khi chạy E2E: đường dẫn đầy đủ đến Chrome/Edge/Chromium |
 
 `.env.example` chỉ chứa cấu hình local, không chứa API key thật. `.env`, file SQLite và file phụ WAL/SHM được Git bỏ qua. Không thêm khóa dịch vụ vào frontend hoặc file mẫu khi tích hợp AI sau này.
@@ -47,12 +53,16 @@ backend/
   server.mjs                 Điểm khởi động HTTP
   app.mjs                    Route, kiểm tra payload, phục vụ frontend/PDF
   database.mjs               SQLite, migration và seed
+  quiz_api.py                FastAPI lọc quiz, chấm answer key và lưu kết quả
   mock.mjs                   Chọn nguồn và trả lời mẫu theo M1/M2/M3
   migrations/001_initial.sql Bảng tài liệu, trang, nguồn, câu hỏi, phản hồi
+  migrations/002_quiz_attempts.sql Bảng lịch sử nộp quiz
 frontend/
-  index.html                 Giao diện đọc và hỏi
+  index.html                 Giao diện thư viện, đọc và hỏi
   app.mjs                    Gọi API, render PDF.js, tô nguồn và lịch sử
   styles.css                 Giao diện responsive
+  library.css                Danh sách ba PDF trong thư viện tài liệu
+  quiz.css                   Giao diện lọc, nộp và xem kết quả quiz
 contracts/
   schemas.json               JSON Schema chính thức cho request/response
   openapi.json               OpenAPI 3.1 được sinh từ schemas.json
@@ -61,9 +71,12 @@ shared/
   coordinates.mjs            Chuyển bbox PDF sang vùng hiển thị
 data/
   hci-reading-sample.pdf      PDF nguồn thật, 2 trang
+  documents/                  PDF T06: The Human và Elementary Sorts
+  quiz-bank.json              Câu hỏi, answer key, giải thích, nguồn tham chiếu
   source-metadata.json       Xuất xứ, SHA-256, page và bbox trích từ PDF
   app.sqlite                 DB runtime tự tạo, không commit
 scripts/
+  run-app.mjs                 Khởi chạy/dừng Node và FastAPI cùng nhau
   build-fixture.mjs           Tái tạo PDF và metadata
   verify-fixture.mjs          Đối chiếu metadata với PDF thực tế
   generate-openapi.mjs        Sinh/kiểm tra OpenAPI
@@ -82,9 +95,17 @@ Base URL: `http://localhost:3000/api/v1`. Tất cả request POST dùng `Content
 | `POST` | `/questions` | `201`, câu trả lời và `citations` chứa đầy đủ page/bbox |
 | `GET` | `/questions?document_id=hci-reading-sample` | `{ "questions": [...] }`, tối đa 50 câu gần nhất, mới nhất trước; `document_id` bắt buộc |
 | `POST` | `/questions/:questionId/feedback` | Ghi nhận đã hiểu/chưa hiểu, đề xuất mức cần xác nhận |
+| `GET` | `/quizzes/catalog` | Tài liệu, topic và source ID có trong ngân hàng quiz |
+| `GET` | `/quizzes?document_id=...&topic_id=...&source_id=...` | Quiz đúng tài liệu/topic; `source_id` tùy chọn. Response không gửi answer key |
+| `POST` | `/quiz-attempts` | Chấm đáp án bằng answer key trong JSON và lưu answers/score vào SQLite |
+| `GET` | `/quiz-attempts?document_id=...` | Tối đa 50 kết quả quiz đã lưu gần nhất |
 | `GET` | `/openapi.json` | File contract tại `/api/v1/openapi.json` |
 
 PDF được phục vụ riêng tại `/files/hci-reading-sample.pdf`. Các ID đoạn nguồn mẫu là `s1-visibility`, `s2-control` ở trang 1 và `s3-feedback`, `s4-adaptation` ở trang 2.
+Quiz source mở PDF tương ứng tại `/files/documents/hci-the-human.pdf` hoặc `/files/documents/dsa-elementary-sorts.pdf`, đúng trang theo metadata trong ngân hàng.
+Chọn một PDF trong thư viện bên trái để thay tài liệu đang mở trong cùng trình đọc; trang và tên tài liệu được cập nhật, bộ lọc quiz chuyển theo tài liệu. HCI Reading Notes hiện hỗ trợ hỏi đáp/dẫn nguồn; hai PDF T06 hỗ trợ đọc và quiz, còn hỏi đáp tài liệu chưa được nối vào backend.
+
+Quiz chỉ hiển thị sau khi chọn tài liệu, topic và có thể lọc thêm source. Mặc định giao diện đang đọc `hci-reading-sample`, tài liệu này không có quiz trong ngân hàng nên app báo rõ; phần hỏi đáp và chọn mức M1/M2/M3 vẫn hoạt động. Chấm điểm chỉ chạy phía FastAPI từ trường `answer` trong `data/quiz-bank.json`; answer key và explanation không được gửi trước khi nộp. Các quiz được đánh dấu luyện tập trong dữ liệu, không dùng làm đánh giá kỹ thuật.
 
 Ví dụ POST `/api/v1/questions`:
 
@@ -164,6 +185,8 @@ npm run contract:check
 
 Commit cả schema và OpenAPI đã sinh. `contract:check` báo lỗi khi OpenAPI lệch schema; frontend và backend khác ngôn ngữ có thể dùng OpenAPI này để triển khai cùng API.
 
+FastAPI dùng cùng contract cho quiz; các endpoint công khai được proxy qua Node để frontend vẫn gọi cùng origin `:3000`.
+
 ## PDF mẫu và quy ước bounding box
 
 `data/hci-reading-sample.pdf` là PDF thật với văn bản có thể chọn, gồm **2 trang 612 × 792 points**, mỗi trang có hai đoạn HCI. Đây là ghi chú tiếng Anh tự soạn cho dữ liệu thử của project, ghi tác giả Nhóm 4, giấy phép `CC0-1.0`; xuất xứ nằm ở `document.provenance`. Tài liệu này không phải bản trích giáo trình hay file đề xuất đề tài một trang của nhóm.
@@ -204,7 +227,7 @@ npm run check
 npm run test:e2e
 ```
 
-`check` kiểm tra OpenAPI, đối chiếu PDF/metadata và chạy các test API/DB/tọa độ. Test API dùng DB riêng; E2E khởi động máy chủ với **DB tạm độc lập**, không dùng dữ liệu học trong `data/app.sqlite`.
+`check` kiểm tra OpenAPI, đối chiếu PDF/metadata, chạy test Node/API/DB/tọa độ và test FastAPI grading/persistence. Test dùng DB tạm; E2E khởi động cả hai dịch vụ với **DB tạm độc lập**, không dùng dữ liệu học trong `data/app.sqlite`.
 
 E2E dùng Playwright. Cấu hình tự tìm Chrome/Edge được hỗ trợ trên máy; nếu không tìm thấy trình duyệt, cài Chromium của Playwright rồi chạy lại:
 
@@ -227,4 +250,4 @@ Kiểm tra thủ công trên giao diện sau khi chạy `npm run dev`:
 
 ## Phạm vi hiện tại
 
-Đây là skeleton có frontend gọi API và DB thật. Câu trả lời là nội dung mẫu viết sẵn, được chọn theo đoạn nguồn hoặc từ khóa, có ba mức chi tiết; chế độ `mock` không gọi mô hình AI và chưa thực hiện truy xuất RAG. Các bước tiếp theo của nhóm có thể thay phần mock bằng backend Python/RAG theo contract, bổ sung upload, quiz và đánh giá người dùng. Phiên bản hiện tại chưa có đăng nhập/phân quyền production, upload tài liệu hay luồng quiz.
+Đây là skeleton có frontend gọi API và DB thật. Câu trả lời đọc hiểu là nội dung mẫu viết sẵn, được chọn theo đoạn nguồn hoặc từ khóa, có ba mức chi tiết; chế độ `mock` không gọi mô hình AI và chưa thực hiện truy xuất RAG. Quiz dùng answer key cố định trong JSON để luyện tập; backend hiện chưa có đăng nhập/phân quyền production, upload tài liệu, tạo quiz tự động hay mô hình thích ứng từ kết quả quiz.

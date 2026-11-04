@@ -75,6 +75,60 @@ test('feedback requires confirmation, unsupported questions have no citations, h
   await expect(page.locator('#history-list')).toContainText('Thủ đô nước Pháp ở đâu?');
 });
 
+test('quiz is filtered by study context, graded from the answer key, saved, and leaves Q&A available', async ({ page }) => {
+  await ready(page);
+  await expect(page.locator('#quiz-status')).toContainText('Chưa có quiz phù hợp');
+  await expect(page.locator('#ask-button')).toBeEnabled();
+  await expect(page.locator('#level')).toBeEnabled();
+
+  await page.locator('#quiz-document').selectOption('hci-the-human');
+  await page.locator('#quiz-topic').selectOption('hci.visual-input-transduction');
+  await page.locator('#quiz-load').click();
+  await expect(page.locator('#quiz-list')).toContainText('chuỗi nào diễn tả đúng việc mắt tiếp nhận thông tin thị giác');
+
+  await page.locator('input[name="answer-QUIZ-HCI-01"][value="A"]').check();
+  await page.locator('#quiz-submit').click();
+  await expect(page.locator('#quiz-result')).toContainText('Kết quả: 1/1 câu đúng');
+  await expect(page.locator('#quiz-result')).toContainText('Đáp án đúng: A');
+  await expect(page.locator('#quiz-result')).toContainText('ánh sáng phản xạ');
+
+  await page.reload();
+  await expect(page.locator('#ask-button')).toBeEnabled();
+  await page.locator('#quiz-document').selectOption('hci-the-human');
+  await expect(page.locator('#quiz-history')).toContainText('1/1');
+  await page.locator('#level').selectOption('M3');
+  await page.locator('#question').fill('Giải thích thích ứng hoạt động thế nào?');
+  await page.locator('#ask-button').click();
+  await expect(page.getByTestId('answer')).not.toBeEmpty();
+});
+
+test('selecting a library PDF replaces the current reader without opening another tab', async ({ page, context }) => {
+  await ready(page);
+  const library = page.getByRole('navigation', { name: 'Thư viện tài liệu' });
+  await expect(library.locator('.library-item')).toHaveCount(3);
+  await expect(library).toContainText('HCI Reading Notes');
+  await expect(library).toContainText('HCI · The Human');
+  await expect(library).toContainText('DSA · Elementary Sorts');
+
+  await library.locator('[data-document-id="hci-the-human"]').click();
+  await expect(page.locator('#document-title')).toHaveText('HCI · The Human');
+  await expect(library.locator('[aria-current="page"]')).toHaveAttribute('data-document-id', 'hci-the-human');
+  await expect(page.locator('#pdf-canvas')).toHaveAttribute('aria-label', 'Trang 1 của tài liệu HCI · The Human');
+  await expect(page.locator('#ask-button')).toBeDisabled();
+
+  await library.locator('[data-document-id="dsa-elementary-sorts"]').click();
+  await expect(page.locator('#document-title')).toHaveText('DSA · Elementary Sorts');
+  await expect(library.locator('[aria-current="page"]')).toHaveAttribute('data-document-id', 'dsa-elementary-sorts');
+  await expect(page.locator('#pdf-canvas')).toHaveAttribute('aria-label', 'Trang 1 của tài liệu DSA · Elementary Sorts');
+  await expect(page.locator('#quiz-document')).toHaveValue('dsa-elementary-sorts');
+  await expect(page.locator('#ask-button')).toBeDisabled();
+
+  await library.locator('[data-document-id="hci-reading-sample"]').click();
+  await expect(page.locator('#document-title')).toHaveText('HCI Reading Notes');
+  await expect(page.locator('#ask-button')).toBeEnabled();
+  expect(context.pages()).toHaveLength(1);
+});
+
 test('source rectangles remain aligned on a narrow mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);

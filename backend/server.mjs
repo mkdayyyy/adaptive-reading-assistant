@@ -11,7 +11,7 @@ app.server.on('error', async (error) => {
   process.exitCode = 1;
 });
 app.server.listen(port, host, () => {
-  console.log(`Ứng dụng đang chạy tại http://${host}:${app.server.address().port} (API mock, SQLite).`);
+  console.log(`Ứng dụng đang chạy tại http://${host}:${app.server.address().port} (hỏi đáp mock, quiz FastAPI, SQLite).`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

@@ -1,0 +1,226 @@
+{
+  "schema_version": "t03.quiz.v1",
+  "task_id": "T03",
+  "title": "HCI and DSA Practice Quiz Bank",
+  "language": "vi",
+  "status": "draft_pending_bao_answer_key_review",
+  "usage": "practice_only_not_technical_evaluation",
+  "questions": [
+    {
+      "id": "QUIZ-HCI-01",
+      "subject": "HCI",
+      "topic_id": "hci.visual-input-transduction",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p05-text", "page_number": 5, "original_page_number": 5},
+      "difficulty": "easy",
+      "type": "single_choice",
+      "stem": "Theo mô tả về mắt trong tài liệu, chuỗi nào diễn tả đúng việc mắt tiếp nhận thông tin thị giác?",
+      "options": [
+        {"id": "A", "text": "Ánh sáng phản xạ từ vật → ảnh hội tụ ở phía sau mắt → chuyển thành tín hiệu điện."},
+        {"id": "B", "text": "Tín hiệu điện → ánh sáng phản xạ từ vật → ảnh hội tụ ở phía sau mắt."},
+        {"id": "C", "text": "Ảnh hội tụ ở phía sau mắt → ánh sáng phát ra từ mắt → chuyển thành âm thanh."},
+        {"id": "D", "text": "Ánh sáng phản xạ từ vật → cơ điều khiển vận động → chuyển thành tín hiệu điện."}
+      ],
+      "answer": "A",
+      "explanation": "Tài liệu mô tả ánh sáng phản xạ từ vật, hình ảnh được hội tụ ở phía sau mắt rồi biến đổi thành tín hiệu điện.",
+      "tags": ["vision", "process"]
+    },
+    {
+      "id": "QUIZ-HCI-02",
+      "subject": "HCI",
+      "topic_id": "hci.auditory-filtering",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p11-text", "page_number": 11, "original_page_number": 11},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Trong một phòng đông người, người nghe vẫn có thể chú ý tới cuộc trò chuyện của mình giữa nhiều âm thanh. Ví dụ này minh họa chức năng nào được nêu trong slide?",
+      "options": [
+        {"id": "A", "text": "Hệ thính giác có cơ chế lọc âm thanh."},
+        {"id": "B", "text": "Tai ngoài khuếch đại mọi âm thanh như nhau."},
+        {"id": "C", "text": "Thính giác chỉ nhận được âm thanh ở một hướng."},
+        {"id": "D", "text": "Âm thanh được lưu trữ trực tiếp vào trí nhớ dài hạn."}
+      ],
+      "answer": "A",
+      "explanation": "Slide nêu hệ thính giác có hệ thống lọc; hiện tượng cocktail party được dùng làm ví dụ cho khả năng chọn lọc âm thanh.",
+      "tags": ["hearing", "application"]
+    },
+    {
+      "id": "QUIZ-HCI-03",
+      "subject": "HCI",
+      "topic_id": "hci.touch-receptors",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p13-text", "page_number": 13, "original_page_number": 13},
+      "difficulty": "easy",
+      "type": "single_choice",
+      "stem": "Một cảm biến da ghi nhận áp lực khi người dùng nhấn nút. Nhóm thụ thể nào trong slide tương ứng gần nhất với loại kích thích này?",
+      "options": [
+        {"id": "A", "text": "Thermoreceptors"},
+        {"id": "B", "text": "Nociceptors"},
+        {"id": "C", "text": "Mechanoreceptors"},
+        {"id": "D", "text": "Cones"}
+      ],
+      "answer": "C",
+      "explanation": "Slide gắn mechanoreceptors với pressure; thermoreceptors nhận nóng/lạnh và nociceptors nhận đau.",
+      "tags": ["touch", "classification"]
+    },
+    {
+      "id": "QUIZ-HCI-04",
+      "subject": "HCI",
+      "topic_id": "hci.memory-storage-rehearsal",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p24-text", "page_number": 24, "original_page_number": 24},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Theo slide về lưu trữ thông tin dài hạn, hoạt động nào chuyển thông tin từ STM sang LTM?",
+      "options": [
+        {"id": "A", "text": "Rehearsal (ôn/lặp lại thông tin)."},
+        {"id": "B", "text": "Chỉ tăng độ sáng của kích thích."},
+        {"id": "C", "text": "Thay thế toàn bộ thông tin bằng một stimulus mới."},
+        {"id": "D", "text": "Dừng mọi hoạt động truy hồi."}
+      ],
+      "answer": "A",
+      "explanation": "Slide mô tả rehearsal một mẩu thông tin từ STM là cách chuyển thông tin sang LTM.",
+      "tags": ["memory", "transfer"]
+    },
+    {
+      "id": "QUIZ-HCI-05",
+      "subject": "HCI",
+      "topic_id": "hci.distributed-practice",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p24-text", "page_number": 24, "original_page_number": 24},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Một người học phân bố các buổi ôn ra nhiều thời điểm thay vì dồn vào một buổi duy nhất. Nguyên tắc nào trong slide ủng hộ cách tổ chức này?",
+      "options": [
+        {"id": "A", "text": "Thời gian luyện tập nên được phân bố đều theo thời gian (distribution of practice)."},
+        {"id": "B", "text": "Thông tin chỉ được nhớ nếu không được ôn lại."},
+        {"id": "C", "text": "LTM có thời gian truy cập nhanh hơn STM."},
+        {"id": "D", "text": "Mỗi buổi học phải chứa nội dung hoàn toàn mới."}
+      ],
+      "answer": "A",
+      "explanation": "Slide nêu distribution of practice effect: thời gian học nên được phân bố đều theo thời gian. Total time hypothesis là ý liên quan nhưng khác với nguyên tắc được hỏi.",
+      "tags": ["memory", "study-strategy"]
+    },
+    {
+      "id": "QUIZ-HCI-06",
+      "subject": "HCI",
+      "topic_id": "hci.recall-recognition",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p26-text", "page_number": 26, "original_page_number": 26},
+      "difficulty": "easy",
+      "type": "single_choice",
+      "stem": "Một ứng dụng hiển thị danh sách lựa chọn để người dùng nhận ra mục đã từng gặp. Theo slide, đây gần với kiểu truy hồi nào và độ phức tạp tương đối ra sao?",
+      "options": [
+        {"id": "A", "text": "Recognition; ít phức tạp hơn recall."},
+        {"id": "B", "text": "Recall; ít phức tạp hơn recognition."},
+        {"id": "C", "text": "Recognition; phức tạp hơn recall."},
+        {"id": "D", "text": "Rehearsal; không liên quan đến truy hồi."}
+      ],
+      "answer": "A",
+      "explanation": "Recognition là nhận ra thông tin đã thấy trước đây; slide cho biết loại này ít phức tạp hơn recall.",
+      "tags": ["memory", "retrieval"]
+    },
+    {
+      "id": "QUIZ-HCI-07",
+      "subject": "HCI",
+      "topic_id": "hci.deductive-reasoning",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p28-text", "page_number": 28, "original_page_number": 28},
+      "difficulty": "hard",
+      "type": "single_choice",
+      "stem": "Một người suy ra kết luận hợp logic từ các tiền đề, nhưng một tiền đề không đúng trong tình huống thực tế. Điều gì có thể kết luận theo phân biệt trong slide?",
+      "options": [
+        {"id": "A", "text": "Tính tất yếu logic của suy diễn tự nó không xác nhận tiền đề đúng với thực tế."},
+        {"id": "B", "text": "Kết luận chắc chắn đúng trong thực tế vì lập luận hợp logic."},
+        {"id": "C", "text": "Đây luôn là suy luận quy nạp."},
+        {"id": "D", "text": "Không thể suy ra kết luận nào từ bất kỳ tiền đề nào."}
+      ],
+      "answer": "A",
+      "explanation": "Suy diễn cho kết luận tất yếu về logic khi tiền đề được giả định; điều đó không tự chứng minh tiền đề phản ánh đúng thế giới thực.",
+      "tags": ["reasoning", "application"]
+    },
+    {
+      "id": "QUIZ-HCI-08",
+      "subject": "HCI",
+      "topic_id": "hci.slips-mistakes",
+      "source": {"document_id": "hci-the-human", "source_id": "hci-p34-text", "page_number": 34, "original_page_number": 34},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Người dùng hiểu nhầm trạng thái hệ thống và vì thế chọn hành động sai, dù thao tác tay được thực hiện đúng như dự định. Slide xếp lỗi này vào loại nào?",
+      "options": [
+        {"id": "A", "text": "Slip, vì mọi lỗi thao tác đều là slip."},
+        {"id": "B", "text": "Mistake, vì ý định dựa trên hiểu biết tình huống không đúng."},
+        {"id": "C", "text": "Recognition, vì người dùng nhìn thấy trạng thái."},
+        {"id": "D", "text": "Rehearsal, vì thông tin đã được lặp lại."}
+      ],
+      "answer": "B",
+      "explanation": "Mistake liên quan đến ý định sai do hiểu tình huống không đúng; slip là có ý định đúng nhưng thực hiện không đúng.",
+      "tags": ["errors", "application"]
+    },
+    {
+      "id": "QUIZ-DSA-01",
+      "subject": "DSA",
+      "topic_id": "dsa.selection-invariant",
+      "source": {"document_id": "dsa-elementary-sorts", "source_id": "dsa-p03-text", "page_number": 3, "original_page_number": 21},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Selection sort dùng chỉ số bắt đầu từ 0. Sau khi hoàn thành vòng lặp i = 3, phần tiền tố nào chắc chắn đã ở đúng thứ tự cuối cùng?",
+      "options": [
+        {"id": "A", "text": "Các phần tử ở chỉ số 0 đến 3; gồm bốn phần tử nhỏ nhất theo thứ tự tăng dần."},
+        {"id": "B", "text": "Các phần tử ở chỉ số 0 đến 2; gồm ba phần tử lớn nhất theo thứ tự giảm dần."},
+        {"id": "C", "text": "Chỉ phần tử ở chỉ số 3."},
+        {"id": "D", "text": "Không có phần tử nào cho đến khi thuật toán kết thúc."}
+      ],
+      "answer": "A",
+      "explanation": "Trước vòng i, i phần tử nhỏ nhất nằm trong tiền tố đã sắp; sau vòng i, tiền tố có i+1 phần tử nhỏ nhất. Với i=3, tiền tố gồm bốn phần tử ở chỉ số 0–3.",
+      "tags": ["selection-sort", "invariant"]
+    },
+    {
+      "id": "QUIZ-DSA-02",
+      "subject": "DSA",
+      "topic_id": "dsa.selection-cost",
+      "source": {"document_id": "dsa-elementary-sorts", "source_id": "dsa-p07-text", "page_number": 7, "original_page_number": 25},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Với n phần tử, mảng đã tăng dần từ đầu. Theo phân tích trong slide, số phép so sánh của selection sort có thay đổi về bậc tăng trưởng so với đầu vào tùy ý không?",
+      "options": [
+        {"id": "A", "text": "Có, giảm từ Θ(n²) xuống Θ(n)."},
+        {"id": "B", "text": "Không, vẫn Θ(n²), vì mỗi vòng vẫn tìm phần tử nhỏ nhất trong phần còn lại."},
+        {"id": "C", "text": "Có, giảm xuống Θ(1)."},
+        {"id": "D", "text": "Không thể biết nếu chưa đo trên máy tính."}
+      ],
+      "answer": "B",
+      "explanation": "Selection sort kiểm tra phần chưa sắp để tìm min ở mỗi vòng; slide nêu số phép so sánh xấp xỉ n²/2 và không phụ thuộc thứ tự đầu vào.",
+      "tags": ["selection-sort", "complexity"]
+    },
+    {
+      "id": "QUIZ-DSA-03",
+      "subject": "DSA",
+      "topic_id": "dsa.insertion-best-worst-cases",
+      "source": {"document_id": "dsa-elementary-sorts", "source_id": "dsa-p13-text", "page_number": 13, "original_page_number": 31},
+      "difficulty": "medium",
+      "type": "single_choice",
+      "stem": "Theo phân tích trường hợp xấu nhất trong slide, thứ tự đầu vào nào khiến insertion sort thực hiện khoảng n²/2 phép so sánh và trao đổi?",
+      "options": [
+        {"id": "A", "text": "Các khóa phân biệt ở thứ tự giảm dần."},
+        {"id": "B", "text": "Các khóa ở thứ tự tăng dần."},
+        {"id": "C", "text": "Mảng rỗng."},
+        {"id": "D", "text": "Chỉ mảng có đúng hai khóa bằng nhau."}
+      ],
+      "answer": "A",
+      "explanation": "Slide nêu worst case là n khóa phân biệt theo thứ tự ngược; mỗi lượt phần tử mới phải đi qua phần đã xử lý.",
+      "tags": ["insertion-sort", "complexity"]
+    },
+    {
+      "id": "QUIZ-DSA-04",
+      "subject": "DSA",
+      "topic_id": "dsa.binary-insertion-tradeoff",
+      "source": {"document_id": "dsa-elementary-sorts", "source_id": "dsa-p16-text", "page_number": 16, "original_page_number": 34},
+      "difficulty": "hard",
+      "type": "single_choice",
+      "stem": "Binary insertion sort dùng binary search để tìm vị trí chèn. Theo slide, nhận định nào đúng về số phép so sánh và truy cập mảng trong trường hợp xấu nhất?",
+      "options": [
+        {"id": "A", "text": "Cả phép so sánh và truy cập mảng đều giảm xuống Θ(n log n)."},
+        {"id": "B", "text": "Phép so sánh giảm xuống khoảng Θ(n log n), nhưng truy cập mảng vẫn Θ(n²)."},
+        {"id": "C", "text": "Phép so sánh vẫn Θ(n²), còn truy cập mảng là Θ(n)."},
+        {"id": "D", "text": "Cả hai đều trở thành Θ(1)."}
+      ],
+      "answer": "B",
+      "explanation": "Binary search giảm số lần so sánh để tìm vị trí; việc dịch/chèn vẫn có thể cần Θ(n²) truy cập mảng theo slide.",
+      "tags": ["insertion-sort", "binary-search", "tradeoff"]
+    }
+  ]
+}

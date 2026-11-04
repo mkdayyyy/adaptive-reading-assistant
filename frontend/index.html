@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#153e3d" />
     <title>Trạm đọc · Trợ lý đọc hiểu tài liệu</title>
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/library.css" />
+    <link rel="stylesheet" href="/quiz.css" />
     <script type="module" src="/app.mjs"></script>
   </head>
   <body>
@@ -18,7 +20,24 @@
         </a>
 
         <div class="sidebar-label">KHÔNG GIAN HỌC TẬP</div>
-        <div class="workspace-link"><span aria-hidden="true">▤</span> Tài liệu của bạn <span class="small-count">01</span></div>
+        <div class="workspace-link"><span aria-hidden="true">▤</span> Tài liệu của bạn <span class="small-count" id="document-count">03</span></div>
+        <nav id="library-list" class="library-list" aria-label="Thư viện tài liệu">
+          <button class="library-item" type="button" data-document-id="hci-reading-sample" aria-current="page">
+            <span class="library-file-badge" aria-hidden="true">PDF</span>
+            <span class="library-item-copy"><strong>HCI Reading Notes</strong><small>Đang đọc · tài liệu mẫu</small></span>
+            <span class="library-open" aria-hidden="true">●</span>
+          </button>
+          <button class="library-item" type="button" data-document-id="hci-the-human">
+            <span class="library-file-badge" aria-hidden="true">PDF</span>
+            <span class="library-item-copy"><strong>HCI · The Human</strong><small>Quiz HCI · PDF</small></span>
+            <span class="library-open" aria-hidden="true">↗</span>
+          </button>
+          <button class="library-item" type="button" data-document-id="dsa-elementary-sorts">
+            <span class="library-file-badge" aria-hidden="true">PDF</span>
+            <span class="library-item-copy"><strong>DSA · Elementary Sorts</strong><small>Quiz DSA · PDF</small></span>
+            <span class="library-open" aria-hidden="true">↗</span>
+          </button>
+        </nav>
 
         <div class="sidebar-section-head"><h2>ĐANG ĐỌC</h2><span class="live-dot" aria-hidden="true"></span></div>
         <div class="document-card">
@@ -67,6 +86,29 @@
           <aside class="assistant-card" aria-label="Trợ lý đọc hiểu">
             <header class="assistant-header"><div class="assistant-icon" aria-hidden="true">✧</div><div><h2>Cùng bạn hiểu bài</h2><p>Giải thích từ chính tài liệu của bạn</p></div><span class="mock-badge" title="Câu trả lời mẫu, không gọi mô hình AI">Chế độ mô phỏng</span></header>
             <div class="assistant-body">
+              <section class="quiz-module" aria-labelledby="quiz-title">
+                <div class="quiz-heading"><div><h3 id="quiz-title">Tự kiểm tra</h3><p>Quiz theo đúng tài liệu, chủ đề và nguồn</p></div><span class="quiz-badge">LUYỆN TẬP</span></div>
+                <p id="quiz-status" class="quiz-status" role="status" aria-live="polite">Đang tải danh sách quiz…</p>
+                <div class="quiz-filters">
+                  <label for="quiz-document">Tài liệu</label>
+                  <select id="quiz-document" aria-label="Tài liệu luyện tập" disabled></select>
+                  <label for="quiz-topic">Chủ đề</label>
+                  <select id="quiz-topic" aria-label="Chủ đề quiz" disabled></select>
+                  <label for="quiz-source">Nguồn (không bắt buộc)</label>
+                  <select id="quiz-source" aria-label="Lọc theo nguồn" disabled></select>
+                </div>
+                <button id="quiz-load" class="quiz-load-button" type="button" disabled>Tải quiz phù hợp</button>
+                <form id="quiz-form" hidden>
+                  <div id="quiz-list" class="quiz-list"></div>
+                  <button id="quiz-submit" class="quiz-submit-button" type="submit">Nộp đáp án</button>
+                </form>
+                <div id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></div>
+                <section id="quiz-history" class="quiz-history" aria-label="Kết quả quiz đã lưu" hidden>
+                  <h4>Kết quả đã lưu</h4>
+                  <div id="quiz-history-list"></div>
+                </section>
+              </section>
+              <p id="document-support" class="document-support" role="status" hidden></p>
               <form id="ask-form" data-testid="ask-form">
                 <div class="level-label"><label for="level">Mức độ giải thích</label><span id="level-description">Ngắn gọn, vào ý chính</span></div>
                 <div class="level-select-wrap"><select id="level" name="level"><option value="M1">M1 · Ngắn gọn</option><option value="M2">M2 · Giải thích rõ hơn</option><option value="M3">M3 · Từng bước, có ví dụ</option></select><span aria-hidden="true">⌄</span></div>

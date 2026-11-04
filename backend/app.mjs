@@ -18,6 +18,10 @@ const types = {
   '.bcmap': 'application/octet-stream', '.pfb': 'application/octet-stream',
   '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.woff2': 'font/woff2',
 };
+const quizDocumentFiles = {
+  'hci-the-human': 'the-human.pdf',
+  'dsa-elementary-sorts': 'dsa-elementary-sorts.pdf',
+};
 
 class HttpError extends Error {
   constructor(status, code, message, details) {
@@ -83,6 +87,8 @@ function inside(directory, candidate) {
 
 function staticFile(pathname) {
   if (pathname === '/files/hci-reading-sample.pdf') return resolve(projectRoot, 'data/hci-reading-sample.pdf');
+  const quizDocument = /^\/files\/documents\/(hci-the-human|dsa-elementary-sorts)\.pdf$/.exec(pathname);
+  if (quizDocument) return resolve(projectRoot, 'data/documents', quizDocumentFiles[quizDocument[1]]);
   if (pathname === '/api/v1/openapi.json') return resolve(projectRoot, 'contracts/openapi.json');
   let directory;
   let relative;
@@ -119,7 +125,12 @@ function serveStatic(req, res, pathname) {
   }
 }
 
-export function createApp({ databasePath = process.env.DATABASE_PATH ? resolve(process.env.DATABASE_PATH) : resolve(projectRoot, 'data/app.sqlite'), metadataPath = resolve(projectRoot, 'data/source-metadata.json'), apiMode = process.env.API_MODE ?? 'mock' } = {}) {
+export function createApp({
+  databasePath = process.env.DATABASE_PATH ? resolve(process.env.DATABASE_PATH) : resolve(projectRoot, 'data/app.sqlite'),
+  metadataPath = resolve(projectRoot, 'data/source-metadata.json'),
+  apiMode = process.env.API_MODE ?? 'mock',
+  quizApiUrl = process.env.QUIZ_API_URL ?? 'http://127.0.0.1:8000',
+} = {}) {
   if (apiMode !== 'mock') throw new Error('API_MODE hiện chỉ hỗ trợ mock.');
   const seed = validate('SourceMetadata', JSON.parse(readFileSync(metadataPath, 'utf8')));
   const db = openDatabase(databasePath, seed);
@@ -132,6 +143,49 @@ export function createApp({ databasePath = process.env.DATABASE_PATH ? resolve(p
       catch { throw new HttpError(400, 'INVALID_PATH', 'Đường dẫn không hợp lệ.'); }
       if (pathname.includes('\\') || pathname.includes('\0') || pathname.split('/').includes('..')) throw new HttpError(400, 'INVALID_PATH', 'Đường dẫn không hợp lệ.');
       const method = req.method;
+      const quizRoute = method === 'GET' && [
+        '/api/v1/quizzes/catalog',
+        '/api/v1/quizzes',
+        '/api/v1/quiz-attempts',
+      ].includes(pathname);
+      const quizSubmission = method === 'POST' && pathname === '/api/v1/quiz-attempts';
+      if (quizRoute || quizSubmission) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10_000);
+        let upstream;
+        try {
+          upstream = await fetch(new URL(`${pathname}${url.search}`, quizApiUrl), {
+            method,
+            ...(quizSubmission ? {
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(await readJson(req)),
+            } : {}),
+            signal: controller.signal,
+          });
+        } catch (error) {
+          if (error.name === 'AbortError' || error instanceof TypeError) {
+            throw new HttpError(503, 'QUIZ_SERVICE_UNAVAILABLE', 'Dịch vụ quiz chưa sẵn sàng; phần hỏi đáp vẫn hoạt động bình thường.');
+          }
+          throw error;
+        } finally {
+          clearTimeout(timeout);
+        }
+        let payload;
+        try { payload = await upstream.json(); }
+        catch { throw new HttpError(502, 'INVALID_QUIZ_RESPONSE', 'Dịch vụ quiz trả về dữ liệu không hợp lệ.'); }
+        if (!upstream.ok) {
+          try { validate('ErrorResponse', payload); }
+          catch { throw new HttpError(502, 'INVALID_QUIZ_RESPONSE', 'Dịch vụ quiz trả về lỗi không đúng contract.'); }
+          json(res, upstream.status, 'ErrorResponse', payload);
+          return;
+        }
+        const responseSchema = quizSubmission ? 'QuizAttemptResult'
+          : pathname.endsWith('/catalog') ? 'QuizCatalog'
+            : pathname.endsWith('/quiz-attempts') ? 'QuizAttemptHistory' : 'QuizList';
+        try { json(res, upstream.status, responseSchema, payload); }
+        catch { throw new HttpError(502, 'INVALID_QUIZ_RESPONSE', 'Dịch vụ quiz trả về dữ liệu không đúng contract.'); }
+        return;
+      }
       if (method === 'GET' && pathname === '/api/v1/health') {
         json(res, 200, 'HealthResponse', { status: 'ok', mode: 'mock', database: 'sqlite', schema_version: schemaVersion });
         return;
