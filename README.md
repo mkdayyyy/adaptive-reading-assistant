@@ -246,4 +246,18 @@ Kiểm tra thủ công trên giao diện sau khi chạy `npm run dev`:
 
 ## Phạm vi hiện tại
 
-Đây là skeleton có frontend gọi API FastAPI và DB thật. Câu trả lời là nội dung mẫu viết sẵn, được chọn theo đoạn nguồn hoặc từ khóa, có ba mức chi tiết; chế độ `mock` không gọi mô hình AI và chưa thực hiện truy xuất RAG. Các bước tiếp theo của nhóm có thể thay phần mock bằng dịch vụ RAG trong backend Python theo contract, bổ sung upload, quiz và đánh giá người dùng. Phiên bản hiện tại chưa có đăng nhập/phân quyền production, upload tài liệu hay luồng quiz.
+Đây là skeleton có frontend gọi API FastAPI và DB thật. Câu trả lời là nội dung mẫu viết sẵn, được chọn theo đoạn nguồn hoặc từ khóa, có ba mức chi tiết; chế độ `mock` không gọi mô hình AI và chưa thực hiện truy xuất RAG. Các bước tiếp theo của nhóm có thể thay phần mock bằng dịch vụ RAG trong backend Python theo contract, bổ sung quiz và đánh giá người dùng. Phiên bản hiện tại chưa có đăng nhập/phân quyền production hay luồng quiz.
+
+## T06: Upload và trạng thái PDF
+
+`POST /api/v1/documents/upload` nhận `multipart/form-data` với đúng hai trường: `file` (PDF) và `subject` (tên môn học tự do, 1–200 ký tự). Giới hạn mặc định là **20 MiB và 100 trang**. Backend kiểm tra đuôi `.pdf`, chữ ký PDF, kích thước, khả năng đọc PDF và các trang bằng `pdfplumber`. Lỗi trả JSON `{ "error": { "code": "...", "message": "..." } }` với HTTP 413, 415 hoặc 422. Các POST JSON cũ vẫn giới hạn 16 KiB; upload dùng giới hạn PDF riêng.
+
+```powershell
+$response = curl.exe -s -X POST -F "file=@data/hci-reading-sample.pdf;type=application/pdf" -F "subject=Tương tác người máy" http://localhost:3000/api/v1/documents/upload | ConvertFrom-Json
+$response
+curl.exe "http://localhost:3000/api/v1/documents/$($response.document_id)/status"
+```
+
+Upload mới trả HTTP 201 với `document_id`, `status: ready`, `duplicate: false`; upload lại cùng nội dung trả HTTP 200, cùng ID và `duplicate: true`. ID là SHA-256 của **nội dung**, không dựa vào tên tệp. PDF được lưu ở `data/uploads/<sha256>.pdf` và phục vụ tại `/files/<sha256>.pdf`; metadata trang, tên môn và trạng thái được lưu trong SQLite. Tên môn không bị giới hạn theo danh sách cố định. `GET /api/v1/documents/{document_id}/status` trả `processing` trong khi đang kiểm tra, `ready` sau khi kiểm tra và lưu xong, hoặc `failed` cùng `error` khi xử lý lỗi hay bị gián đoạn. Upload lỗi trước khi có hash hợp lệ trả lỗi ngay; PDF hỏng sau bước lưu tạm có status `failed` và trả lỗi ngay cho request upload. Tài liệu tải lên chưa có đoạn nguồn trích dẫn, nên `/sources` trả mảng `sources` rỗng; phần trả lời mock chưa thể dẫn nguồn cho chúng.
+
+Chạy test upload và API bằng `.venv\Scripts\python -m unittest discover -s tests -p test_*.py`. Thư mục `data/uploads/` được Git bỏ qua.

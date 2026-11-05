@@ -12,14 +12,19 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException
 
 from .contracts import ContractError, PROJECT_ROOT, validate
 from .database import open_database, read_metadata
 from .mock import find_source, mock_answer, suggested_level
+from .uploads import UploadValidationError, inspect_pdf, stage_pdf
 
 SCHEMA_VERSION = "1.0.0"
 MAX_BODY_BYTES = 16 * 1024
+MAX_PDF_BYTES = 20 * 1024 * 1024
+MAX_PDF_PAGES = 100
 LOGGER = logging.getLogger(__name__)
 MEDIA_TYPES = {
     ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
@@ -108,17 +113,27 @@ def create_app(
     database_path: str | Path | None = None,
     metadata_path: str | Path | None = None,
     api_mode: str | None = None,
+    upload_directory: str | Path | None = None,
+    max_pdf_bytes: int = MAX_PDF_BYTES,
+    max_pdf_pages: int = MAX_PDF_PAGES,
 ) -> FastAPI:
     mode = api_mode if api_mode is not None else os.getenv("API_MODE", "mock")
     if mode != "mock":
         raise ValueError("API_MODE hiện chỉ hỗ trợ mock.")
     database_path = database_path if database_path is not None else os.getenv("DATABASE_PATH", str(PROJECT_ROOT / "data/app.sqlite"))
     metadata_path = Path(metadata_path) if metadata_path is not None else PROJECT_ROOT / "data/source-metadata.json"
+    upload_directory = Path(upload_directory) if upload_directory is not None else PROJECT_ROOT / "data/uploads"
+    if max_pdf_bytes < 1 or max_pdf_pages < 1:
+        raise ValueError("PDF limits must be positive.")
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         seed = validate("SourceMetadata", json.loads(metadata_path.read_text(encoding="utf-8")))
         application.state.db = open_database(str(database_path), seed)
+        application.state.db.execute(
+            "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE status = 'processing'",
+            ("Quá trình xử lý bị gián đoạn; vui lòng tải lên lại.", utc_now()),
+        )
         try:
             yield
         finally:
@@ -177,10 +192,131 @@ def create_app(
 
     @application.get("/api/v1/documents")
     async def list_documents():
-        rows = application.state.db.execute("SELECT metadata_json FROM documents ORDER BY id").fetchall()
+        rows = application.state.db.execute(
+            "SELECT metadata_json FROM documents WHERE id NOT IN "
+            "(SELECT document_id FROM document_uploads WHERE status != 'ready') ORDER BY id"
+        ).fetchall()
         return json_response("DocumentList", {"documents": [json.loads(row["metadata_json"]) for row in rows]})
 
+    @application.post("/api/v1/documents/upload")
+    async def upload_document(request: Request):
+        if not request.headers.get("content-type", "").lower().startswith("multipart/form-data"):
+            raise ApiError(415, "UNSUPPORTED_MEDIA_TYPE", "Cần gửi multipart/form-data với file PDF và subject.")
+        try:
+            async with request.form(max_files=1, max_fields=2, max_part_size=4096) as form:
+                file = form.get("file")
+                subject = form.get("subject")
+                if len(form) != 2 or not isinstance(file, UploadFile) or not isinstance(subject, str):
+                    raise ApiError(422, "VALIDATION_ERROR", "Cần đúng hai trường file và subject.")
+                subject = subject.strip()
+                if not subject or len(subject) > 200:
+                    raise ApiError(422, "VALIDATION_ERROR", "Tên môn học phải có 1 đến 200 ký tự.")
+                file_name = (file.filename or "").replace("\\", "/").split("/")[-1].strip()
+                if not file_name.lower().endswith(".pdf") or len(file_name) > 255:
+                    raise ApiError(422, "INVALID_FILE_NAME", "Tên tệp phải kết thúc bằng .pdf và không quá 255 ký tự.")
+                try:
+                    staged, digest, size = await stage_pdf(file, upload_directory, max_pdf_bytes)
+                except UploadValidationError as error:
+                    raise ApiError(error.status, error.code, str(error)) from error
+        except HTTPException as error:
+            raise ApiError(422, "INVALID_MULTIPART", "Biểu mẫu upload không hợp lệ.") from error
+
+        db = application.state.db
+        try:
+            existing = db.execute("SELECT status FROM document_uploads WHERE document_id = ?", (digest,)).fetchone()
+            if existing and existing["status"] == "ready" and not (upload_directory / f"{digest}.pdf").is_file():
+                db.execute(
+                    "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",
+                    ("Tệp PDF đã lưu không còn tồn tại; vui lòng tải lên lại.", utc_now(), digest),
+                )
+                existing = None
+            if existing and existing["status"] in ("ready", "processing"):
+                return json_response("UploadResponse", {"document_id": digest, "status": existing["status"], "duplicate": True}, 200)
+            now = utc_now()
+            db.execute(
+                "INSERT INTO document_uploads (document_id, subject, size_bytes, status, error, created_at, updated_at) "
+                "VALUES (?, ?, ?, 'processing', NULL, ?, ?) "
+                "ON CONFLICT(document_id) DO UPDATE SET status = 'processing', error = NULL, updated_at = excluded.updated_at",
+                (digest, subject, size, now, now),
+            )
+            try:
+                pages = await run_in_threadpool(inspect_pdf, staged, max_pdf_pages)
+            except UploadValidationError as error:
+                db.execute(
+                    "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",
+                    (str(error), utc_now(), digest),
+                )
+                raise ApiError(error.status, error.code, str(error)) from error
+            destination = upload_directory / f"{digest}.pdf"
+            created_file = False
+            if not destination.exists():
+                try:
+                    staged.replace(destination)
+                except OSError as error:
+                    db.execute(
+                        "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",
+                        ("Không thể lưu PDF trên đĩa.", utc_now(), digest),
+                    )
+                    raise ApiError(500, "STORAGE_ERROR", "Không thể lưu PDF trên đĩa.") from error
+                created_file = True
+            document = {
+                "id": digest, "title": Path(file_name).stem, "file_name": file_name,
+                "page_count": len(pages), "pdf_url": f"/files/{digest}.pdf", "sha256": digest,
+                "subject": subject, "size_bytes": size,
+                "provenance": {"kind": "user_uploaded", "author": "Người tải lên", "license": "Chưa xác định", "description": "PDF do người dùng tải lên."},
+            }
+            db.execute("BEGIN")
+            try:
+                db.execute(
+                    "INSERT INTO documents (id, metadata_json, seeded_at) VALUES (?, ?, ?) "
+                    "ON CONFLICT(id) DO UPDATE SET metadata_json = excluded.metadata_json",
+                    (digest, json.dumps(document, ensure_ascii=False), now),
+                )
+                db.executemany(
+                    "INSERT INTO pages (document_id, page_number, width, height, rotation) VALUES (?, ?, ?, ?, ?) "
+                    "ON CONFLICT(document_id, page_number) DO UPDATE SET width = excluded.width, height = excluded.height, rotation = excluded.rotation",
+                    [(digest, p["page_number"], p["width"], p["height"], p["rotation"]) for p in pages],
+                )
+                db.execute("UPDATE document_uploads SET status = 'ready', updated_at = ? WHERE document_id = ?", (utc_now(), digest))
+                db.commit()
+            except Exception:
+                db.rollback()
+                if created_file:
+                    destination.unlink(missing_ok=True)
+                db.execute(
+                    "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",
+                    ("Không thể lưu metadata tài liệu; vui lòng tải lên lại.", utc_now(), digest),
+                )
+                raise
+            return json_response("UploadResponse", {"document_id": digest, "status": "ready", "duplicate": False}, 201)
+        finally:
+            staged.unlink(missing_ok=True)
+
+    @application.get("/api/v1/documents/{document_id}/status")
+    async def document_status(document_id: str):
+        row = application.state.db.execute(
+            "SELECT status, error, subject, size_bytes, created_at, updated_at FROM document_uploads WHERE document_id = ?",
+            (document_id,),
+        ).fetchone()
+        if row is None:
+            raise ApiError(404, "DOCUMENT_NOT_FOUND", "Không tìm thấy trạng thái tài liệu upload.")
+        if row["status"] == "ready" and not (upload_directory / f"{document_id}.pdf").is_file():
+            application.state.db.execute(
+                "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",
+                ("Tệp PDF đã lưu không còn tồn tại; vui lòng tải lên lại.", utc_now(), document_id),
+            )
+            row = application.state.db.execute(
+                "SELECT status, error, subject, size_bytes, created_at, updated_at FROM document_uploads WHERE document_id = ?",
+                (document_id,),
+            ).fetchone()
+        return json_response("DocumentStatus", {"document_id": document_id, **dict(row)})
+
     def get_metadata(document_id: str) -> dict:
+        upload = application.state.db.execute(
+            "SELECT status FROM document_uploads WHERE document_id = ?", (document_id,)
+        ).fetchone()
+        if upload is not None and upload["status"] != "ready":
+            raise ApiError(409, "DOCUMENT_NOT_READY", "Tài liệu chưa sẵn sàng; hãy kiểm tra status.")
         metadata = read_metadata(application.state.db, document_id, SCHEMA_VERSION)
         if metadata is None:
             raise ApiError(404, "DOCUMENT_NOT_FOUND", "Không tìm thấy tài liệu.")
@@ -247,6 +383,17 @@ def create_app(
             raise ApiError(404, "NOT_FOUND", "Không tìm thấy API.")
         if request.method not in ("GET", "HEAD"):
             raise ApiError(405, "METHOD_NOT_ALLOWED", "Phương thức không được hỗ trợ.")
+        match = re.fullmatch(r"/files/([a-f0-9]{64})\.pdf", pathname)
+        if match:
+            row = application.state.db.execute(
+                "SELECT status FROM document_uploads WHERE document_id = ?", (match.group(1),)
+            ).fetchone()
+            if row is None or row["status"] != "ready":
+                raise ApiError(404, "NOT_FOUND", "Không tìm thấy PDF.")
+            file = upload_directory / f"{match.group(1)}.pdf"
+            if not file.is_file():
+                raise ApiError(404, "NOT_FOUND", "Không tìm thấy PDF.")
+            return FileResponse(file, media_type="application/pdf", headers={"Cache-Control": "no-cache"})
         file = static_file(pathname)
         if file is None or not file.is_file():
             raise ApiError(404, "NOT_FOUND", "Không tìm thấy tài nguyên.")
