@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reading-assistant-pdf-processing"
+version = "0.2.0"
+description = "PDF text chunks with traceable page and source geometry"
+requires-python = ">=3.10"
+dependencies = ["pdfplumber==0.11.9", "pypdf==6.10.0"]
+
+[project.optional-dependencies]
+test = ["reportlab==4.4.9"]
+
+[tool.setuptools.packages.find]
+include = ["pdf_processing*"]

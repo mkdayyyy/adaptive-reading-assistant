@@ -1,0 +1,123 @@
+{
+  "task": "T09.b",
+  "baseline": "hci-dsa-v1",
+  "primary_misses": 3,
+  "partial_evidence_cases": 1,
+  "ranking_warnings": 2,
+  "entries": [
+    {
+      "case_id": "DEV-01",
+      "subject": "HCI",
+      "failure_labels": [
+        "relevant_evidence_not_ranked_first"
+      ],
+      "hit_at_5": true,
+      "all_evidence_at_5": true,
+      "first_relevant_rank": 4,
+      "reference_ranks": [
+        {
+          "source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+          "rank": 4,
+          "score": 0.6336236116470861
+        }
+      ],
+      "observed_cause": "The complete p4 source is rank4; p9/p5/p6 are ranked ahead of the answer.",
+      "follow_up": "Consider relevance ranking improvements on dev while keeping this baseline.",
+      "status": "remaining_in_delivered_baseline",
+      "fix_applied": false
+    },
+    {
+      "case_id": "DEV-04",
+      "subject": "HCI",
+      "failure_labels": [
+        "reference_chunks_excluded_by_T04_eligibility"
+      ],
+      "hit_at_5": false,
+      "all_evidence_at_5": false,
+      "first_relevant_rank": null,
+      "reference_ranks": [],
+      "observed_cause": "T04 marks the sound-feature explanatory list on HCI p10 as structured_layout/context-only; that page has no eligible anchor, so the reference text cannot enter top5.",
+      "follow_up": "Review list-like explanatory text with source geometry before defining a new retrieval-unit policy; preserve the baseline.",
+      "status": "remaining_in_delivered_baseline",
+      "fix_applied": false
+    },
+    {
+      "case_id": "DEV-05",
+      "subject": "HCI",
+      "failure_labels": [
+        "reference_chunks_excluded_by_T04_eligibility"
+      ],
+      "hit_at_5": false,
+      "all_evidence_at_5": false,
+      "first_relevant_rank": null,
+      "reference_ranks": [],
+      "observed_cause": "T04 marks the receptor definitions on HCI p13 as structured_layout/context-only; no eligible anchor on that page.",
+      "follow_up": "Review the receptor list as a complete explanatory unit, keeping original IDs/boxes and explicit provenance.",
+      "status": "remaining_in_delivered_baseline",
+      "fix_applied": false
+    },
+    {
+      "case_id": "DEV-06",
+      "subject": "HCI",
+      "failure_labels": [
+        "partial_evidence_in_top5"
+      ],
+      "hit_at_5": true,
+      "all_evidence_at_5": false,
+      "first_relevant_rank": 1,
+      "reference_ranks": [
+        {
+          "source_id": "src-a4f58a351225ae6d9dfd5d79-p0016-c0001-0303ef2b194b",
+          "rank": 1,
+          "score": 0.7658150342830838
+        },
+        {
+          "source_id": "src-a4f58a351225ae6d9dfd5d79-p0016-c0002-0b851b7d1d35",
+          "rank": 13,
+          "score": 0.5826574791654704
+        }
+      ],
+      "observed_cause": "The first p16 chunk is rank1 but the separate long-term-memory chunk falls outside top5; context expansion excludes other eligible chunks, so the full three-type list is incomplete.",
+      "follow_up": "Evaluate a bounded expansion to adjacent same-section chunks and report evidence coverage separately from Hit@5.",
+      "status": "remaining_in_delivered_baseline",
+      "fix_applied": false
+    },
+    {
+      "case_id": "DEV-07",
+      "subject": "HCI",
+      "failure_labels": [
+        "reference_chunks_excluded_by_T04_eligibility"
+      ],
+      "hit_at_5": false,
+      "all_evidence_at_5": false,
+      "first_relevant_rank": null,
+      "reference_ranks": [],
+      "observed_cause": "T04 marks sensory-memory text on HCI p17 as structured_layout/context-only; no eligible anchor on that page.",
+      "follow_up": "Review the conservative structured-layout exclusion; do not treat every diagram/slot layout as prose.",
+      "status": "remaining_in_delivered_baseline",
+      "fix_applied": false
+    },
+    {
+      "case_id": "DEV-11",
+      "subject": "HCI",
+      "failure_labels": [
+        "relevant_evidence_not_ranked_first"
+      ],
+      "hit_at_5": true,
+      "all_evidence_at_5": true,
+      "first_relevant_rank": 2,
+      "reference_ranks": [
+        {
+          "source_id": "src-a4f58a351225ae6d9dfd5d79-p0028-c0001-a0600d94f4cf",
+          "rank": 2,
+          "score": 0.6729447723977866
+        }
+      ],
+      "observed_cause": "The complete p28 deduction evidence is rank2; p29 is first.",
+      "follow_up": "Keep top5 context or evaluate reranking on dev; do not assume top1 is sufficient.",
+      "status": "remaining_in_delivered_baseline",
+      "fix_applied": false
+    }
+  ],
+  "holdout_read": false
+}

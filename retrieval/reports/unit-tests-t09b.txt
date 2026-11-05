@@ -1,0 +1,32 @@
+test_child_config_tamper_rejected (test_collection.CollectionTests) ... ok
+test_child_path_escape_rejected (test_collection.CollectionTests) ... ok
+test_collection_and_single_index_loader (test_collection.CollectionTests) ... ok
+test_count_mismatch_rejected (test_collection.CollectionTests) ... ok
+test_global_topk_and_deterministic_ties (test_collection.CollectionTests) ... ok
+test_missing_document_rejected_before_embedding (test_collection.CollectionTests) ... ok
+test_publish_rejects_duplicate_documents (test_collection.CollectionTests) ... ok
+test_query_embeds_once_and_filters_document (test_collection.CollectionTests) ... ok
+test_context_only_coverage_does_not_inflate_hit (test_collection.ScoringTests) ... ok
+test_quote_spanning_chunks_needs_both_for_full_evidence (test_collection.ScoringTests) ... ok
+test_unrelated_chunk_on_correct_page_does_not_count (test_collection.ScoringTests) ... ok
+test_wrong_page_not_gold_even_with_matching_text (test_collection.ScoringTests) ... ok
+test_bad_provider_vector_not_cached_as_success (test_retrieval.ClientTests) ... ok
+test_cache_replays_exact_request_without_key (test_retrieval.ClientTests) ... ok
+test_long_retry_after_does_not_retry (test_retrieval.ClientTests) ... ok
+test_checksum_tamper_rejected (test_retrieval.RetrievalTests) ... ok
+test_context_does_not_cross_sections (test_retrieval.RetrievalTests) ... ok
+test_context_only_never_ranked_and_reverse_context_mapping (test_retrieval.RetrievalTests) ... ok
+test_cosine_rank_and_scale_invariance (test_retrieval.RetrievalTests) ... ok
+test_duplicate_vector_ids_rejected_even_with_updated_checksum (test_retrieval.RetrievalTests) ... ok
+test_failed_build_not_loadable_and_can_resume (test_retrieval.RetrievalTests) ... ok
+test_invalid_queries_rejected_before_network (test_retrieval.RetrievalTests) ... ok
+test_invalid_vectors (test_retrieval.RetrievalTests) ... ok
+test_old_release_without_eligibility_rejected (test_retrieval.RetrievalTests) ... ok
+test_pdf_mismatch_rejected (test_retrieval.RetrievalTests) ... ok
+test_persistence_and_original_source_geometry (test_retrieval.RetrievalTests) ... ok
+test_source_metadata_mismatch_rejected (test_retrieval.RetrievalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 2.256s
+
+OK

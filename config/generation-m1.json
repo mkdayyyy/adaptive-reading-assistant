@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "max_output_tokens": 4096,
+  "timeout_seconds": 60.0,
+  "min_interval_seconds": 5.0,
+  "max_repairs": 1,
+  "max_context_characters": 60000
+}

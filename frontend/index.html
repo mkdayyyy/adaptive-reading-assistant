@@ -18,8 +18,15 @@
         </a>
 
         <div class="sidebar-label">KHÔNG GIAN HỌC TẬP</div>
-        <div class="workspace-link"><span aria-hidden="true">▤</span> Tài liệu của bạn <span class="small-count">01</span></div>
+        <div class="workspace-link"><span aria-hidden="true">▤</span> Tài liệu của bạn <span id="document-count" class="small-count">01</span></div>
 
+        <label class="sidebar-label" for="document-select">CHỌN TÀI LIỆU</label>
+        <select id="document-select" aria-label="Chọn tài liệu"></select>
+        <form id="upload-form" class="upload-form" hidden>
+          <label for="upload-file">Thêm PDF</label><input id="upload-file" type="file" accept=".pdf" required />
+          <input id="upload-subject" aria-label="Tên môn học" placeholder="Tên môn học" maxlength="200" required />
+          <button id="upload-button" type="submit">Tải lên và lập chỉ mục</button>
+        </form>
         <div class="sidebar-section-head"><h2>ĐANG ĐỌC</h2><span class="live-dot" aria-hidden="true"></span></div>
         <div class="document-card">
           <span class="file-badge">PDF</span>
@@ -58,16 +65,17 @@
             </div>
             <div class="pdf-stage" id="pdf-stage" tabindex="0" aria-label="Nội dung PDF, có thể cuộn khi phóng to">
               <div class="pdf-loading" id="pdf-loading"><span class="spinner" aria-hidden="true"></span><span>Đang mở trang tài liệu…</span></div>
-              <div class="paper-shell" id="paper-shell" hidden><canvas id="pdf-canvas" data-testid="pdf-canvas" role="img" aria-label="Trang 1 của tài liệu PDF"></canvas><div id="source-overlays" class="source-overlays" aria-label="Vị trí các đoạn nguồn"></div></div>
+              <div class="paper-shell" id="paper-shell" hidden><canvas id="pdf-canvas" data-testid="pdf-canvas" role="img" aria-label="Trang 1 của tài liệu PDF"></canvas><div id="text-layer" class="textLayer" data-testid="text-layer" aria-label="Lớp văn bản có thể chọn"></div><div id="source-overlays" class="source-overlays" aria-label="Vị trí các đoạn nguồn"></div></div>
             </div>
             <footer class="reader-footer"><span><span class="highlight-key" aria-hidden="true"></span> Bấm đoạn tô màu để chọn nguồn</span><span id="page-size">PDF gốc</span></footer>
             <div class="selected-passage" id="selected-passage" hidden><div class="passage-label"><span id="passage-location"></span><button id="clear-source" class="text-button" type="button">Bỏ chọn</button></div><blockquote id="passage-text"></blockquote></div>
           </section>
 
           <aside class="assistant-card" aria-label="Trợ lý đọc hiểu">
-            <header class="assistant-header"><div class="assistant-icon" aria-hidden="true">✧</div><div><h2>Cùng bạn hiểu bài</h2><p>Giải thích từ chính tài liệu của bạn</p></div><span class="mock-badge" title="Câu trả lời mẫu, không gọi mô hình AI">Chế độ mô phỏng</span></header>
+            <header class="assistant-header"><div class="assistant-icon" aria-hidden="true">✧</div><div><h2>Cùng bạn hiểu bài</h2><p>Giải thích từ chính tài liệu của bạn</p></div><span id="api-mode" class="mock-badge">Đang kết nối</span></header>
             <div class="assistant-body">
               <form id="ask-form" data-testid="ask-form">
+                <label for="query-scope">Phạm vi tìm nguồn</label><select id="query-scope"><option value="document">Tài liệu đang đọc</option><option value="collection">Tất cả tài liệu sẵn sàng</option></select>
                 <div class="level-label"><label for="level">Mức độ giải thích</label><span id="level-description">Ngắn gọn, vào ý chính</span></div>
                 <div class="level-select-wrap"><select id="level" name="level"><option value="M1">M1 · Ngắn gọn</option><option value="M2">M2 · Giải thích rõ hơn</option><option value="M3">M3 · Từng bước, có ví dụ</option></select><span aria-hidden="true">⌄</span></div>
                 <div class="question-label"><label for="question">Bạn muốn hiểu điều gì?</label><span aria-hidden="true">✎</span></div>

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "module_version": "0.1.0",
+  "status": "ready",
+  "created_at": "2026-10-29T08:53:46.440203+00:00",
+  "document_id": "hci-the-human",
+  "input_sha256": {
+    "chunks.json": "a4b6aedbbfc200faf7c9a6e8797c60e4f8e4ce26e51a9c60ad86d923ba8cf50c",
+    "source-metadata.json": "b349fa2f3a2effce880da791504c8a6d1bb471419bf09ccba1ac1a6be70ba343",
+    "the-human.pdf": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727"
+  },
+  "model": "gemini-embedding-2",
+  "dimensions": 3072,
+  "document_template": "title: {title} | text: {text}",
+  "query_template": "task: question answering | query: {question}",
+  "document_count": 1,
+  "chunk_count": 71,
+  "vector_count": 41,
+  "similarity": "cosine",
+  "normalization": "L2 at load/query",
+  "top_k_default": 5,
+  "candidate_policy": "retrieval_eligible=true",
+  "context_policy": "same-page same-section context-only chunks referencing a hit",
+  "index_sha256": {
+    "vectors.json": "6720469df29be70cb88a8f0e039794995a0cf696b8a34bc44c7657fb8301942f",
+    "sources.json": "6b1ec3a0c6f06c09de11b7c96a7c0d2cae5be8b0587221d1fc1b22f9c312b9e4"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "task": "T16",
+  "after_split": {
+    "backend_upload_adapter_tests": {
+      "passed": 29,
+      "total": 29
+    },
+    "coordinate_tests": {
+      "passed": 2,
+      "total": 2
+    },
+    "rag_startup_and_reader_content": "passed",
+    "generation_source_directory_present": false,
+    "generation_imported_from_installed_wheel": true,
+    "mock_e2e": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "t13_dependency": {
+    "dependency": "reading-assistant-generation",
+    "version": "0.1.0",
+    "task": "T13",
+    "wheel": "reading_assistant_generation-0.1.0-py3-none-any.whl",
+    "sha256": "d2a7df5a63db50d2c6612e3c9f91f6b394f2d14055ec2977fdda2abdc3653526",
+    "source_branch": "feat/t13-generation",
+    "module_hash_checks_against_saved_raw_logs": 40,
+    "source_commit": "c047d17157b80db10d4037d3373d0291cb753a67"
+  },
+  "saved_live_evidence": {
+    "location": "evidence/t16-live-v1",
+    "cases_passed": 7,
+    "cases_total": 7,
+    "recorded_before_split": true
+  },
+  "saved_ui_evidence": {
+    "location": "evidence/reader-final-v2",
+    "cases_passed": 4,
+    "cases_total": 4,
+    "mode": "replay of saved real responses"
+  },
+  "raw_logs_module_hash_checks": 40
+}

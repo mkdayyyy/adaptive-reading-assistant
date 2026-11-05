@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "created_at": "2026-10-31T01:41:41.789361+00:00",
+  "status": "ready",
+  "indexes": [
+    {
+      "document_id": "hci-the-human",
+      "path": "hci-the-human",
+      "config_sha256": "8f2d215bbae1bbd42b0f80ca591efef35e7f0ee13fbd70bbd70a1980299129d6",
+      "vector_count": 41,
+      "chunk_count": 71
+    },
+    {
+      "document_id": "dsa-elementary-sorts",
+      "path": "dsa-elementary-sorts",
+      "config_sha256": "72f2a13f9c2a25f4d18365bb2a50bf5ea87398fc61ec9dce94ceb88cd9aa2c95",
+      "vector_count": 22,
+      "chunk_count": 77
+    }
+  ],
+  "vector_count": 63,
+  "chunk_count": 148,
+  "default_scope": "all_documents"
+}

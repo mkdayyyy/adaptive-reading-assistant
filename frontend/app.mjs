@@ -5,6 +5,8 @@ pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.mjs';
 
 const $ = (id) => document.getElementById(id);
 const state = {
+  documents: [],
+  mode: "mock",
   document: null,
   metadata: null,
   pdf: null,
@@ -12,6 +14,9 @@ const state = {
   zoom: 1,
   focusSource: null,
   selectedSource: null,
+  // Free-text selection drawn by the user directly on the PDF text layer.
+  // Shape: { text, page_number, document_id } or null.
+  textSelection: null,
   answer: null,
   history: [],
   suggestion: null,
@@ -21,18 +26,20 @@ const state = {
 };
 let renderVersion = 0;
 let renderTask = null;
+let textLayerTask = null;
 let renderQueue = Promise.resolve();
 let resizeTimer;
+let selectionDebounce;
 let lastStageWidth = 0;
 let retryAction = initialize;
 
 async function api(path, options = {}) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), 180000);
   try {
     const response = await fetch(`/api/v1${path}`, {
       ...options,
-      headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
+      headers: { ...(options.body && !(options.body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...options.headers },
       signal: controller.signal,
     });
     const body = await response.json();
@@ -66,6 +73,19 @@ function sourceName(source) {
   return source.section || `Đoạn nguồn ${source.id}`;
 }
 
+function sourceQuote(source, maxLength = 90) {
+  const text = (source.quote || source.text || '').replace(/\s+/g, ' ').trim();
+  return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
+}
+
+// A source may carry per-line boxes (bounding_boxes) extracted in T04, letting a
+// multi-line passage highlight each wrapped line precisely. Older/mock sources
+// provide only a single bbox; both shapes resolve to a non-empty box array here.
+function sourceBoxes(source) {
+  if (Array.isArray(source.bounding_boxes) && source.bounding_boxes.length) return source.bounding_boxes;
+  return source.bbox ? [source.bbox] : [];
+}
+
 function refreshSourceList() {
   const container = $('source-list');
   container.replaceChildren();
@@ -86,20 +106,33 @@ function refreshSourceList() {
 
 function refreshSelection() {
   const source = state.selectedSource;
-  $('selected-passage').hidden = !source;
-  $('question-context').hidden = !source;
-  if (source) {
+  const textSel = state.textSelection;
+  const hasSelection = Boolean(source || textSel);
+  $('selected-passage').hidden = !hasSelection;
+  $('question-context').hidden = !hasSelection;
+  if (source && !textSel) {
     $('passage-location').textContent = `NGUỒN ĐÃ CHỌN · TRANG ${source.page_number}`;
     $('passage-text').textContent = source.text;
     $('question-context-text').textContent = `Đang hỏi về: ${sourceName(source)}`;
+  } else if (textSel) {
+    $('passage-location').textContent = `ĐOẠN BÔI ĐEN · TRANG ${textSel.page_number}`;
+    $('passage-text').textContent = textSel.text;
+    const preview = textSel.text.length > 60 ? `${textSel.text.slice(0, 57)}…` : textSel.text;
+    $('question-context-text').textContent = `Đang hỏi về đoạn đã bôi đen: “${preview}”`;
   }
   refreshSourceList();
 }
 
-function activateSource(source, selectForQuestion = false) {
+async function activateSource(source, selectForQuestion = false) {
+  if (source.document_id && state.document && source.document_id !== state.document.id) {
+    await initialize(source.document_id, { keepAnswer: true });
+    if (!state.ready || state.document.id !== source.document_id) return;
+  }
+  state.metadata.sources = state.metadata.sources.map((item) => item.id === source.id ? { ...item, ...source } : item);
   state.focusSource = source;
   if (selectForQuestion) {
     state.selectedSource = source;
+    state.textSelection = null;
     refreshSelection();
   } else {
     refreshSourceList();
@@ -114,14 +147,17 @@ function activateSource(source, selectForQuestion = false) {
 }
 
 function scrollToSource(source) {
-  const overlay = [...$('source-overlays').children].find((element) => element.dataset.sourceId === source.id);
-  if (!overlay) return;
+  const overlays = [...$('source-overlays').children].filter((element) => element.dataset.sourceId === source.id);
+  if (!overlays.length) return;
   const stage = $('pdf-stage');
   const stageRect = stage.getBoundingClientRect();
-  const overlayRect = overlay.getBoundingClientRect();
-  if (overlayRect.top < stageRect.top + 20 || overlayRect.bottom > stageRect.bottom - 20) {
-    stage.scrollTop += overlayRect.top - stageRect.top - stage.clientHeight / 3;
-  }
+  // Center on the union of the source's line boxes so a multi-line passage is
+  // framed as one block rather than snapping to its first line.
+  const top = Math.min(...overlays.map((element) => element.getBoundingClientRect().top));
+  const bottom = Math.max(...overlays.map((element) => element.getBoundingClientRect().bottom));
+  const targetTop = stage.scrollTop + (top - stageRect.top) - (stage.clientHeight - (bottom - top)) / 2;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  stage.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
 let currentViewport = null;
@@ -132,19 +168,34 @@ function drawOverlays() {
   layer.replaceChildren();
   if (!currentViewport || !state.metadata) return;
   for (const source of state.metadata.sources.filter((item) => item.page_number === state.page)) {
-    const rect = bboxToViewportRect(source.bbox, currentPageHeight, currentViewport);
-    const button = makeElement('button', 'source-highlight');
-    button.type = 'button';
-    button.dataset.testid = 'source-highlight';
-    button.dataset.sourceId = source.id;
-    button.dataset.pageNumber = String(source.page_number);
-    button.classList.toggle('active', state.focusSource?.id === source.id);
-    button.setAttribute('aria-label', `Chọn nguồn: ${sourceName(source)}, trang ${source.page_number}`);
-    button.setAttribute('aria-pressed', String(state.selectedSource?.id === source.id));
-    button.title = `${sourceName(source)} · Bấm để hỏi về đoạn này`;
-    Object.assign(button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
-    button.addEventListener('click', () => activateSource(source, true));
-    layer.append(button);
+    const boxes = sourceBoxes(source);
+    const isActive = state.focusSource?.id === source.id;
+    const isSelected = state.selectedSource?.id === source.id;
+    boxes.forEach((box, lineIndex) => {
+      let rect;
+      try {
+        rect = bboxToViewportRect(box, currentPageHeight, currentViewport);
+      } catch {
+        // Skip a malformed line box rather than dropping the whole highlight.
+        return;
+      }
+      const button = makeElement('button', 'source-highlight');
+      button.type = 'button';
+      button.dataset.testid = 'source-highlight';
+      button.dataset.sourceId = source.id;
+      button.dataset.pageNumber = String(source.page_number);
+      button.dataset.lineIndex = String(lineIndex);
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-label', `Chọn nguồn: ${sourceName(source)}, trang ${source.page_number}`);
+      button.setAttribute('aria-pressed', String(isSelected));
+      // Only the first line box carries the accessible label/title; extra line
+      // boxes are decorative companions of the same source to avoid repetition.
+      if (lineIndex > 0) button.setAttribute('aria-hidden', 'true');
+      button.title = `${sourceName(source)} · Bấm để hỏi về đoạn này`;
+      Object.assign(button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+      button.addEventListener('click', () => activateSource(source, true));
+      layer.append(button);
+    });
   }
 }
 
@@ -162,6 +213,7 @@ function queueRender(scrollToFocusedSource = false) {
   if (!state.pdf) return Promise.resolve();
   const version = ++renderVersion;
   renderTask?.cancel();
+  textLayerTask?.cancel();
   updateReaderControls();
   renderQueue = renderQueue.catch(() => {}).then(async () => {
     if (version !== renderVersion) return;
@@ -169,6 +221,7 @@ function queueRender(scrollToFocusedSource = false) {
     $('paper-shell').hidden = true;
     currentViewport = null;
     $('source-overlays').replaceChildren();
+    clearTextLayer();
     try {
       const page = await state.pdf.getPage(state.page);
       if (version !== renderVersion) return;
@@ -203,6 +256,10 @@ function queueRender(scrollToFocusedSource = false) {
       $('pdf-loading').hidden = true;
       $('paper-shell').hidden = false;
       if (scrollToFocusedSource && state.focusSource?.page_number === state.page) scrollToSource(state.focusSource);
+      // Render the selectable text layer without blocking page readiness. The
+      // canvas, overlays and ask-button must be usable even if the text layer
+      // is slow or fails; selection is an enhancement layered on top.
+      renderTextLayer(page, viewport, version);
     } catch (error) {
       if (error.name !== 'RenderingCancelledException' && version === renderVersion) {
         $('pdf-loading').hidden = true;
@@ -213,6 +270,91 @@ function queueRender(scrollToFocusedSource = false) {
     }
   });
   return renderQueue;
+}
+
+function clearTextLayer() {
+  const layer = $('text-layer');
+  layer.replaceChildren();
+  layer.removeAttribute('data-page-number');
+}
+
+async function renderTextLayer(page, viewport, version) {
+  const layer = $('text-layer');
+  clearTextLayer();
+  // Size and position the HTML text layer so every glyph lines up 1:1 with the
+  // canvas bitmap below it. pdf.js sizes text divs from --total-scale-factor,
+  // so it must equal viewport.scale (user_unit is 1 for this fixture).
+  layer.style.setProperty('--scale-factor', String(viewport.scale));
+  layer.style.setProperty('--total-scale-factor', String(viewport.scale));
+  layer.style.width = `${viewport.width}px`;
+  layer.style.height = `${viewport.height}px`;
+  if (typeof pdfjs.TextLayer !== 'function') return;
+  try {
+    const textContent = await page.getTextContent();
+    if (version !== renderVersion) return;
+    const task = new pdfjs.TextLayer({ textContentSource: textContent, container: layer, viewport });
+    textLayerTask = task;
+    await task.render();
+    if (version !== renderVersion || textLayerTask !== task) {
+      task.cancel?.();
+      clearTextLayer();
+      return;
+    }
+    layer.dataset.pageNumber = String(state.page);
+  } catch (error) {
+    if (error?.name !== 'AbortException' && error?.name !== 'RenderingCancelledException' && version === renderVersion) {
+      // A failed text layer must not break page rendering; selection simply stays off for this page.
+      clearTextLayer();
+    }
+  } finally {
+    if (version === renderVersion) textLayerTask = null;
+  }
+}
+
+function normalizeSelectedText(raw) {
+  // PDF text layers insert line-break elements; collapse runs of whitespace so
+  // the passage reads naturally and survives schema length checks.
+  return raw.replace(/\s+/g, ' ').trim();
+}
+
+function captureTextSelection() {
+  const layer = $('text-layer');
+  if (layer.hidden || layer.offsetParent === null) return;
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+  // Only accept selections that start and end inside the current page text layer.
+  const range = selection.getRangeAt(0);
+  if (!layer.contains(range.commonAncestorContainer)) return;
+  const text = normalizeSelectedText(selection.toString());
+  if (text.length < 3) return;
+  state.textSelection = {
+    text,
+    page_number: state.page,
+    document_id: state.document?.id ?? null,
+  };
+  // A free-text selection replaces any previously chosen predefined source.
+  state.selectedSource = state.metadata.sources.find((source) => source.page_number === state.page && normalizeSelectedText(source.text).includes(text)) || null;
+  state.focusSource = null;
+  refreshSelection();
+  drawOverlays();
+  // Make the quoted passage immediately actionable: prefill a question so the
+  // user can press "Giải thích giúp tôi" right away for what they highlighted.
+  const questionBox = $('question');
+  if (state.ready && questionBox.value.trim().length === 0) {
+    const preview = text.length > 120 ? `${text.slice(0, 117)}…` : text;
+    questionBox.value = `Giải thích giúp tôi đoạn: “${preview}”`;
+  }
+  if (state.ready) $('ask-button').disabled = false;
+}
+
+function clearSelectionContext() {
+  state.selectedSource = null;
+  state.focusSource = null;
+  state.textSelection = null;
+  const selection = window.getSelection();
+  if (selection) selection.removeAllRanges();
+  refreshSelection();
+  drawOverlays();
 }
 
 function renderHistory() {
@@ -236,22 +378,31 @@ function renderHistory() {
 function showAnswer(answer) {
   state.answer = answer;
   state.suggestion = null;
+  const insufficient = answer.status === 'insufficient_evidence';
   $('answer-empty').hidden = true;
   $('answer-card').hidden = false;
   $('answer-level').textContent = answer.level;
   $('answer-question').textContent = answer.question;
   $('answer-text').textContent = answer.answer;
-  $('answer-text').classList.toggle('insufficient', answer.status === 'insufficient_evidence');
+  $('answer-text').classList.toggle('insufficient', insufficient);
   $('adaptation-prompt').hidden = true;
   $('feedback-status').textContent = '';
-  $('feedback-area').hidden = answer.status !== 'answered';
+  $('feedback-area').hidden = answer.status !== 'answered' || state.mode === 'rag';
   for (const id of ['understood', 'not-understood']) {
     $(id).setAttribute('aria-pressed', 'false');
     $(id).disabled = false;
   }
   const container = $('citations');
   container.replaceChildren();
-  if (answer.citations.length) container.append(makeElement('p', '', 'KIỂM CHỨNG TRONG TÀI LIỆU'));
+  if (insufficient) {
+    // No fabricated citations: say plainly there is not enough evidence and
+    // clear any lingering highlight from a previous answer.
+    container.append(makeElement('p', 'citations-empty', 'Chưa đủ căn cứ trong tài liệu để dẫn nguồn cho câu hỏi này.'));
+    state.focusSource = null;
+    drawOverlays();
+    return;
+  }
+  container.append(makeElement('p', '', 'KIỂM CHỨNG TRONG TÀI LIỆU'));
   answer.citations.forEach((source, index) => {
     const button = makeElement('button', 'citation-button');
     button.type = 'button';
@@ -259,7 +410,11 @@ function showAnswer(answer) {
     button.dataset.sourceId = source.id;
     button.setAttribute('aria-label', `Xem nguồn ${index + 1}: ${sourceName(source)}, trang ${source.page_number}`);
     const copy = makeElement('span', 'citation-copy');
-    copy.append(makeElement('strong', '', sourceName(source)), makeElement('small', '', `Trang ${source.page_number} · Xem đoạn được tô sáng`));
+    copy.append(
+      makeElement('strong', '', `${source.file_name || state.document.file_name} · ${sourceName(source)}`),
+      makeElement('small', 'citation-location', `Trang ${source.page_number} · Xem đoạn được tô sáng`),
+      makeElement('small', 'citation-quote', `“${sourceQuote(source)}”`),
+    );
     button.append(makeElement('span', 'citation-index', `[${index + 1}]`), copy, makeElement('span', '', '↗'));
     button.addEventListener('click', () => activateSource(source));
     container.append(button);
@@ -276,13 +431,19 @@ async function askQuestion(event) {
     return;
   }
   state.asking = true;
+  $('document-select').disabled = true;
+  $('upload-button').disabled = true;
   $('ask-button').disabled = true;
   $('ask-form').setAttribute('aria-busy', 'true');
   $('ask-button-text').textContent = 'Đang đọc lại tài liệu…';
   setStatus();
   try {
-    const request = { document_id: state.document.id, question, level: $('level').value };
-    if (state.selectedSource) request.source_id = state.selectedSource.id;
+    const request = { document_id: state.document.id, question, level: $('level').value, scope: $('query-scope').value };
+    if (state.textSelection && !state.selectedSource) throw new Error('Đoạn chọn đi qua nhiều nguồn. Hãy chọn phần nằm trong một đoạn tô màu hoặc bỏ chọn để hỏi toàn tài liệu.');
+    if (state.selectedSource && request.scope === 'document') {
+      request.source_id = state.selectedSource.id;
+      if (state.textSelection) request.selected_text = state.textSelection.text;
+    }
     const answer = await api('/questions', { method: 'POST', body: JSON.stringify(request) });
     showAnswer(answer);
     state.history = [answer, ...state.history.filter((item) => item.id !== answer.id)];
@@ -292,6 +453,8 @@ async function askQuestion(event) {
     setStatus(error.message, true, () => askQuestion({ preventDefault() {} }));
   } finally {
     state.asking = false;
+    $('document-select').disabled = false;
+    $('upload-button').disabled = false;
     $('ask-button').disabled = !state.ready;
     $('ask-form').setAttribute('aria-busy', 'false');
     $('ask-button-text').textContent = 'Giải thích giúp tôi';
@@ -332,56 +495,117 @@ function updateLevelDescription() {
   }[$('level').value];
 }
 
-async function initialize() {
+async function initialize(preferredId = null, { keepAnswer = false } = {}) {
   state.ready = false;
   $('ask-button').disabled = true;
+  $('document-select').disabled = true;
   setStatus();
   $('connection-text').textContent = 'Đang kết nối';
   $('connection').classList.remove('error', 'connected');
   try {
-    const [, documentResponse] = await Promise.all([api('/health'), api('/documents')]);
-    const sourceDocument = documentResponse.documents[0];
-    if (!sourceDocument) throw new Error('Chưa có tài liệu mẫu trong cơ sở dữ liệu.');
-    state.document = sourceDocument;
+    const [health, documentResponse] = await Promise.all([api('/health'), api('/documents')]);
+    state.mode = health.mode;
+    state.documents = documentResponse.documents;
+    const sourceDocument = state.documents.find((d) => d.id === preferredId) || state.documents[0];
+    if (!sourceDocument) throw new Error('Chưa có tài liệu sẵn sàng.');
     const [metadata, history] = await Promise.all([
       api(`/documents/${encodeURIComponent(sourceDocument.id)}/sources`),
       api(`/questions?document_id=${encodeURIComponent(sourceDocument.id)}`),
     ]);
+    renderVersion += 1;
+    renderTask?.cancel();
+    textLayerTask?.cancel?.();
+    await renderQueue.catch(() => {});
+    if (state.pdf) await state.pdf.destroy();
+    state.document = sourceDocument;
     state.metadata = metadata;
     state.history = history.questions;
+    state.selectedSource = null;
+    state.textSelection = null;
+    state.focusSource = null;
+    state.page = 1;
+    if (!keepAnswer) {
+      state.answer = null;
+      $('answer-card').hidden = true;
+      $('answer-empty').hidden = false;
+    }
+    $('document-select').replaceChildren(...state.documents.map((doc) => {
+      const option = makeElement('option', '', `${doc.file_name} · ${doc.page_count} trang`);
+      option.value = doc.id;
+      option.selected = doc.id === sourceDocument.id;
+      return option;
+    }));
+    $('document-count').textContent = String(state.documents.length).padStart(2, '0');
+    $('api-mode').textContent = health.mode === 'rag' ? 'RAG · M1' : 'Chế độ mô phỏng';
+    $('api-mode').title = health.mode === 'rag' ? 'Gọi retrieval và Gemini thật' : 'Câu trả lời mẫu';
+    for (const option of $('level').options) option.disabled = health.mode === 'rag' && option.value !== 'M1';
+    if (health.mode === 'rag') $('level').value = 'M1';
+    $('query-scope').disabled = health.mode !== 'rag';
+    $('upload-form').hidden = health.mode !== 'rag';
+    $('suggested-questions').hidden = health.mode === 'rag';
     $('document-title').textContent = sourceDocument.title;
     $('document-description').textContent = `${sourceDocument.file_name} · ${sourceDocument.page_count} trang`;
     $('document-hash').textContent = sourceDocument.sha256;
-    $('provenance-text').textContent = typeof sourceDocument.provenance === 'string' ? sourceDocument.provenance : JSON.stringify(sourceDocument.provenance);
+    $('provenance-text').textContent = JSON.stringify(sourceDocument.provenance);
     $('open-pdf').href = sourceDocument.pdf_url;
-    refreshSourceList();
+    refreshSelection();
     renderHistory();
-    if (state.pdf) await state.pdf.destroy();
-    state.pdf = await pdfjs.getDocument({ url: sourceDocument.pdf_url, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
-    state.page = Math.min(state.page, state.pdf.numPages);
+    // Load bounded local PDFs in one request; download-manager hooks can intercept ranges.
+    state.pdf = await pdfjs.getDocument({ url: `/api/v1/documents/${encodeURIComponent(sourceDocument.id)}/content`,
+      disableRange: true, disableStream: true, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
     $('page-total').textContent = String(state.pdf.numPages);
     await queueRender();
     state.ready = true;
     $('ask-button').disabled = false;
-    $('connection-text').textContent = 'API & DB sẵn sàng';
+    $('document-select').disabled = false;
+    $('connection-text').textContent = health.mode === 'rag' ? 'RAG sẵn sàng' : 'Mock sẵn sàng';
     $('connection').classList.add('connected');
     updateReaderControls();
   } catch (error) {
     $('connection-text').textContent = 'Chưa kết nối';
     $('connection').classList.add('error');
     $('pdf-loading').hidden = true;
-    setStatus(error.message, true, initialize);
+    setStatus(error.message, true, () => initialize(preferredId));
   }
 }
+
+$('document-select').addEventListener('change', (event) => initialize(event.target.value));
+$('query-scope').addEventListener('change', () => { if (state.metadata) clearSelectionContext(); });
+$('upload-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const file = $('upload-file').files[0];
+  if (!file) return;
+  const form = new FormData();
+  form.append('file', file);
+  form.append('subject', $('upload-subject').value.trim());
+  $('upload-button').disabled = true;
+  setStatus('Đang tải và lập chỉ mục PDF. Vui lòng chờ…');
+  try {
+    const response = await api('/documents/upload', { method: 'POST', body: form });
+    await initialize(response.document_id);
+    setStatus(response.duplicate ? 'Tài liệu này đã có trong thư viện.' : 'PDF đã sẵn sàng để hỏi đáp.');
+  } catch (error) {
+    setStatus(error.message, true);
+  } finally {
+    $('upload-button').disabled = false;
+  }
+});
 
 $('ask-form').addEventListener('submit', askQuestion);
 $('retry-button').addEventListener('click', () => retryAction());
 $('level').addEventListener('change', updateLevelDescription);
 $('clear-source').addEventListener('click', () => {
-  state.selectedSource = null;
-  state.focusSource = null;
-  refreshSelection();
-  drawOverlays();
+  clearSelectionContext();
+});
+// Capture free-text selections drawn directly on the PDF text layer.
+$('text-layer').addEventListener('mouseup', () => {
+  // Defer to let the browser finalize the selection range after mouseup.
+  setTimeout(captureTextSelection, 0);
+});
+// Keyboard/touch selections that end outside mouseup still fire selectionchange.
+document.addEventListener('selectionchange', () => {
+  clearTimeout(selectionDebounce);
+  selectionDebounce = setTimeout(captureTextSelection, 180);
 });
 $('previous-page').addEventListener('click', () => {
   if (state.page > 1) { state.page -= 1; $('pdf-stage').scrollTop = 0; queueRender(); }

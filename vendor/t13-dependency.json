@@ -1,0 +1,10 @@
+{
+  "dependency": "reading-assistant-generation",
+  "version": "0.1.0",
+  "task": "T13",
+  "wheel": "reading_assistant_generation-0.1.0-py3-none-any.whl",
+  "sha256": "d2a7df5a63db50d2c6612e3c9f91f6b394f2d14055ec2977fdda2abdc3653526",
+  "source_branch": "feat/t13-generation",
+  "module_hash_checks_against_saved_raw_logs": 40,
+  "source_commit": "c047d17157b80db10d4037d3373d0291cb753a67"
+}

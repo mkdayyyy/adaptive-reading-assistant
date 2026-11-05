@@ -15,9 +15,10 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException
+from pydantic import ValidationError
 
 from .contracts import ContractError, PROJECT_ROOT, validate
-from .database import open_database, read_metadata
+from .database import open_database, read_metadata, _seed_database
 from .mock import find_source, mock_answer, suggested_level
 from .uploads import UploadValidationError, inspect_pdf, stage_pdf
 
@@ -116,10 +117,11 @@ def create_app(
     upload_directory: str | Path | None = None,
     max_pdf_bytes: int = MAX_PDF_BYTES,
     max_pdf_pages: int = MAX_PDF_PAGES,
+    pipeline=None,
 ) -> FastAPI:
     mode = api_mode if api_mode is not None else os.getenv("API_MODE", "mock")
-    if mode != "mock":
-        raise ValueError("API_MODE hiện chỉ hỗ trợ mock.")
+    if mode not in ("mock", "rag"):
+        raise ValueError("API_MODE cần là mock hoặc rag.")
     database_path = database_path if database_path is not None else os.getenv("DATABASE_PATH", str(PROJECT_ROOT / "data/app.sqlite"))
     metadata_path = Path(metadata_path) if metadata_path is not None else PROJECT_ROOT / "data/source-metadata.json"
     upload_directory = Path(upload_directory) if upload_directory is not None else PROJECT_ROOT / "data/uploads"
@@ -135,6 +137,20 @@ def create_app(
             ("Quá trình xử lý bị gián đoạn; vui lòng tải lên lại.", utc_now()),
         )
         try:
+            application.state.pipeline = None
+            if mode == "rag":
+                from .pipeline import Pipeline
+                from rag_generation import GenerationConfig
+                config_path = Path(os.getenv("RAG_GENERATION_CONFIG", str(PROJECT_ROOT / "config/generation-m1.json")))
+                application.state.pipeline = pipeline or await run_in_threadpool(
+                    Pipeline,
+                    os.getenv("RAG_INDEX_DIR", str(PROJECT_ROOT / "retrieval/index/hci-dsa-v1")),
+                    os.getenv("RAG_DATA_DIR", str(PROJECT_ROOT / "retrieval/data")),
+                    os.getenv("RAG_RUNTIME_DIR", str(PROJECT_ROOT / "data/rag-runtime")),
+                    GenerationConfig.model_validate_json(config_path.read_text(encoding="utf-8")),
+                )
+                for metadata in application.state.pipeline.metadata.values():
+                    _seed_database(application.state.db, validate("SourceMetadata", metadata))
             yield
         finally:
             application.state.db.close()
@@ -196,7 +212,10 @@ def create_app(
             "SELECT metadata_json FROM documents WHERE id NOT IN "
             "(SELECT document_id FROM document_uploads WHERE status != 'ready') ORDER BY id"
         ).fetchall()
-        return json_response("DocumentList", {"documents": [json.loads(row["metadata_json"]) for row in rows]})
+        documents = [json.loads(row["metadata_json"]) for row in rows]
+        if mode == "rag":
+            documents = [d for d in documents if d["id"] in application.state.pipeline.indexes]
+        return json_response("DocumentList", {"documents": documents})
 
     @application.post("/api/v1/documents/upload")
     async def upload_document(request: Request):
@@ -265,6 +284,17 @@ def create_app(
                 "subject": subject, "size_bytes": size,
                 "provenance": {"kind": "user_uploaded", "author": "Người tải lên", "license": "Chưa xác định", "description": "PDF do người dùng tải lên."},
             }
+            rag_metadata = None
+            if mode == "rag":
+                from .pipeline import PipelineError
+                try:
+                    rag_metadata = await run_in_threadpool(application.state.pipeline.ingest, destination, document,
+                                                           max_bytes=max_pdf_bytes, max_pages=max_pdf_pages)
+                    validate("SourceMetadata", rag_metadata)
+                except PipelineError as error:
+                    db.execute("UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",
+                               (str(error), utc_now(), digest))
+                    raise ApiError(error.status, error.code, str(error)) from error
             db.execute("BEGIN")
             try:
                 db.execute(
@@ -277,6 +307,10 @@ def create_app(
                     "ON CONFLICT(document_id, page_number) DO UPDATE SET width = excluded.width, height = excluded.height, rotation = excluded.rotation",
                     [(digest, p["page_number"], p["width"], p["height"], p["rotation"]) for p in pages],
                 )
+                if rag_metadata is not None:
+                    db.execute("DELETE FROM sources WHERE document_id = ?", (digest,))
+                    db.executemany("INSERT INTO sources (id, document_id, page_number, metadata_json) VALUES (?, ?, ?, ?)",
+                        [(s["id"], digest, s["page_number"], json.dumps(s, ensure_ascii=False)) for s in rag_metadata["sources"]])
                 db.execute("UPDATE document_uploads SET status = 'ready', updated_at = ? WHERE document_id = ?", (utc_now(), digest))
                 db.commit()
             except Exception:
@@ -299,6 +333,11 @@ def create_app(
             (document_id,),
         ).fetchone()
         if row is None:
+            if mode == "rag" and document_id in application.state.pipeline.metadata:
+                doc = application.state.pipeline.metadata[document_id]["document"]
+                return json_response("DocumentStatus", {"document_id": document_id, "status": "ready", "error": None,
+                    "subject": doc.get("subject", doc["title"]), "size_bytes": application.state.pipeline.pdf_files[document_id].stat().st_size,
+                    "created_at": utc_now(), "updated_at": utc_now()})
             raise ApiError(404, "DOCUMENT_NOT_FOUND", "Không tìm thấy trạng thái tài liệu upload.")
         if row["status"] == "ready" and not (upload_directory / f"{document_id}.pdf").is_file():
             application.state.db.execute(
@@ -326,9 +365,43 @@ def create_app(
     async def sources(document_id: str):
         return json_response("SourceMetadata", get_metadata(document_id))
 
+    @application.get("/api/v1/documents/{document_id}/content")
+    async def reader_content(document_id: str):
+        """Binary reader endpoint, separate from the user's downloadable PDF URL."""
+        metadata = get_metadata(document_id)
+        if mode == "rag":
+            file = application.state.pipeline.pdf_files.get(document_id)
+        elif document_id == "hci-reading-sample":
+            file = PROJECT_ROOT / "data/hci-reading-sample.pdf"
+        else:
+            file = upload_directory / f"{document_id}.pdf"
+        if file is None or not file.is_file():
+            raise ApiError(404, "NOT_FOUND", "Không tìm thấy dữ liệu PDF.")
+        return FileResponse(file, media_type="application/octet-stream", headers={"Cache-Control": "no-cache"})
+
     @application.post("/api/v1/questions", status_code=201)
     async def ask_question(request: Request):
         data = await read_json(request, "QuestionRequest")
+        if mode == "rag":
+            from .pipeline import QuestionInput, PipelineError
+            query_id = str(uuid4())
+            try:
+                payload = QuestionInput.model_validate(data)
+                if payload.document_id is not None:
+                    get_metadata(payload.document_id)
+                response, storage_document_id = await run_in_threadpool(application.state.pipeline.ask, payload, query_id)
+                validate("QuestionResponse", response)
+            except ValidationError as error:
+                raise ApiError(422, "VALIDATION_ERROR", "Phạm vi câu hỏi hoặc đoạn chọn không hợp lệ.") from error
+            except PipelineError as error:
+                raise ApiError(error.status, error.code, str(error), [{"query_id": query_id}]) from error
+            application.state.db.execute(
+                "INSERT INTO questions (id, document_id, question, level, response_json, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (response["id"], storage_document_id, data["question"], data["level"], json.dumps(response, ensure_ascii=False), response["created_at"]),
+            )
+            return json_response("QuestionResponse", response, 201)
+        if data.get("scope", "document") != "document" or "document_id" not in data:
+            raise ApiError(422, "SCOPE_NOT_SUPPORTED", "Chế độ mock chỉ nhận câu hỏi trong một tài liệu.")
         metadata = get_metadata(data["document_id"])
         if "source_id" in data:
             source = next((source for source in metadata["sources"] if source["id"] == data["source_id"]), None)
@@ -352,6 +425,11 @@ def create_app(
     @application.get("/api/v1/questions")
     async def history(request: Request):
         document_id = request.query_params.get("document_id")
+        if request.query_params.get("scope") == "collection":
+            rows = application.state.db.execute(
+                "SELECT response_json FROM questions WHERE json_extract(response_json, '$.scope') = 'collection' "
+                "ORDER BY created_at DESC, rowid DESC LIMIT 50").fetchall()
+            return json_response("HistoryResponse", {"questions": [json.loads(row["response_json"]) for row in rows]})
         if not document_id:
             raise ApiError(422, "VALIDATION_ERROR", "Cần query parameter document_id.")
         get_metadata(document_id)
@@ -383,6 +461,14 @@ def create_app(
             raise ApiError(404, "NOT_FOUND", "Không tìm thấy API.")
         if request.method not in ("GET", "HEAD"):
             raise ApiError(405, "METHOD_NOT_ALLOWED", "Phương thức không được hỗ trợ.")
+        if mode == "rag" and pathname.startswith("/files/"):
+            for doc_id, metadata in application.state.pipeline.metadata.items():
+                if metadata["document"]["pdf_url"] == pathname:
+                    get_metadata(doc_id)
+                    file = application.state.pipeline.pdf_files[doc_id]
+                    if not file.is_file():
+                        raise ApiError(404, "NOT_FOUND", "Không tìm thấy PDF.")
+                    return FileResponse(file, media_type="application/pdf", headers={"Cache-Control": "no-cache"})
         match = re.fullmatch(r"/files/([a-f0-9]{64})\.pdf", pathname)
         if match:
             row = application.state.db.execute(

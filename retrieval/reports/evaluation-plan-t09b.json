@@ -1,0 +1,682 @@
+{
+  "task": "T09.b",
+  "created_at": "2026-10-31T01:41:42.092344+00:00",
+  "dev_sha256": "c4eae9c8194390cd6ca5598ba3e8063e63684cda82b80c65ed8a2e37561aa5c2",
+  "dataset_version": "0.2.0",
+  "collection_sha256": "03ed3df495d1f73bed0700dd7c747d4b3ad7161e15272e2a23ca9e898513ccba",
+  "top_k": 5,
+  "cases": [
+    {
+      "case_id": "DEV-01",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Theo slide, tri giác thị giác gồm hai giai đoạn nào? Phân biệt vai trò của từng giai đoạn.",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p04-text",
+          "document_id": "hci-the-human",
+          "page_number": 4,
+          "quote": "Physical reception of the stimulus from the outside world",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p04-text",
+          "document_id": "hci-the-human",
+          "page_number": 4,
+          "quote": "The processing and interpretation of that stimulus",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-02",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Trong điều kiện ánh sáng yếu và khi phân biệt màu, vai trò của rods và cones khác nhau thế nào theo tài liệu?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p05-text",
+          "document_id": "hci-the-human",
+          "page_number": 5,
+          "quote": "Rods are highly sensitive to light and are usable under low illumination",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p05-text",
+          "document_id": "hci-the-human",
+          "page_number": 5,
+          "quote": "Cones are less sensitive to light and can distinguish color",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-03",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Đọc đoạn đã chọn: trong quá trình đọc, việc tri giác xảy ra khi mắt chuyển động giật hay khi mắt dừng cố định?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p09-text",
+          "document_id": "hci-the-human",
+          "page_number": 9,
+          "quote": "Reading involves saccades (cử động giật giật của mắt) and fixations",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0009-c0001-85630ab457cb"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p09-text",
+          "document_id": "hci-the-human",
+          "page_number": 9,
+          "quote": "Perception occurs during fixation",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0009-c0001-85630ab457cb"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0009-c0001-85630ab457cb"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-04",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "According to the slide, how do pitch, loudness and timbre differ?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p10-text",
+          "document_id": "hci-the-human",
+          "page_number": 10,
+          "quote": "Pitch(độ cao thấp): frequency of the sound",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0010-c0001-188233d52695"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p10-text",
+          "document_id": "hci-the-human",
+          "page_number": 10,
+          "quote": "Loudness(cường độ): amplitude of the sound",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0010-c0001-188233d52695"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p10-text",
+          "document_id": "hci-the-human",
+          "page_number": 10,
+          "quote": "Timbre(âm sắc): type/quality of the sound",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0010-c0001-188233d52695"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-05",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Tài liệu phân biệt thermoreceptors, nociceptors và mechanoreceptors theo loại kích thích nào?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p13-text",
+          "document_id": "hci-the-human",
+          "page_number": 13,
+          "quote": "Thermoreceptors: hot and cold",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0013-c0001-3bf1a242ea85"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p13-text",
+          "document_id": "hci-the-human",
+          "page_number": 13,
+          "quote": "Nociceptors: pain",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0013-c0001-3bf1a242ea85"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p13-text",
+          "document_id": "hci-the-human",
+          "page_number": 13,
+          "quote": "Mechanoreceptors (cơ quan cảm thụ cơ học): pressure",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0013-c0001-3bf1a242ea85"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-06",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Ba loại chức năng trí nhớ được liệt kê trong slide là gì? Working memory được xếp với loại nào?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p16-text",
+          "document_id": "hci-the-human",
+          "page_number": 16,
+          "quote": "Sensory memories Short-term memory or working memory Long-term memory",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0016-c0001-0303ef2b194b",
+              "src-a4f58a351225ae6d9dfd5d79-p0016-c0002-0b851b7d1d35"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0016-c0001-0303ef2b194b",
+        "src-a4f58a351225ae6d9dfd5d79-p0016-c0002-0b851b7d1d35"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-07",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Trí nhớ cảm giác lưu thông tin theo cách nào, và nhờ cơ chế nào thông tin được chuyển sang trí nhớ ngắn hạn theo slide?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p17-text",
+          "document_id": "hci-the-human",
+          "page_number": 17,
+          "quote": "Act as buffers for stimuli received via each of senses",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0017-c0001-fef2babdd0b5"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p17-text",
+          "document_id": "hci-the-human",
+          "page_number": 17,
+          "quote": "These memories are constantly overwritten by new information coming in on these channels",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0017-c0001-fef2babdd0b5"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p17-text",
+          "document_id": "hci-the-human",
+          "page_number": 17,
+          "quote": "Information is passed to sensory memory into short-term memory by attention",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0017-c0001-fef2babdd0b5"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-08",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Dựa vào đoạn đã chọn, phân biệt episodic memory và semantic memory trong trí nhớ dài hạn.",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p19-text",
+          "document_id": "hci-the-human",
+          "page_number": 19,
+          "quote": "Episodic (tình tiết) memory represents our memory of event &",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0019-c0001-25017fa485f3"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p19-text",
+          "document_id": "hci-the-human",
+          "page_number": 19,
+          "quote": "experiences in a serial form",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0019-c0001-25017fa485f3"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p19-text",
+          "document_id": "hci-the-human",
+          "page_number": 19,
+          "quote": "Semantic memory is a structured record of facts, concepts, skills",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0019-c0001-25017fa485f3"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p19-text",
+          "document_id": "hci-the-human",
+          "page_number": 19,
+          "quote": "we have acquired, derived from the episodic memory",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0019-c0001-25017fa485f3"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0019-c0001-25017fa485f3"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-09",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Slide khuyên tổ chức thời gian luyện tập và nội dung học như thế nào để hỗ trợ ghi nhớ lâu dài?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p24-text",
+          "document_id": "hci-the-human",
+          "page_number": 24,
+          "quote": "the learning time should be well spread over time",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0024-c0001-899562b539c8"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p24-text",
+          "document_id": "hci-the-human",
+          "page_number": 24,
+          "quote": "information should be meaningful & familiar",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0024-c0001-899562b539c8"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p24-text",
+          "document_id": "hci-the-human",
+          "page_number": 24,
+          "quote": "it can be related to existing structures",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0024-c0001-899562b539c8"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0024-c0001-899562b539c8"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-10",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Theo tài liệu, recall và recognition khác nhau ra sao, và loại nào ít phức tạp hơn?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p26-text",
+          "document_id": "hci-the-human",
+          "page_number": 26,
+          "quote": "information reproduced from memory can be assisted by cues",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p26-text",
+          "document_id": "hci-the-human",
+          "page_number": 26,
+          "quote": "information gives knowledge that it has been seen before",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p26-text",
+          "document_id": "hci-the-human",
+          "page_number": 26,
+          "quote": "Less complex than Recall",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-11",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Vì sao một kết luận suy diễn có tính tất yếu về logic vẫn chưa bảo đảm đúng với thực tế theo slide?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p28-text",
+          "document_id": "hci-the-human",
+          "page_number": 28,
+          "quote": "Derive the logically necessary conclusion from the given premises",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0028-c0001-a0600d94f4cf"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p28-text",
+          "document_id": "hci-the-human",
+          "page_number": 28,
+          "quote": "Logical conclusion not necessarily true",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0028-c0001-a0600d94f4cf"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p28-text",
+          "document_id": "hci-the-human",
+          "page_number": 28,
+          "quote": "If it is raining then the ground is dry",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0028-c0001-a0600d94f4cf"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0028-c0001-a0600d94f4cf"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-12",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "How does the slide distinguish a slip from a mistake, and how can a mental model contribute to a mistake?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p34-text",
+          "document_id": "hci-the-human",
+          "page_number": 34,
+          "quote": "Right intention, but failed to do it right",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0034-c0001-85f83c213dbe"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p34-text",
+          "document_id": "hci-the-human",
+          "page_number": 34,
+          "quote": "wrong intention",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0034-c0001-85f83c213dbe"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p34-text",
+          "document_id": "hci-the-human",
+          "page_number": 34,
+          "quote": "mental models , based on experience, which may differ from the actual situation",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0034-c0001-85f83c213dbe"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0034-c0001-85f83c213dbe"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-13",
+      "subject": "HCI",
+      "document_id": "hci-the-human",
+      "question": "Theo slide về ứng dụng tâm lý học vào thiết kế, vì sao không nên dùng màu xanh lam cho chi tiết quan trọng, và cần cân nhắc gì khi áp dụng nguyên lý tâm lý học?",
+      "requirements": [
+        {
+          "reference_source_id": "hci-p39-text",
+          "document_id": "hci-the-human",
+          "page_number": 39,
+          "quote": "blue acuity is poor",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0039-c0001-410c0591ccfc"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p39-text",
+          "document_id": "hci-the-human",
+          "page_number": 39,
+          "quote": "blue should not be used for important detail",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0039-c0001-410c0591ccfc"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p39-text",
+          "document_id": "hci-the-human",
+          "page_number": 39,
+          "quote": "understanding of context in psychology",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0039-c0001-410c0591ccfc"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "hci-p39-text",
+          "document_id": "hci-the-human",
+          "page_number": 39,
+          "quote": "particular experimental conditions",
+          "source_groups": [
+            [
+              "src-a4f58a351225ae6d9dfd5d79-p0039-c0001-410c0591ccfc"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-a4f58a351225ae6d9dfd5d79-p0039-c0001-410c0591ccfc"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-17",
+      "subject": "DSA",
+      "document_id": "dsa-elementary-sorts",
+      "question": "Theo bản trích, ở mỗi vòng i, selection sort tìm và đổi chỗ phần tử nào?",
+      "requirements": [
+        {
+          "reference_source_id": "dsa-p01-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 1,
+          "quote": "Find index min of smallest remaining element.",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "dsa-p01-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 1,
+          "quote": "Swap elements at indices i and min.",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-18",
+      "subject": "DSA",
+      "document_id": "dsa-elementary-sorts",
+      "question": "Đọc đoạn đã chọn: insertion sort xử lý phần tử x tại vị trí i như thế nào để đưa nó về đúng chỗ?",
+      "requirements": [
+        {
+          "reference_source_id": "dsa-p09-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 9,
+          "quote": "Let x be the element at index i.",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0009-c0001-eb4b4efd868f"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "dsa-p09-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 9,
+          "quote": "Repeatedly exchange x with each larger element to its immediate left.",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0009-c0001-eb4b4efd868f"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-f1ebf3ebdf22a4322705d513-p0009-c0001-eb4b4efd868f"
+      ],
+      "all_quotes_mapped": true
+    },
+    {
+      "case_id": "DEV-19",
+      "subject": "DSA",
+      "document_id": "dsa-elementary-sorts",
+      "question": "Với selection sort trong slide, khi đầu vào đã được sắp tăng dần, số phép so sánh có giảm từ bậc hai xuống bậc tuyến tính không? Giải thích dựa vào cách tìm phần tử nhỏ nhất.",
+      "requirements": [
+        {
+          "reference_source_id": "dsa-p01-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 1,
+          "quote": "Find index min of smallest remaining element.",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "dsa-p07-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 7,
+          "quote": "Running time insensitive to input.",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0007-c0003-2db720b3e8b4"
+            ]
+          ]
+        },
+        {
+          "reference_source_id": "dsa-p07-text",
+          "document_id": "dsa-elementary-sorts",
+          "page_number": 7,
+          "quote": "even if input array is sorted",
+          "source_groups": [
+            [
+              "src-f1ebf3ebdf22a4322705d513-p0007-c0006-5d257bc478b7"
+            ]
+          ]
+        }
+      ],
+      "relevant_independent_source_ids": [
+        "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894",
+        "src-f1ebf3ebdf22a4322705d513-p0007-c0003-2db720b3e8b4",
+        "src-f1ebf3ebdf22a4322705d513-p0007-c0006-5d257bc478b7"
+      ],
+      "all_quotes_mapped": true
+    }
+  ],
+  "primary_scope": "selected_document",
+  "secondary_scope": "all_documents",
+  "hit_definition": "At least one independent top-5 chunk contains part or all of a reference quote mapped on the correct document/page; context-only hits do not count",
+  "coverage_definition": "All reference quote token spans are present across top-5 chunks plus their linked context sources",
+  "normalization": "NFKC + casefold + Unicode word tokens; exact contiguous sequence on the reference page, may span adjacent chunks",
+  "target_hits": 14,
+  "case_count": 16,
+  "holdout_read": false,
+  "tuning_rounds": 0
+}

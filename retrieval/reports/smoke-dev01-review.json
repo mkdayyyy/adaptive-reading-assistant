@@ -1,0 +1,48 @@
+{
+  "task": "T09.a",
+  "created_at": "2026-10-29T08:53:53.249593+00:00",
+  "case_id": "DEV-01",
+  "dataset_version": "0.2.0",
+  "dev_sha256": "c4eae9c8194390cd6ca5598ba3e8063e63684cda82b80c65ed8a2e37561aa5c2",
+  "index_config_sha256": "8f2d215bbae1bbd42b0f80ca591efef35e7f0ee13fbd70bbd70a1980299129d6",
+  "question": "Theo slide, tri giác thị giác gồm hai giai đoạn nào? Phân biệt vai trò của từng giai đoạn.",
+  "document_id": "hci-the-human",
+  "top_k": 5,
+  "retrieval_scope": "selected_document",
+  "network_calls": 1,
+  "cache_hits": 0,
+  "reference_mapping": "document_id + page_number + normalized quote; legacy page IDs are not compared to chunk IDs",
+  "quote_checks": [
+    {
+      "reference_source_id": "hci-p04-text",
+      "page_number": 4,
+      "quote": "Physical reception of the stimulus from the outside world",
+      "matches": [
+        {
+          "rank": 4,
+          "retrieved_source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+          "evidence_source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+          "evidence_role": "independent_hit"
+        }
+      ]
+    },
+    {
+      "reference_source_id": "hci-p04-text",
+      "page_number": 4,
+      "quote": "The processing and interpretation of that stimulus",
+      "matches": [
+        {
+          "rank": 4,
+          "retrieved_source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+          "evidence_source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+          "evidence_role": "independent_hit"
+        }
+      ]
+    }
+  ],
+  "all_reference_quotes_found": true,
+  "independent_hit_at_5": true,
+  "evaluation_scope": "one smoke question, not the 16-question dev evaluation",
+  "generation_called": false,
+  "holdout_read": false
+}

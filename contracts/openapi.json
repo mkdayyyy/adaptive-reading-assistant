@@ -3,7 +3,7 @@
   "info": {
     "title": "Nhóm 4 - Course Reading Assistant",
     "version": "1.0.0",
-    "description": "Mock API with real SQLite persistence and two-page PDF source metadata. Page numbers are 1-based. Coordinates use unrotated PDF points, top-left origin."
+    "description": "Mock or real RAG API with PDF upload, source metadata and traceable citations. Page numbers are 1-based. Coordinates use unrotated PDF points, top-left origin."
   },
   "servers": [
     {
@@ -174,8 +174,48 @@
               }
             }
           },
+          "429": {
+            "description": "HTTP 429",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "HTTP 500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "HTTP 502",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "HTTP 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "HTTP 504",
             "content": {
               "application/json": {
                 "schema": {
@@ -223,6 +263,54 @@
           },
           "500": {
             "description": "HTTP 500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{documentId}/content": {
+      "get": {
+        "operationId": "getReaderContent",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF bytes for the reader",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "HTTP 404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "HTTP 409",
             "content": {
               "application/json": {
                 "schema": {
@@ -299,10 +387,22 @@
           {
             "name": "document_id",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "minLength": 1
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "document",
+                "collection"
+              ]
             }
           }
         ],
@@ -442,8 +542,48 @@
               }
             }
           },
+          "429": {
+            "description": "HTTP 429",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "HTTP 500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "HTTP 502",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "HTTP 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "HTTP 504",
             "content": {
               "application/json": {
                 "schema": {
@@ -549,8 +689,48 @@
               }
             }
           },
+          "429": {
+            "description": "HTTP 429",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
           "500": {
             "description": "HTTP 500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "HTTP 502",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "HTTP 503",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "HTTP 504",
             "content": {
               "application/json": {
                 "schema": {
@@ -752,6 +932,25 @@
           "section": {
             "type": "string",
             "minLength": 1
+          },
+          "file_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdf_url": {
+            "type": "string",
+            "pattern": "^/files/[^/]+\\.pdf$"
+          },
+          "original_page_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bounding_boxes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/BoundingBox"
+            }
           }
         }
       },
@@ -769,7 +968,11 @@
             "const": "ok"
           },
           "mode": {
-            "const": "mock"
+            "type": "string",
+            "enum": [
+              "mock",
+              "rag"
+            ]
           },
           "database": {
             "const": "sqlite"
@@ -834,7 +1037,8 @@
         "properties": {
           "document_id": {
             "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "minLength": 1,
+            "maxLength": 100
           },
           "status": {
             "type": "string",
@@ -903,7 +1107,6 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "document_id",
           "question",
           "level"
         ],
@@ -925,9 +1128,84 @@
           "source_id": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 100
+            "maxLength": 150
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "document",
+              "collection"
+            ]
+          },
+          "document_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "selected_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "scope": {
+                  "const": "collection"
+                }
+              },
+              "required": [
+                "scope"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "source_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "selected_text"
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "document_id"
+              ],
+              "not": {
+                "required": [
+                  "document_ids"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "selected_text"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_id"
+              ]
+            }
+          }
+        ]
       },
       "QuestionResponse": {
         "type": "object",
@@ -949,7 +1227,10 @@
             "minLength": 1
           },
           "document_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "minLength": 1
           },
           "question": {
@@ -961,7 +1242,11 @@
             "$ref": "#/components/schemas/Level"
           },
           "mode": {
-            "const": "mock"
+            "type": "string",
+            "enum": [
+              "mock",
+              "rag"
+            ]
           },
           "status": {
             "type": "string",
@@ -977,12 +1262,30 @@
           "citations": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Source"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Source"
+                },
+                {
+                  "$ref": "#/components/schemas/Citation"
+                }
+              ]
             }
           },
           "created_at": {
             "type": "string",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "document",
+              "collection"
+            ]
+          },
+          "generation_id": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "allOf": [
@@ -1008,6 +1311,31 @@
               "properties": {
                 "citations": {
                   "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "mode": {
+                  "const": "rag"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            "then": {
+              "required": [
+                "scope",
+                "generation_id"
+              ],
+              "properties": {
+                "citations": {
+                  "items": {
+                    "$ref": "#/components/schemas/Citation"
+                  }
                 }
               }
             }
@@ -1101,6 +1429,85 @@
                 }
               }
             }
+          }
+        }
+      },
+      "Citation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "document_id",
+          "page_number",
+          "bbox",
+          "coordinate_system",
+          "text",
+          "section",
+          "quote",
+          "file_name",
+          "pdf_url",
+          "original_page_number",
+          "bounding_boxes",
+          "quote_start",
+          "quote_end"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bbox": {
+            "$ref": "#/components/schemas/BoundingBox"
+          },
+          "coordinate_system": {
+            "const": "pdf_points_top_left"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdf_url": {
+            "type": "string",
+            "pattern": "^/files/[^/]+\\.pdf$"
+          },
+          "original_page_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bounding_boxes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/BoundingBox"
+            }
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quote_end": {
+            "type": "integer",
+            "minimum": 1
           }
         }
       }
