@@ -1,0 +1,213 @@
+{
+  "$defs": {
+    "BoundingBox": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "BoundingBox",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "file_name": {
+          "minLength": 1,
+          "title": "File Name",
+          "type": "string"
+        },
+        "pdf_url": {
+          "minLength": 1,
+          "title": "Pdf Url",
+          "type": "string"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "original_page_number": {
+          "minimum": 1,
+          "title": "Original Page Number",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "section": {
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        },
+        "bbox": {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        "bounding_boxes": {
+          "items": {
+            "$ref": "#/$defs/BoundingBox"
+          },
+          "minItems": 1,
+          "title": "Bounding Boxes",
+          "type": "array"
+        },
+        "coordinate_system": {
+          "const": "pdf_points_top_left",
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "quote_start": {
+          "minimum": 0,
+          "title": "Quote Start",
+          "type": "integer"
+        },
+        "quote_end": {
+          "exclusiveMinimum": 0,
+          "title": "Quote End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_id",
+        "document_id",
+        "file_name",
+        "pdf_url",
+        "page_number",
+        "original_page_number",
+        "text",
+        "section",
+        "bbox",
+        "bounding_boxes",
+        "coordinate_system",
+        "quote",
+        "quote_start",
+        "quote_end"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "t13.generation.v1",
+      "default": "t13.generation.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "generation_id": {
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "document_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Document Id"
+    },
+    "level": {
+      "const": "M1",
+      "default": "M1",
+      "title": "Level",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "answered",
+        "insufficient_evidence"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "answer": {
+      "title": "Answer",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "repair_count": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Repair Count",
+      "type": "integer"
+    },
+    "model_requested": {
+      "title": "Model Requested",
+      "type": "string"
+    },
+    "model_returned": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Model Returned"
+    }
+  },
+  "required": [
+    "generation_id",
+    "document_id",
+    "status",
+    "answer",
+    "citations",
+    "repair_count",
+    "model_requested",
+    "model_returned"
+  ],
+  "title": "GenerationResult",
+  "type": "object"
+}

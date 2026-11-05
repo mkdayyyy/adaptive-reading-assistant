@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "question": {
+      "maxLength": 1000,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+    },
+    "document_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Id"
+    },
+    "selected_source_id": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected Source Id"
+    },
+    "selected_text": {
+      "anyOf": [
+        {
+          "maxLength": 20000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selected Text"
+    },
+    "level": {
+      "const": "M1",
+      "default": "M1",
+      "title": "Level",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question"
+  ],
+  "title": "GenerationInput",
+  "type": "object"
+}

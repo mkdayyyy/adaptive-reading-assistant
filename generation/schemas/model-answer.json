@@ -1,0 +1,58 @@
+{
+  "$defs": {
+    "ModelCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "quote"
+      ],
+      "title": "ModelCitation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "answered",
+        "insufficient_evidence"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "answer": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Answer",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/ModelCitation"
+      },
+      "maxItems": 30,
+      "title": "Citations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status",
+    "answer",
+    "citations"
+  ],
+  "title": "ModelAnswer",
+  "type": "object"
+}

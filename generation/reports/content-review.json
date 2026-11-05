@@ -1,0 +1,11 @@
+{
+  "source": "baseline t13-dev-v3",
+  "method": "assistant comparison with supplied dev references and context",
+  "independent_human_review": false,
+  "limitations": {
+    "DEV-15": "Đề nghị bổ sung dữ liệu đo cá nhân thay cho trang nói về dung lượng chung.",
+    "DEV-19": "Thiếu ý tìm min ở mỗi vòng và chưa trích công thức hỗ trợ hệ số được nêu.",
+    "DEV-06": "Giới hạn nên nói rõ phần thiếu long-term memory.",
+    "FRESH-QUERY": "Hai câu lặp ý."
+  }
+}
