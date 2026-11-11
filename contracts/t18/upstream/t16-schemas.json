@@ -1,0 +1,773 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nhom4.local/contracts/v1",
+  "title": "Reading Assistant API v1",
+  "$defs": {
+    "Level": {
+      "type": "string",
+      "enum": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    "Document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "file_name",
+        "page_count",
+        "pdf_url",
+        "sha256",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pdf_url": {
+          "type": "string",
+          "pattern": "^/files/[^/]+\\.pdf$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "author",
+            "license",
+            "description"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "self_authored",
+                "licensed_source",
+                "user_uploaded"
+              ]
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "Page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_number",
+        "width",
+        "height",
+        "rotation"
+      ],
+      "properties": {
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rotation": {
+          "type": "integer",
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      }
+    },
+    "BoundingBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "PDF points (1/72 inch), top-left origin, unrotated page; x/y and width/height are not normalized pixels.",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "document_id",
+        "page_number",
+        "bbox",
+        "coordinate_system",
+        "text",
+        "section"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        "coordinate_system": {
+          "const": "pdf_points_top_left"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pdf_url": {
+          "type": "string",
+          "pattern": "^/files/[^/]+\\.pdf$"
+        },
+        "original_page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bounding_boxes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/BoundingBox"
+          }
+        }
+      }
+    },
+    "HealthResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "mode",
+        "database",
+        "schema_version"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "mock",
+            "rag"
+          ]
+        },
+        "database": {
+          "const": "sqlite"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "DocumentList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documents"
+      ],
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Document"
+          }
+        }
+      }
+    },
+    "UploadResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "status",
+        "duplicate"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "processing",
+            "ready"
+          ]
+        },
+        "duplicate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "DocumentStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "status",
+        "error",
+        "subject",
+        "size_bytes",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "processing",
+            "ready",
+            "failed"
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "SourceMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "document",
+        "pages",
+        "sources"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "document": {
+          "$ref": "#/$defs/Document"
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Page"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        }
+      }
+    },
+    "QuestionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "level"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "question": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000,
+          "pattern": "\\S.*\\S"
+        },
+        "level": {
+          "$ref": "#/$defs/Level"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "document",
+            "collection"
+          ]
+        },
+        "document_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "selected_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "collection"
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "source_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "selected_text"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "document_id"
+            ],
+            "not": {
+              "required": [
+                "document_ids"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "selected_text"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_id"
+            ]
+          }
+        }
+      ]
+    },
+    "QuestionResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "document_id",
+        "question",
+        "level",
+        "mode",
+        "status",
+        "answer",
+        "citations",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "question": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "level": {
+          "$ref": "#/$defs/Level"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "mock",
+            "rag"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "answered",
+            "insufficient_evidence"
+          ]
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Source"
+              },
+              {
+                "$ref": "#/$defs/Citation"
+              }
+            ]
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "document",
+            "collection"
+          ]
+        },
+        "generation_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "insufficient_evidence"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "citations": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "citations": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "rag"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "scope",
+              "generation_id"
+            ],
+            "properties": {
+              "citations": {
+                "items": {
+                  "$ref": "#/$defs/Citation"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FeedbackRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "understood"
+      ],
+      "properties": {
+        "understood": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FeedbackResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "understood",
+        "current_level",
+        "suggested_level",
+        "requires_confirmation"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "understood": {
+          "type": "boolean"
+        },
+        "current_level": {
+          "$ref": "#/$defs/Level"
+        },
+        "suggested_level": {
+          "$ref": "#/$defs/Level"
+        },
+        "requires_confirmation": {
+          "const": true
+        }
+      }
+    },
+    "HistoryResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questions"
+      ],
+      "properties": {
+        "questions": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/QuestionResponse"
+          }
+        }
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "document_id",
+        "page_number",
+        "bbox",
+        "coordinate_system",
+        "text",
+        "section",
+        "quote",
+        "file_name",
+        "pdf_url",
+        "original_page_number",
+        "bounding_boxes",
+        "quote_start",
+        "quote_end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/BoundingBox"
+        },
+        "coordinate_system": {
+          "const": "pdf_points_top_left"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pdf_url": {
+          "type": "string",
+          "pattern": "^/files/[^/]+\\.pdf$"
+        },
+        "original_page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bounding_boxes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/BoundingBox"
+          }
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote_end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

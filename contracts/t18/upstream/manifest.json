@@ -1,0 +1,22 @@
+{
+  "t16": {
+    "commit": "6dc879014a4e0014884eccd53251cc4a131d08c0",
+    "ref": "origin/feat/t16-qa-pipeline",
+    "schema_sha256": "05a2ee6cf98a55ebdaa9a3ccecd1a6b975d4b0e3c12d7420f3e08461a419a9b1",
+    "integration_files": {
+      "backend/app.py": "c861a70b0b1cb27be745c3d0e63b180b17c55feb55e41698e2ff302c59aafd0c",
+      "backend/pipeline.py": "c943d4c9cda787a241a08d4030e269406eccb8ff24914d40e4b8bf38f1c40c37",
+      "backend/database.py": "4c820b6bf1500c92da16296db8f728a1501d0f648e91d7a9f42069321c20ce79",
+      "contracts/schemas.json": "05a2ee6cf98a55ebdaa9a3ccecd1a6b975d4b0e3c12d7420f3e08461a419a9b1",
+      "vendor/reading_assistant_generation-0.1.0-py3-none-any.whl": "d2a7df5a63db50d2c6612e3c9f91f6b394f2d14055ec2977fdda2abdc3653526"
+    }
+  },
+  "t11": {
+    "commit": "8ca1b016851994312bd17972a6617f1d3a173438",
+    "ref": "origin/t11-quiz-module",
+    "schema_sha256": "646f1d348e7f4ed8fa8c94aa2e28aaaa85e7b7785f45be7d0b7977380995e955",
+    "integration_files": {
+      "backend/quiz_api.py": "41df805dfc11938dc4a4db8442e08626c05245aadeb0287a25c85bbf7137446f"
+    }
+  }
+}

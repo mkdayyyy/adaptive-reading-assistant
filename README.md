@@ -83,3 +83,13 @@ HTTP live cần server RAG đang chạy và có gọi API thật:
 ```
 
 Script `verify-reader-live.mjs` dùng cổng 3016 của môi trường kiểm chứng. `--replay` dùng các response thật đã lưu ở `output/verification/t16-live-v1/`; không tính là model vừa sinh lại. Kết quả và giới hạn: [báo cáo T16](docs/T16.md).
+
+## T18: Lưu và khôi phục phiên đọc
+
+Module độc lập `reading_sessions` dùng FastAPI + SQLite, lưu tiến độ, hỏi đáp, feedback, quiz, mức hỗ trợ và chế độ thử nghiệm; hỗ trợ ghi sự kiện có nhận diện gửi lại, khôi phục phiên và xuất CSV/JSONL.
+
+Chạy `.venv\Scripts\python -m reading_sessions --port 3018`, sau đó mở `http://127.0.0.1:3018/docs`. Mặc định dùng `data/t18.sqlite`; truyền `--database` để dùng cùng DB với T06/T16. Chạy `.venv\Scripts\python scripts/verify-t18.py` để kiểm thử và xuất kết quả. Phần nối giao diện app chung thực hiện ở T25.
+
+Xem [báo cáo T18](docs/T18-BAO-CAO.md), [contract và hướng dẫn tích hợp](docs/t18/CONTRACT.md), [mẫu sự kiện](contracts/t18/examples/session-flow.json).
+
+Kịch bản trình bày kết quả và trao đổi với T08/T16/T25 nằm trong [tài liệu thảo luận T18](docs/t18/KICH-BAN-THAO-LUAN.md).

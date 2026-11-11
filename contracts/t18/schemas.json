@@ -1,0 +1,1168 @@
+{
+  "$defs": {
+    "EventRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_revision": {
+          "minimum": 1,
+          "title": "Expected Revision",
+          "type": "integer"
+        },
+        "event": {
+          "discriminator": {
+            "mapping": {
+              "experiment.changed": "#/$defs/ExperimentEvent",
+              "feedback.submitted": "#/$defs/FeedbackEvent",
+              "level.changed": "#/$defs/LevelEvent",
+              "query.completed": "#/$defs/QueryEvent",
+              "query.failed": "#/$defs/QueryErrorEvent",
+              "quiz.completed": "#/$defs/QuizEvent",
+              "reading.progress": "#/$defs/ProgressEvent"
+            },
+            "propertyName": "event_type"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ProgressEvent"
+            },
+            {
+              "$ref": "#/$defs/LevelEvent"
+            },
+            {
+              "$ref": "#/$defs/ExperimentEvent"
+            },
+            {
+              "$ref": "#/$defs/QueryEvent"
+            },
+            {
+              "$ref": "#/$defs/QueryErrorEvent"
+            },
+            {
+              "$ref": "#/$defs/FeedbackEvent"
+            },
+            {
+              "$ref": "#/$defs/QuizEvent"
+            }
+          ],
+          "title": "Event"
+        }
+      },
+      "required": [
+        "expected_revision",
+        "event"
+      ],
+      "title": "EventRequest",
+      "type": "object"
+    },
+    "ExperimentChange": {
+      "additionalProperties": false,
+      "properties": {
+        "experimental_mode": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Experimental Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experimental_mode"
+      ],
+      "title": "ExperimentChange",
+      "type": "object"
+    },
+    "ExperimentEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "experiment.changed",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ExperimentChange"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "ExperimentEvent",
+      "type": "object"
+    },
+    "Feedback": {
+      "additionalProperties": false,
+      "properties": {
+        "feedback_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Feedback Id",
+          "type": "string"
+        },
+        "query_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "understood": {
+          "title": "Understood",
+          "type": "boolean"
+        },
+        "suggested_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "M1",
+                "M2",
+                "M3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Level"
+        }
+      },
+      "required": [
+        "feedback_id",
+        "query_id",
+        "understood"
+      ],
+      "title": "Feedback",
+      "type": "object"
+    },
+    "FeedbackEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "feedback.submitted",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Feedback"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "FeedbackEvent",
+      "type": "object"
+    },
+    "LevelChange": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "LevelChange",
+      "type": "object"
+    },
+    "LevelEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "level.changed",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/LevelChange"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "LevelEvent",
+      "type": "object"
+    },
+    "Progress": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_id",
+        "page_number"
+      ],
+      "title": "Progress",
+      "type": "object"
+    },
+    "ProgressEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "reading.progress",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/Progress"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "ProgressEvent",
+      "type": "object"
+    },
+    "QueryCompleted": {
+      "additionalProperties": false,
+      "properties": {
+        "experimental_mode": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "request": {
+          "additionalProperties": true,
+          "title": "Request",
+          "type": "object"
+        },
+        "response": {
+          "additionalProperties": true,
+          "title": "Response",
+          "type": "object"
+        }
+      },
+      "required": [
+        "experimental_mode",
+        "request",
+        "response"
+      ],
+      "title": "QueryCompleted",
+      "type": "object"
+    },
+    "QueryErrorEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "query.failed",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/QueryFailed"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "QueryErrorEvent",
+      "type": "object"
+    },
+    "QueryEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "query.completed",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/QueryCompleted"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "QueryEvent",
+      "type": "object"
+    },
+    "QueryFailed": {
+      "additionalProperties": false,
+      "properties": {
+        "query_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "request": {
+          "additionalProperties": true,
+          "title": "Request",
+          "type": "object"
+        },
+        "http_status": {
+          "maximum": 599,
+          "minimum": 400,
+          "title": "Http Status",
+          "type": "integer"
+        },
+        "error": {
+          "additionalProperties": true,
+          "title": "Error",
+          "type": "object"
+        }
+      },
+      "required": [
+        "query_id",
+        "experimental_mode",
+        "request",
+        "http_status",
+        "error"
+      ],
+      "title": "QueryFailed",
+      "type": "object"
+    },
+    "QuizCompleted": {
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "additionalProperties": true,
+          "title": "Result",
+          "type": "object"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "QuizCompleted",
+      "type": "object"
+    },
+    "QuizEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "event_type": {
+          "const": "quiz.completed",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/QuizCompleted"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "event_type",
+        "payload"
+      ],
+      "title": "QuizEvent",
+      "type": "object"
+    },
+    "Receipt": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "replayed": {
+          "title": "Replayed",
+          "type": "boolean"
+        },
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "attempt_number": {
+          "title": "Attempt Number",
+          "type": "integer"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "event_id",
+        "revision",
+        "replayed",
+        "attempt_id",
+        "attempt_number",
+        "request_id"
+      ],
+      "title": "Receipt",
+      "type": "object"
+    },
+    "RestoreRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions"
+      ],
+      "title": "RestoreRequest",
+      "type": "object"
+    },
+    "RestoreResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "receipt": {
+          "$ref": "#/$defs/Receipt"
+        },
+        "session": {
+          "$ref": "#/$defs/SessionSnapshot"
+        }
+      },
+      "required": [
+        "receipt",
+        "session"
+      ],
+      "title": "RestoreResponse",
+      "type": "object"
+    },
+    "SavedFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "feedback_id": {
+          "title": "Feedback Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "query_id": {
+          "title": "Query Id",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "understood": {
+          "title": "Understood",
+          "type": "boolean"
+        },
+        "suggested_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "M1",
+                "M2",
+                "M3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Suggested Level"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "answer_level": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Answer Level",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feedback_id",
+        "session_id",
+        "query_id",
+        "event_id",
+        "understood",
+        "suggested_level",
+        "created_at",
+        "answer_level",
+        "experimental_mode",
+        "versions",
+        "occurred_at"
+      ],
+      "title": "SavedFeedback",
+      "type": "object"
+    },
+    "SavedQuery": {
+      "additionalProperties": false,
+      "properties": {
+        "query_id": {
+          "title": "Query Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "answered",
+            "insufficient_evidence",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "requested_level": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Requested Level",
+          "type": "string"
+        },
+        "answer_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "M1",
+                "M2",
+                "M3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer Level"
+        },
+        "request": {
+          "additionalProperties": true,
+          "title": "Request",
+          "type": "object"
+        },
+        "response": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "http_status": {
+          "title": "Http Status",
+          "type": "integer"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query_id",
+        "session_id",
+        "event_id",
+        "status",
+        "requested_level",
+        "answer_level",
+        "request",
+        "response",
+        "error",
+        "http_status",
+        "created_at",
+        "experimental_mode",
+        "versions",
+        "occurred_at"
+      ],
+      "title": "SavedQuery",
+      "type": "object"
+    },
+    "SavedQuiz": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "result": {
+          "additionalProperties": true,
+          "title": "Result",
+          "type": "object"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "current_level": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Current Level",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt_id",
+        "session_id",
+        "event_id",
+        "result",
+        "created_at",
+        "experimental_mode",
+        "current_level",
+        "versions",
+        "occurred_at"
+      ],
+      "title": "SavedQuiz",
+      "type": "object"
+    },
+    "SessionCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "session_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Session Id",
+          "type": "string"
+        },
+        "document_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "current_level": {
+          "default": "M1",
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Current Level",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Experimental Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "occurred_at",
+        "versions",
+        "session_id",
+        "document_id",
+        "experimental_mode"
+      ],
+      "title": "SessionCreate",
+      "type": "object"
+    },
+    "SessionList": {
+      "additionalProperties": false,
+      "properties": {
+        "sessions": {
+          "items": {
+            "$ref": "#/$defs/SessionSummary"
+          },
+          "title": "Sessions",
+          "type": "array"
+        },
+        "limit": {
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "title": "Offset",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "sessions",
+        "limit",
+        "offset"
+      ],
+      "title": "SessionList",
+      "type": "object"
+    },
+    "SessionSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "current_level": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Current Level",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "string"
+        },
+        "user_id": {
+          "title": "User Id",
+          "type": "string"
+        },
+        "versions": {
+          "$ref": "#/$defs/Versions"
+        },
+        "document": {
+          "additionalProperties": true,
+          "title": "Document",
+          "type": "object"
+        },
+        "document_status": {
+          "title": "Document Status",
+          "type": "string"
+        },
+        "page": {
+          "additionalProperties": true,
+          "title": "Page",
+          "type": "object"
+        },
+        "queries": {
+          "items": {
+            "$ref": "#/$defs/SavedQuery"
+          },
+          "title": "Queries",
+          "type": "array"
+        },
+        "feedback": {
+          "items": {
+            "$ref": "#/$defs/SavedFeedback"
+          },
+          "title": "Feedback",
+          "type": "array"
+        },
+        "quizzes": {
+          "items": {
+            "$ref": "#/$defs/SavedQuiz"
+          },
+          "title": "Quizzes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "session_id",
+        "document_id",
+        "page_number",
+        "current_level",
+        "experimental_mode",
+        "revision",
+        "created_at",
+        "updated_at",
+        "user_id",
+        "versions",
+        "document",
+        "document_status",
+        "page",
+        "queries",
+        "feedback",
+        "quizzes"
+      ],
+      "title": "SessionSnapshot",
+      "type": "object"
+    },
+    "SessionSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "current_level": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "title": "Current Level",
+          "type": "string"
+        },
+        "experimental_mode": {
+          "title": "Experimental Mode",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "document_id",
+        "page_number",
+        "current_level",
+        "experimental_mode",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "SessionSummary",
+      "type": "object"
+    },
+    "Versions": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "const": "t18.v1",
+          "default": "t18.v1",
+          "title": "Contract",
+          "type": "string"
+        },
+        "app": {
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "App",
+          "type": "string"
+        },
+        "pipeline": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt"
+        }
+      },
+      "required": [
+        "app"
+      ],
+      "title": "Versions",
+      "type": "object"
+    }
+  },
+  "title": "T18 v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
