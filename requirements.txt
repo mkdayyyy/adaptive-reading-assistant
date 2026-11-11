@@ -8,5 +8,5 @@ pdfplumber==0.11.9
 pydantic>=2.12,<3
 pypdf==6.10.0
 -e ./retrieval
-./vendor/reading_assistant_generation-0.1.0-py3-none-any.whl
+-e ./generation
 -e .

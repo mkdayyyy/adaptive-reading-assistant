@@ -1,8 +1,8 @@
-# T16 — Pipeline tài liệu và API hỏi đáp
+# T17 — Pipeline tài liệu và ba mức giải thích
 
-Nhánh này bàn giao FastAPI/SQLite, upload/storage, adapter nối T04 processing và T09 retrieval với module generation do T13 bàn giao, cùng UI dẫn nguồn T10.
+Ứng dụng dùng FastAPI/SQLite của T16, PDF processing T04, retrieval T09 và UI dẫn nguồn T10. T17 mở rộng RAG thật cho M1, M2 và M3 trên endpoint hỏi đáp hiện có.
 
-T13 là dependency riêng. `requirements.txt` cài wheel tại `vendor/`; phiên bản, hash và commit nguồn được ghi trong `vendor/t13-dependency.json`. Source generation và báo cáo T13 thuộc nhánh `feat/t13-generation`.
+`requirements.txt` cài module generation 0.2.0 từ `generation/`. Wheel tại `vendor/` lưu bản T13 mà T16 đã dùng trước khi nâng cấp. Xem [hướng dẫn và kiểm chứng T17](docs/T17.md).
 
 ## Chạy local
 
@@ -22,7 +22,7 @@ Mở http://127.0.0.1:3000. Mặc định mock, không cần key. Muốn chạy 
 2. Đặt `API_MODE=rag`, `GEMINI_API_KEY` và các đường dẫn `RAG_*` trong `.env`.
 3. Khởi động lại server. Cấu hình deployment cho generation nằm ở `config/generation-m1.json`.
 
-Không cần build lại embedding HCI/DSA. Câu hỏi/upload mới cần quota thật. Wheel T13 đã có prompt; T16 không cần chép thư mục source `generation/` để chạy. Key chỉ được đọc ở backend và không có trong gói bàn giao.
+Index HCI/DSA dùng lại từ T09. Câu hỏi và upload mới cần quota Gemini. Key chỉ được đọc ở backend.
 
 ## API và giao diện
 
@@ -46,7 +46,7 @@ Contract: `contracts/schemas.json`; Swagger: `/docs`.
 {"document_id":"hci-the-human","question":"Theo slide, tri giác thị giác gồm hai giai đoạn nào?","level":"M1"}
 ```
 
-Thêm `source_id`, `selected_text` để hỏi đoạn đã chọn. Quote trả về giữ nguyên văn từ T13. T16 ánh xạ `source_id` của module thành `id` trong public citation.
+Chọn `level` là `M1`, `M2` hoặc `M3`. Thêm `source_id`, `selected_text` để hỏi đoạn đã chọn. Quote giữ nguyên văn từ nguồn. API ánh xạ `source_id` của module thành `id` trong citation.
 
 ```json
 {"scope":"collection","document_ids":["hci-the-human","dsa-elementary-sorts"],"question":"Theo The Human, tri giác thị giác gồm những giai đoạn nào?","level":"M1"}
@@ -58,13 +58,13 @@ JSON tối đa 16 KiB; PDF tối đa 20 MiB/100 trang. RAG chỉ báo upload rea
 
 ## Lỗi và logs
 
-T16 giữ hai mode rõ ràng. RAG hiện dùng M1 từ T13; M2/M3 trả LEVEL_NOT_SUPPORTED, thuộc T17. Output lỗi sau giới hạn repair của T13 được trả lỗi HTTP và không lưu như câu trả lời hợp lệ. Lỗi quota/timeout/API tách khỏi thiếu căn cứ; không tự retry HTTP hoặc tự đổi model.
+RAG trả HTTP 201 với `answered` hoặc `insufficient_evidence`. Output sai định dạng hoặc sai citation được gửi sửa tối đa một lần với cùng tập nguồn. Lỗi quota, timeout và output vẫn sai sau lượt sửa được trả thành lỗi HTTP. Model được đặt trong config.
 
 Logs ở `data/rag-runtime/queries/{query_id}/`: request, retrieval/context, generation attempts và result/error. Index upload/cache được giữ trong runtime và tải lại khi restart. Error có query ID để tra logs.
 
 Trang vật lý bắt đầu từ 1; DSA 1–16 tương ứng trang gốc 19–34. Bbox là vùng source, chưa phải vùng quote riêng. Viewer tải PDF qua endpoint content trong một request để tránh phần mềm tải file can thiệp URL/range.
 
-## Kiểm chứng T16
+## Kiểm chứng
 
 ```powershell
 .venv\Scripts\python -m pip install -r requirements-dev.txt reportlab==4.4.9
@@ -74,7 +74,7 @@ npm run test:frontend
 npm run test:e2e
 ```
 
-29 test backend/upload/adapter, 2 test tọa độ và 3 E2E mock. Test của module generation được bàn giao riêng trong T13.
+Suite Python có kiểm tra ba mức RAG, từ chối, citation và lượt sửa JSON.
 
 HTTP live cần server RAG đang chạy và có gọi API thật:
 
@@ -82,4 +82,4 @@ HTTP live cần server RAG đang chạy và có gọi API thật:
 .venv\Scripts\python scripts/verify-pipeline-live.py --base-url http://127.0.0.1:3000 --out output/live-new
 ```
 
-Script `verify-reader-live.mjs` dùng cổng 3016 của môi trường kiểm chứng. `--replay` dùng các response thật đã lưu ở `output/verification/t16-live-v1/`; không tính là model vừa sinh lại. Kết quả và giới hạn: [báo cáo T16](docs/T16.md).
+Script `verify-reader-live.mjs` dùng cổng 3016. `--replay` phát lại response của đợt T16. Xem [báo cáo T16](docs/T16.md) và [đợt kiểm thử dev T17](docs/T17.md).

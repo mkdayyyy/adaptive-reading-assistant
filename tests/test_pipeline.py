@@ -1,4 +1,4 @@
-"""T16 integration: real sources and the separately delivered T13 dependency."""
+"""FastAPI integration with real indexes and controlled Gemini responses."""
 
 import io
 import json
@@ -28,6 +28,15 @@ class OfflineEmbedder:
 
 
 class OfflineClient:
+    answers = {
+        "M1": "Tiếp nhận kích thích là giai đoạn đầu. Sau đó hệ thị giác xử lý và diễn giải kích thích.",
+        "M2": (
+            "Hệ thị giác nhận kích thích từ bên ngoài. Sau đó hệ thị giác xử lý tín hiệu đã nhận. "
+            "Việc diễn giải giúp nhận ra ý nghĩa của tín hiệu. Ví dụ giả định: mắt tiếp nhận ánh sáng từ một biển báo."
+        ),
+        "M3": "1. Tiếp nhận kích thích từ bên ngoài.\n2. Xử lý tín hiệu đã nhận.\n3. Diễn giải kích thích.",
+    }
+
     def __init__(self):
         self.calls = 0
         self.mode = "answered"
@@ -35,16 +44,20 @@ class OfflineClient:
 
     def call(self, body):
         self.calls += 1
-        payload = json.loads(body["contents"][0]["parts"][0]["text"])
-        payload = payload.get("original_input", payload)
+        message = json.loads(body["contents"][0]["parts"][0]["text"])
+        payload = message.get("original_input", message)
         self.inputs.append(payload)
         source = payload["sources"][0]
-        answer = {"status": "answered", "answer": "Đây là câu trả lời dùng để kiểm thử. Nội dung nguồn được giữ riêng trong citation.",
+        answer = {"status": "answered", "answer": self.answers[payload["level"]],
                   "citations": [{"source_id": source["source_id"], "quote": source["text"]}]}
         if self.mode == "insufficient":
             answer = {"status": "insufficient_evidence", "answer": "Chưa đủ nguồn. Hãy bổ sung tài liệu phù hợp.", "citations": []}
         elif self.mode == "bad_quote":
             answer["citations"][0]["quote"] = "A fabricated quote which is not in the PDF."
+        elif self.mode == "bad_id":
+            answer["citations"][0]["source_id"] = "source-not-sent-to-gemini"
+        elif self.mode == "bad_format_once" and "original_input" not in message:
+            answer["answer"] = self.answers["M1"]
         elif self.mode == "http429":
             return {"http_status": 429, "transport_error": "HTTP_429", "raw_response_text": '{"error":{"code":429}}',
                     "response_json": {"error": {"code": 429}}, "latency_ms": 1.0}
@@ -123,8 +136,18 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(all(c["document_id"] == "dsa-elementary-sorts" for c in value["citations"]))
         self.assertEqual(self.client.get("/api/v1/questions?scope=collection").json()["questions"], [value])
 
-    def test_unsupported_levels_and_scope_errors_do_not_call_api(self):
-        for fields, status in [({"level": "M2"}, 422), ({"level": "M3"}, 422),
+    def test_rag_answers_all_three_levels(self):
+        for level, answer in self.transport.answers.items():
+            with self.subTest(level=level):
+                response = self.ask(level=level)
+                self.assertEqual(response.status_code, 201, response.text)
+                value = validate("QuestionResponse", response.json())
+                self.assertEqual((value["level"], value["status"], value["answer"]), (level, "answered", answer))
+                self.assertEqual(self.transport.inputs[-1]["level"], level)
+                self.assertTrue(value["citations"])
+
+    def test_unknown_level_and_scope_errors_do_not_call_api(self):
+        for fields, status in [({"level": "M4"}, 422),
                                ({"scope": "collection", "document_ids": ["unknown"]}, 404),
                                ({"document_ids": ["hci-the-human"]}, 422),
                                ({"selected_text": "some text"}, 422)]:
@@ -136,10 +159,32 @@ class PipelineTests(unittest.TestCase):
 
     def test_insufficient_evidence_has_no_citations(self):
         self.transport.mode = "insufficient"
-        response = self.ask()
-        self.assertEqual(response.status_code, 201)
-        self.assertEqual(response.json()["citations"], [])
-        self.assertEqual(response.json()["status"], "insufficient_evidence")
+        for level in self.transport.answers:
+            with self.subTest(level=level):
+                response = self.ask(level=level)
+                self.assertEqual(response.status_code, 201)
+                self.assertEqual(response.json()["citations"], [])
+                self.assertEqual(response.json()["level"], level)
+                self.assertEqual(response.json()["status"], "insufficient_evidence")
+
+    def test_m2_repair_keeps_level_and_sources_and_logs_original(self):
+        self.transport.mode = "bad_format_once"
+        response = self.ask(level="M2")
+        self.assertEqual(response.status_code, 201, response.text)
+        value = response.json()
+        self.assertEqual(value["answer"], self.transport.answers["M2"])
+        self.assertEqual(self.transport.calls, 2)
+        self.assertEqual(self.transport.inputs[0], self.transport.inputs[1])
+        audit = self.root / "rag/queries" / value["id"] / "generation" / value["generation_id"]
+        self.assertFalse(json.loads((audit / "attempt-0-validation.json").read_text(encoding="utf-8"))["valid"])
+        self.assertTrue(json.loads((audit / "attempt-1-validation.json").read_text(encoding="utf-8"))["valid"])
+
+    def test_source_id_outside_context_is_rejected(self):
+        self.transport.mode = "bad_id"
+        response = self.ask(level="M3")
+        self.assertEqual(response.status_code, 502, response.text)
+        self.assertEqual(response.json()["error"]["code"], "INVALID_MODEL_OUTPUT")
+        self.assertEqual(self.transport.calls, 2)
 
     def test_invalid_quote_fails_after_exactly_one_repair_and_is_not_saved(self):
         self.transport.mode = "bad_quote"

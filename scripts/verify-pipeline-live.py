@@ -39,7 +39,8 @@ def main():
             ("collection-cross-file", {"document_id": "dsa-elementary-sorts", "scope": "collection", "question": "Theo tài liệu The Human, tri giác thị giác gồm hai giai đoạn nào?", "level": "M1"}, 201, "answered"),
             ("insufficient", {"document_id": "hci-the-human", "question": "Chỉ dựa vào tài liệu này, hãy đưa kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG.", "level": "M1"}, 201, "insufficient_evidence"),
             ("wrong-source", {"document_id": "hci-the-human", "source_id": selected["id"], "question": "Giải thích đoạn này.", "level": "M1"}, 400, None),
-            ("m2-not-implemented", {"document_id": "hci-the-human", "question": "Giải thích tri giác.", "level": "M2"}, 422, None),
+            ("hci-m2", {"document_id": "hci-the-human", "question": "Theo slide, tri giác thị giác gồm hai giai đoạn nào?", "level": "M2"}, 201, "answered"),
+            ("hci-m3", {"document_id": "hci-the-human", "question": "Theo slide, tri giác thị giác gồm hai giai đoạn nào?", "level": "M3"}, 201, "answered"),
         ]
         save(out / "plan.json", {"cases": [{"id": c[0], "request": c[1], "expected_http": c[2], "expected_status": c[3]} for c in cases],
                                   "upload_file": "data/hci-reading-sample.pdf", "includes_real_model_calls": True})
@@ -50,6 +51,7 @@ def main():
             assert response.status_code == expected_http, (cid, response.status_code, body)
             if expected_status:
                 validate("QuestionResponse", body)
+                assert body["level"] == payload["level"]
                 assert body["status"] == expected_status, (cid, body["status"])
                 if cid == "collection-cross-file":
                     assert body["citations"] and all(c["document_id"] == "hci-the-human" for c in body["citations"])
