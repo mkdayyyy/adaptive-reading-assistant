@@ -768,6 +768,474 @@
           "minimum": 1
         }
       }
+    },
+    "QuizSourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "source_id",
+        "page_number",
+        "original_page_number",
+        "section",
+        "bank_source_id",
+        "evidence_quote"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "original_page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bank_source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "QuizTopic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic_id",
+        "question_count"
+      ],
+      "properties": {
+        "topic_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "QuizCatalogSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "page_number",
+        "original_page_number",
+        "section",
+        "topic_ids",
+        "question_count"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "original_page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "question_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "QuizCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "has_quiz",
+        "reason",
+        "subject",
+        "question_count",
+        "unresolved_count",
+        "topics",
+        "sources"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "has_quiz": {
+          "type": "boolean"
+        },
+        "reason": {
+          "enum": [
+            null,
+            "no_quiz_for_document",
+            "document_version_mismatch",
+            "sources_unavailable",
+            "evidence_unresolved"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "question_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuizTopic"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuizCatalogSource"
+          }
+        }
+      }
+    },
+    "QuizOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "QuizQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "document_id",
+        "subject",
+        "topic_id",
+        "source",
+        "difficulty",
+        "type",
+        "stem",
+        "options",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/QuizSourceReference"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "type": {
+          "const": "single_choice"
+        },
+        "stem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/QuizOption"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "QuizList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "topic_id",
+        "source_id",
+        "questions"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/QuizQuestion"
+          }
+        }
+      }
+    },
+    "QuizAnswerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "selected_option"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selected_option": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "QuizAttemptRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "answers"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/QuizAnswerInput"
+          }
+        }
+      }
+    },
+    "QuizAnswerResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "selected_option",
+        "correct_option",
+        "is_correct",
+        "explanation",
+        "source"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selected_option": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correct_option": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_correct": {
+          "type": "boolean"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/QuizSourceReference"
+        }
+      }
+    },
+    "QuizScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "total",
+        "percentage"
+      ],
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "QuizAttemptResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "document_id",
+        "topic_id",
+        "source_id",
+        "score",
+        "answers",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "score": {
+          "$ref": "#/$defs/QuizScore"
+        },
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/QuizAnswerResult"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        }
+      }
+    },
+    "QuizAttemptHistory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "attempts"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempts": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/QuizAttemptResult"
+          }
+        }
+      }
     }
   }
 }

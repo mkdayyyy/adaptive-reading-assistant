@@ -1,0 +1,1197 @@
+{
+  "schema_version": "1.0.0",
+  "document": {
+    "id": "dsa-elementary-sorts",
+    "title": "DSA · Elementary Sorts",
+    "file_name": "dsa-elementary-sorts.pdf",
+    "page_count": 16,
+    "pdf_url": "/files/dsa-elementary-sorts.pdf",
+    "sha256": "f96fe86e31a8f67fb213834f3f10d3837e6c1ace5a1015829aaf754c0e098a2c",
+    "provenance": {
+      "kind": "licensed_source",
+      "author": "Slide môn học do nhóm cung cấp",
+      "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+      "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+    },
+    "subject": "DSA",
+    "size_bytes": 418532
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 2,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 3,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 4,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 5,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 6,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 7,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 8,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 9,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 10,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 11,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 12,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 13,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 14,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 15,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 16,
+      "width": 1920.0,
+      "height": 1080.0,
+      "rotation": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 1,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 158.99999799999998,
+        "width": 772.7735040000002,
+        "height": 154.4274370000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.",
+      "section": "Selection sort demo"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0001-c0002-03bba0133e6e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 1,
+      "bbox": {
+        "x": 638.5311979999999,
+        "y": 705.7201979999999,
+        "width": 142.7376040000003,
+        "height": 24.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "initial array",
+      "section": "Selection sort demo"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0002-c0001-1147413b7e94",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 2,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 159.50799799999996,
+        "width": 657.0194050000002,
+        "height": 32.00000500000008
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Visualization. Sort vertical bars by length.",
+      "section": "Selection sort: visualization"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0002-c0002-cd4ac7c40db3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 2,
+      "bbox": {
+        "x": 1028.1559979999997,
+        "y": 896.9741979999999,
+        "width": 198.59200400000057,
+        "height": 97.93755400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "algorithm position\nin order\nnot yet seen",
+      "section": "Selection sort: visualization"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0002-c0003-b3ece70a29ae",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 2,
+      "bbox": {
+        "x": 128.51189799999997,
+        "y": 1030.9698779999999,
+        "width": 664.9596050000002,
+        "height": 18.000005000000332
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "https://www.toptal.com/developers/sorting-algorithms/selection-sort",
+      "section": "Selection sort: visualization"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0001-4def1a290b2f",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 158.99999799999998,
+        "width": 772.7735040000002,
+        "height": 381.1773020000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.\nInvariants.\nbefore iteration i",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0002-cf02304c3416",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 304.48169799999994,
+        "y": 571.5431979999998,
+        "width": 211.50640500000023,
+        "height": 84.50000500000023
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "sorted\nsmallest i elements",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0003-de7d1b721a1e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 660.8188979999999,
+        "y": 571.5431979999998,
+        "width": 7.228004000000284,
+        "height": 26.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "i",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0004-1f6fa6f69d18",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 899.1208979999999,
+        "y": 571.5431979999998,
+        "width": 39.01040400000023,
+        "height": 26.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "min",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0005-b4935894c8ce",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 777.5257979999999,
+        "y": 628.0501979999999,
+        "width": 28.00000400000022,
+        "height": 28.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "…",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0006-9cd5546b525c",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 147.66879799999998,
+        "y": 808.1772979999998,
+        "width": 171.98280500000013,
+        "height": 22.000002000000226
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "after iteration i",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0007-997ba5fa8e34",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 305.24179799999996,
+        "y": 861.5431979999998,
+        "width": 273.5349040000002,
+        "height": 86.50000500000023
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "sorted\nsmallest i + 1 elements",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0003-c0008-b4935894c8ce",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 3,
+      "bbox": {
+        "x": 777.5257979999999,
+        "y": 918.0501979999999,
+        "width": 28.00000400000022,
+        "height": 28.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "…",
+      "section": "Selection sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0001-dc315e6a3f4d",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 1320.4289979999999,
+        "y": 162.62249699999998,
+        "width": 271.3211040000004,
+        "height": 26.000005000000048
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "e.g., no calls to equals()",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0002-74b565fbe641",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 823.5720979999999,
+        "y": 261.3109979999999,
+        "width": 342.3420040000004,
+        "height": 26.00000500000016
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "use as our cost model for sorting",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0003-a26728287b51",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 71.90990799999999,
+        "y": 323.68269799999996,
+        "width": 912.8760930000003,
+        "height": 158.94130400000014
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Compare. Is item v strictly less than item w ?\nprivate static boolean less(Comparable v, Comparable w) {\nreturn v.compareTo(w) < 0;",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0004-ff6a55c493dc",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 1138.6269979999997,
+        "y": 420.75659799999994,
+        "width": 463.49800400000055,
+        "height": 26.000005000000105
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "less(\"aardvark\", \"zebra\") returns true",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0005-d10b36aa74a5",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 161.24999799999998,
+        "y": 495.12799799999993,
+        "width": 14.448004000000056,
+        "height": 24.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0006-4aa4f529c1b7",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 807.3432979999999,
+        "y": 568.8085979999998,
+        "width": 346.1930750000003,
+        "height": 58.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "use interface type as argument\n⟹ method works for all subtypes",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0007-b8f2ca7a166e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 272.74729799999994,
+        "y": 573.3109969999999,
+        "width": 259.9480040000002,
+        "height": 26.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "polymorphic method call",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0008-5026f1d8890b",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 71.90990799999999,
+        "y": 707.5888979999999,
+        "width": 840.6360940000003,
+        "height": 237.41810300000023
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Exchange. Swap array entries a[i] and a[j] .\nprivate static void exch(Object[] a, int i, int j) {\nObject swap = a[i];\na[i] = a[j];\na[j] = swap;",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0009-93d6d86b9c80",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 527.2335979999999,
+        "y": 920.7589979999999,
+        "width": 442.2475050000002,
+        "height": 58.000004000000224
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Java arrays are “covariant”\n(e.g., String[] is a subtype of Object[] )",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0004-c0010-d10b36aa74a5",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 4,
+      "bbox": {
+        "x": 161.24999799999998,
+        "y": 957.5109979999999,
+        "width": 14.448004000000056,
+        "height": 24.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}",
+      "section": "Two useful sorting primitives (and a cost model) / Helper functions. Refer to data only through compares and exchanges."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0005-c0001-0a76a6942cf8",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 5,
+      "bbox": {
+        "x": 148.71589799999998,
+        "y": 211.59849799999998,
+        "width": 635.7120040000003,
+        "height": 352.5360040000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "public class Selection {\npublic static void sort(Comparable[] a) {\nint n = a.length;\nfor (int i = 0; i < n; i++)\nint min = i;\nfor (int j = i+1; j < n; j++)\nif (less(a[j], a[min]))\nmin = j;\nexch(a, i, min);",
+      "section": "Selection sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0005-c0002-19f3fc1d7316",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 5,
+      "bbox": {
+        "x": 192.05989799999998,
+        "y": 576.6384979999999,
+        "width": 823.5360040000003,
+        "height": 133.5360040000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}\nprivate static boolean less(Comparable v, Comparable w) {\n/* see previous slide */",
+      "section": "Selection sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0005-c0003-3e071800b95c",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 5,
+      "bbox": {
+        "x": 192.05989799999998,
+        "y": 722.6544979999999,
+        "width": 751.2960040000003,
+        "height": 133.5360040000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}\nprivate static void exch(Object[] a, int i, int j) {\n/* see previous slide */",
+      "section": "Selection sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0005-c0004-d10b36aa74a5",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 5,
+      "bbox": {
+        "x": 192.05989799999998,
+        "y": 868.6704979999998,
+        "width": 14.448004000000056,
+        "height": 24.000003000000223
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}",
+      "section": "Selection sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0005-c0005-d10b36aa74a5",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 5,
+      "bbox": {
+        "x": 148.71589799999998,
+        "y": 941.6783979999999,
+        "width": 14.448004000000056,
+        "height": 24.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}",
+      "section": "Selection sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0005-c0006-30f310a41f90",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 5,
+      "bbox": {
+        "x": 289.27969799999994,
+        "y": 1024.8136169999998,
+        "width": 599.4504040000003,
+        "height": 18.000005000000332
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "https://algs4.cs.princeton.edu/21elementary/Selection.java.html",
+      "section": "Selection sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0006-c0001-68e66d6ff201",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 6,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 159.25199699999996,
+        "width": 1368.6850040000004,
+        "height": 33.24800500000007
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "How many compares to selection sort an array of n distinct items in reverse order?",
+      "section": "Elementary sorts: quiz 2"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0006-c0002-d87b9f1f48db",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 6,
+      "bbox": {
+        "x": 98.99999799999999,
+        "y": 283.56449699999996,
+        "width": 33.28000400000004,
+        "height": 251.37500500000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "A.\nB.\nC.\nD.",
+      "section": "Elementary sorts: quiz 2"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0006-c0003-f7f394c905dc",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 6,
+      "bbox": {
+        "x": 177.54687799999996,
+        "y": 284.81249799999995,
+        "width": 104.06978900000011,
+        "height": 251.3750040000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "~ n\n~ 1/4 n 2\n~ 1/2 n 2\n~ n 2",
+      "section": "Elementary sorts: quiz 2"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0007-c0001-d4735e3a265e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 7,
+      "bbox": {
+        "x": 645.8086579999999,
+        "y": 186.61935699999998,
+        "width": 12.039835000000155,
+        "height": 24.079665000000066
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "2",
+      "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0007-c0002-b266f70420d3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 7,
+      "bbox": {
+        "x": 1093.7509979999998,
+        "y": 270.06387399999994,
+        "width": 414.08859700000045,
+        "height": 40.649516000000126
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "( n − 1) + ( n − 2) + … + 1 + 0 ∼ 1 n2\n2",
+      "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0007-c0003-2db720b3e8b4",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 7,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 308.86553699999996,
+        "width": 794.7104040000003,
+        "height": 713.3150650000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "a[]\ni min 0 1 2 3 4 5 6 7 8 9 10\nS O R T E X A M P L E\n0 6 S O R T E X A M P L E\n1 4 A O R T E X S M P L E\n2 10 A E R T O X S M P L E\n3 9 A E E T O X S M P L R\n4 7 A E E L O X S M P T R\n5 7 A E E L M X S O P T R\n6 8 A E E L M O S X P T R\n7 10 A E E L M O P X S T R\n8 8 A E E L M O P R S T X\n9 9 A E E L M O P R S T X\n10 10 A E E L M O P R S T X\nA E E L M O P R S T X\nTrace of selection sort (array contents just after each exchange)\nRunning time insensitive to input. Θ( n2 ) compares.\nData movement is minimal. Θ( n ) exchanges.\nIn place. Θ(1) extra space.",
+      "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0007-c0004-acfe91333e1c",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 7,
+      "bbox": {
+        "x": 745.6482489999999,
+        "y": 324.7070719999999,
+        "width": 168.11547100000033,
+        "height": 153.14506100000014
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "entries in black\nare examined to find\nthe minimum\nentries in red\nare a[min]",
+      "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0007-c0005-72055a03accc",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 7,
+      "bbox": {
+        "x": 749.0440429999999,
+        "y": 681.1653919999999,
+        "width": 145.51896600000023,
+        "height": 42.24691700000029
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "entries in gray are\nin final position",
+      "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0007-c0006-5d257bc478b7",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 7,
+      "bbox": {
+        "x": 977.1997979999999,
+        "y": 877.6112979999999,
+        "width": 288.1268040000005,
+        "height": 26.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "even if input array is sorted",
+      "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i."
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0008-c0001-c5807c14d74f",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 8,
+      "bbox": {
+        "x": 696.4999979999999,
+        "y": 370.9316979999999,
+        "width": 536.8812040000005,
+        "height": 351.8181040000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "2 . 1 E L E M E N T A R Y S O R T S\n‣ rules of the game\n‣ selection sort\n‣ insertion sort\n‣ binary search",
+      "section": "DSA · Elementary Sorts - page 8"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0008-c0002-278e0c29ca22",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 8,
+      "bbox": {
+        "x": 164.75989799999996,
+        "y": 606.9099409999999,
+        "width": 310.97340400000013,
+        "height": 218.4349610000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "A l g o r i t h m s\nR OBERT S EDGEWICK | K EVIN W AYNE\nhttps://algs4.cs.princeton.edu",
+      "section": "DSA · Elementary Sorts - page 8"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0009-c0001-eb4b4efd868f",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 9,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 158.99999799999998,
+        "width": 1138.3735050000005,
+        "height": 154.4274370000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Algorithm. For each index i = 0 to n − 1 :\n・ Let x be the element at index i.\n・ Repeatedly exchange x with each larger element to its immediate left.",
+      "section": "Insertion sort demo"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0009-c0002-03bba0133e6e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 9,
+      "bbox": {
+        "x": 638.5311979999999,
+        "y": 705.7201979999999,
+        "width": 142.7376040000003,
+        "height": 24.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "initial array",
+      "section": "Insertion sort demo"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0001-c3e75e3bf61e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 158.99999799999998,
+        "width": 1138.3735050000005,
+        "height": 251.88300500000008
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Algorithm. For each index i = 0 to n − 1 :\n・ Let x be the element at index i.\n・ Repeatedly exchange x with each larger element to its immediate left.\nInvariants.",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0002-aab3fbc074d0",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 147.66879799999998,
+        "y": 518.1772979999998,
+        "width": 191.6464040000001,
+        "height": 22.000002000000226
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "before iteration i",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0003-db8cf3338c29",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 377.74049799999995,
+        "y": 571.5431979999998,
+        "width": 65.00000400000012,
+        "height": 26.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "sorted",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0004-d3107a0eea42",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 518.4683979999999,
+        "y": 571.5431979999998,
+        "width": 152.62460500000023,
+        "height": 86.50000500000023
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "i\n> x x",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0005-0937115320f1",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 800.9214979999999,
+        "y": 571.5431979999998,
+        "width": 108.3004040000002,
+        "height": 84.5070040000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "untouched\n…",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0006-5ed01f3492ea",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 296.27899799999994,
+        "y": 628.0431979999998,
+        "width": 37.28484400000014,
+        "height": 30.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "≤ x",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0007-9cd5546b525c",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 147.66879799999998,
+        "y": 808.1772979999998,
+        "width": 171.98280500000013,
+        "height": 22.000002000000226
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "after iteration i",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0008-db8cf3338c29",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 377.74049799999995,
+        "y": 861.5431979999998,
+        "width": 65.00000400000012,
+        "height": 26.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "sorted",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0009-0937115320f1",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 800.9214979999999,
+        "y": 861.5431979999998,
+        "width": 108.3004040000002,
+        "height": 84.5070040000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "untouched\n…",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0010-5ed01f3492ea",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 296.27899799999994,
+        "y": 918.0431979999998,
+        "width": 37.28484400000014,
+        "height": 30.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "≤ x",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0011-2d711642b726",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 467.1302979999999,
+        "y": 918.0431979999998,
+        "width": 13.320004000000155,
+        "height": 30.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "x",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0010-c0012-ae98c7b6a7e4",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 10,
+      "bbox": {
+        "x": 582.0158979999999,
+        "y": 918.0431979999998,
+        "width": 37.73895400000027,
+        "height": 30.00000500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "> x",
+      "section": "Insertion sort invariants"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0011-c0001-12dfb209a079",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 11,
+      "bbox": {
+        "x": 148.71589799999998,
+        "y": 211.59849799999998,
+        "width": 635.7120040000003,
+        "height": 316.0320040000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "public class Insertion {\npublic static void sort(Comparable[] a) {\nint n = a.length;\nfor (int i = 0; i < n; i++)\nfor (int j = i; j > 0; j--)\nif (less(a[j], a[j-1]))\nexch(a, j, j-1);\nelse break;",
+      "section": "Insertion sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0011-c0002-8d67b7fc421f",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 11,
+      "bbox": {
+        "x": 192.05989799999998,
+        "y": 540.1344979999999,
+        "width": 823.5360040000003,
+        "height": 133.5360030000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}\nprivate static boolean less(Comparable v, Comparable w) {\n/* as before */",
+      "section": "Insertion sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0011-c0003-1b4e56b72aa2",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 11,
+      "bbox": {
+        "x": 192.05989799999998,
+        "y": 686.1504979999999,
+        "width": 751.2960040000003,
+        "height": 133.5360040000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}\nprivate static void exch(Object[] a, int i, int j) {\n/* as before */",
+      "section": "Insertion sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0011-c0004-d10b36aa74a5",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 11,
+      "bbox": {
+        "x": 192.05989799999998,
+        "y": 832.1664979999999,
+        "width": 14.448004000000056,
+        "height": 24.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}",
+      "section": "Insertion sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0011-c0005-d10b36aa74a5",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 11,
+      "bbox": {
+        "x": 148.71589799999998,
+        "y": 886.1723979999999,
+        "width": 14.448004000000056,
+        "height": 24.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "}",
+      "section": "Insertion sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0011-c0006-f114743b0c41",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 11,
+      "bbox": {
+        "x": 289.33679799999993,
+        "y": 954.8135979999998,
+        "width": 599.3352040000003,
+        "height": 18.00000400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "https://algs4.cs.princeton.edu/21elementary/Insertion.java.html",
+      "section": "Insertion sort: Java implementation"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0012-c0001-6d7fa206d85b",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 12,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 159.25199699999996,
+        "width": 1352.9660040000003,
+        "height": 33.24800500000007
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "How many compares to insertion sort an array of n distinct keys in reverse order?",
+      "section": "Elementary sorts: quiz 4"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0012-c0002-d87b9f1f48db",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 12,
+      "bbox": {
+        "x": 98.99999799999999,
+        "y": 283.56449699999996,
+        "width": 33.28000400000004,
+        "height": 251.37500500000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "A.\nB.\nC.\nD.",
+      "section": "Elementary sorts: quiz 4"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0012-c0003-f7f394c905dc",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 12,
+      "bbox": {
+        "x": 177.54687799999996,
+        "y": 284.81249799999995,
+        "width": 112.06978900000011,
+        "height": 251.3750040000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "~ n\n~ 1/4 n 2\n~ 1/2 n 2\n~ n 2",
+      "section": "Elementary sorts: quiz 4"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0013-c0001-7fea56391475",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 13,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 154.13007699999997,
+        "width": 1144.8612040000005,
+        "height": 150.4015440000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Worst case. Insertion sort makes ∼ 1 n2 compares and ∼ 1 n2 exchanges\n2\nto sort an array of n distinct keys in reverse order.\nPf. Exactly i compares and exchanges in iteration i.",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0013-c0002-d4735e3a265e",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 13,
+      "bbox": {
+        "x": 987.8089579999998,
+        "y": 186.61935699999998,
+        "width": 12.039835000000268,
+        "height": 24.079665000000066
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "2",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0013-c0003-a3bd91b688f3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 13,
+      "bbox": {
+        "x": 930.4284979999999,
+        "y": 366.05089799999996,
+        "width": 468.2080640000003,
+        "height": 45.96222500000011
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "0 + 1 + … + ( n − 2) + ( n − 1) ∼ 1 n2\n2",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0013-c0004-cd4ac7c40db3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 13,
+      "bbox": {
+        "x": 1028.1559979999997,
+        "y": 896.9741979999999,
+        "width": 198.59200400000057,
+        "height": 97.93755400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "algorithm position\nin order\nnot yet seen",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0013-c0005-db1ffee478d3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 13,
+      "bbox": {
+        "x": 126.65919799999999,
+        "y": 1030.9698779999999,
+        "width": 664.8336050000003,
+        "height": 18.000005000000332
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "https://www.toptal.com/developers/sorting-algorithms/insertion-sort",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0014-c0001-8c513ef41a01",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 14,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 159.50799799999996,
+        "width": 1099.5120040000004,
+        "height": 149.7038940000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Best case. Insertion sort makes n − 1 compares and 0 exchanges\nto sort an array of n distinct keys in ascending order.\nPf. Exactly 1 compares and 0 exchanges in each iteration (except first).",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0014-c0002-cd4ac7c40db3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 14,
+      "bbox": {
+        "x": 1028.1559979999997,
+        "y": 896.9741979999999,
+        "width": 198.59200400000057,
+        "height": 97.93755400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "algorithm position\nin order\nnot yet seen",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0014-c0003-db1ffee478d3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 14,
+      "bbox": {
+        "x": 126.65919799999999,
+        "y": 1030.9698779999999,
+        "width": 664.8336050000003,
+        "height": 18.000005000000332
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "https://www.toptal.com/developers/sorting-algorithms/insertion-sort",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0015-c0001-f02ede17f171",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 15,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 159.50799799999996,
+        "width": 1079.4471050000004,
+        "height": 196.53130400000015
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Good case. Insertion sort takes Θ( n ) time on “partially sorted” arrays.\nQ. Can we formalize what we mean by partially sorted?\nA. Yes, in terms of “inversions” (see textbook).",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0015-c0002-cd4ac7c40db3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 15,
+      "bbox": {
+        "x": 1028.1559979999997,
+        "y": 896.9741979999999,
+        "width": 198.59200400000057,
+        "height": 97.93755400000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "algorithm position\nin order\nnot yet seen",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0015-c0003-db1ffee478d3",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 15,
+      "bbox": {
+        "x": 126.65919799999999,
+        "y": 1030.9698779999999,
+        "width": 664.8336050000003,
+        "height": 18.000005000000332
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "https://www.toptal.com/developers/sorting-algorithms/insertion-sort",
+      "section": "Insertion sort: running time analysis"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0016-c0001-612b984ee60c",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 16,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 159.50799799999996,
+        "width": 978.2402040000003,
+        "height": 319.2612040000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Half exchanges. Shift items over (instead of exchanging).\n・ Same compares; fewer array accesses.\n・ No longer uses only less() and exch() to access data.\nshift 1 position to right\nA C H H I M N P Q X Y K B I N A R Y",
+      "section": "Insertion sort: practical improvements"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0016-c0002-7530fb982470",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 16,
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 653.1017969999999,
+        "width": 1011.1475040000004,
+        "height": 332.61700500000023
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Binary insertion sort. Use binary search to locate insertion point.\n・ Now, worst-case number of compares is ∼ 1 n log 2 n.\n・ But worst-case number of array access is still Θ( n2 ) .\nA C H H I M N P Q X Y K B I N A R Y\nbinary search for first key > K",
+      "section": "Insertion sort: practical improvements"
+    },
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0016-c0003-7b809024c587",
+      "document_id": "dsa-elementary-sorts",
+      "page_number": 16,
+      "bbox": {
+        "x": 1118.1899979999998,
+        "y": 691.7707979999999,
+        "width": 365.11020500000046,
+        "height": 122.00000400000023
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "compares can be very expensive\n(relative to data movement),\nespecially in interpreted languages\n(such as Python)",
+      "section": "Insertion sort: practical improvements"
+    }
+  ]
+}

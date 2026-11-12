@@ -12,13 +12,15 @@
     "start": "node scripts/python.mjs -m backend.server",
     "test": "npm run test:api && npm run test:frontend",
     "test:api": "node scripts/python.mjs -m unittest discover -s tests -p test_*.py",
-    "test:frontend": "node --test tests/coordinates.test.mjs",
+    "test:frontend": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "verify:sources": "node scripts/verify-fixture.mjs",
+    "verify:library": "node scripts/python.mjs scripts/build-library-metadata.py --check",
     "fixture:build": "node scripts/build-fixture.mjs",
     "contract:build": "node scripts/generate-openapi.mjs",
     "contract:check": "node scripts/generate-openapi.mjs --check",
-    "check": "npm run contract:check && npm run verify:sources && npm test"
+    "syntax:check": "node scripts/check-syntax.mjs",
+    "check": "npm run contract:check && npm run verify:sources && npm run verify:library && npm run syntax:check && npm test"
   },
   "dependencies": {
     "ajv": "^8.17.1",

@@ -1,0 +1,1257 @@
+{
+  "schema_version": "1.0.0",
+  "document": {
+    "id": "hci-the-human",
+    "title": "HCI · The Human",
+    "file_name": "the-human.pdf",
+    "page_count": 40,
+    "pdf_url": "/files/hci-the-human.pdf",
+    "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+    "provenance": {
+      "kind": "licensed_source",
+      "author": "Slide môn học do nhóm cung cấp",
+      "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+      "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+    },
+    "subject": "HCI",
+    "size_bytes": 963750
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 2,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 3,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 4,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 5,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 6,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 7,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 8,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 9,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 10,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 11,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 12,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 13,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 14,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 15,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 16,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 17,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 18,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 19,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 20,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 21,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 22,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 23,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 24,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 25,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 26,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 27,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 28,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 29,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 30,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 31,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 32,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 33,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 34,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 35,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 36,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 37,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 38,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 39,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    },
+    {
+      "page_number": 40,
+      "width": 792.0,
+      "height": 612.0,
+      "rotation": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0001-c0001-394fe40b9c0f",
+      "document_id": "hci-the-human",
+      "page_number": 1,
+      "bbox": {
+        "x": 218.39790599999998,
+        "y": 236.66956599999997,
+        "width": 362.82121400000017,
+        "height": 111.7187810000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Human Computer Interaction\n-Dix, Finlay, Abowd, Beatle-\n(Lecture Notes)",
+      "section": "The Human"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0001-c0002-51d98d27bb5f",
+      "document_id": "hci-the-human",
+      "page_number": 1,
+      "bbox": {
+        "x": 222.83589099999998,
+        "y": 415.2568079999999,
+        "width": 346.3794510000002,
+        "height": 119.64050400000026
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Ngo Thi Duyen\n(duyennt@vnu.edu.vn)\nFaculty of Information Technology\nVietnam National University, Hanoi",
+      "section": "The Human"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0002-c0001-19928364f943",
+      "document_id": "hci-the-human",
+      "page_number": 2,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 154.36706699999996,
+        "width": 665.4391680000002,
+        "height": 302.04057300000017
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "1. Introduction\n2. Input-output channels\n3. Human Memory\n4. Thinking: reasoning & problem solving\n5. Emotion\n6. Individual difference\n7. Psychology and the design of interactive systems",
+      "section": "Contents"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0003-c0001-393af95b7efb",
+      "document_id": "hci-the-human",
+      "page_number": 3,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 478.81611700000025,
+        "height": 335.2990800000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Information i/o …\n visual, auditory, haptic, movement\n Information stored in memory\n sensory, short-term, long-term\n Information processed and applied\n reasoning, problem solving, skill, error\n Emotion influences human capabilities\n Each person is different",
+      "section": "Introduction"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+      "document_id": "hci-the-human",
+      "page_number": 4,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 154.24545499999996,
+        "width": 682.7079170000002,
+        "height": 399.0712540000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " In interaction with a computer\n The human input is the data output by the computer and vice verse\n In humans, input mainly occurs through the senses and output through\nthe motor controls of the effectors\n The most important senses in HCI\n Vision, hearing, and touch\n The primary effectors\n Eyes, ears, fingers, head and body position\n Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+      "section": "Input-output channels"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc",
+      "document_id": "hci-the-human",
+      "page_number": 5,
+      "bbox": {
+        "x": 71.63928299999999,
+        "y": 158.96071799999999,
+        "width": 693.1162340000003,
+        "height": 397.9320620000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Eye: is a mechanism for receiving light and transforming it into electrical energy\n Light is reflected from objects in the visual field and their image is focused on the\nback of the eye, where it is transformed into an electrical signal and passed to\nthe brain\n The most important components are the cornea (giác mạc) and lens (thủy tinh\nthể/đồng tử) and the retina (võng mạc) with the blind spot and\nphotoreceptors(các tế bào nhận kích thích ánh sáng): rods, cones located on the\nfovea (hố võng mạc)\n Rods are highly sensitive to light\nand are usable under low\nillumination\n Cones are less sensitive to light\nand can distinguish color",
+      "section": "Input-output channels / Vision"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0006-c0001-3873688ad1cb",
+      "document_id": "hci-the-human",
+      "page_number": 6,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 646.3228110000002,
+        "height": 225.06516300000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Size and depth\n Visual angle indicates how much of view an object occupies\n(relates to size and distance from eye)\n Visual acuity (thị lực) is ability to perceive detail\n Familiar objects perceived as constant size\n(in spite of changes in visual angle when far away)",
+      "section": "Input-output channels / Vision: The signal interpretation"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0007-c0001-bf5c56bcd69a",
+      "document_id": "hci-the-human",
+      "page_number": 7,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 160.25011799999996,
+        "width": 589.3562220000002,
+        "height": 93.76606400000007
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Perception of brightness\n is a subjective reaction to levels of light emitted by an object\n affected by luminance of object",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0007-c0002-e5580a858642",
+      "document_id": "hci-the-human",
+      "page_number": 7,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 310.73108199999996,
+        "width": 638.5527850000002,
+        "height": 165.04782500000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Colour\n The eye perceive color because the cones are sensitive to light of\ndifferent wavelengths\n 3-4% of the fovea is sensitive to blue, making blue acuity lower\n In reality, about 8% males and 1% females are colour blind",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0001-6c0be739394f",
+      "document_id": "hci-the-human",
+      "page_number": 8,
+      "bbox": {
+        "x": 480.47629599999993,
+        "y": 154.51625799999997,
+        "width": 141.74748800000023,
+        "height": 126.71742800000008
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "the human mind\njudges an object's\nsize based on its\nbackground",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0002-045270995f43",
+      "document_id": "hci-the-human",
+      "page_number": 8,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 156.29347599999997,
+        "width": 410.98953700000015,
+        "height": 214.09865500000012
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " The visual system compensates for\n Movements\n Changes in luminance\n The context in which an object appears\nallows us to clearly disambiguate the\ninterpretation of the object",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0003-cb82e8c0831a",
+      "document_id": "hci-the-human",
+      "page_number": 8,
+      "bbox": {
+        "x": 669.1195259999998,
+        "y": 288.9228089999999,
+        "width": 86.54142900000024,
+        "height": 38.75957500000016
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "the Ponzo\nillusion",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0004-3b6cd9f08b73",
+      "document_id": "hci-the-human",
+      "page_number": 8,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 451.36870799999997,
+        "width": 397.6292750000001,
+        "height": 56.30490200000009
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Optical illusions sometimes occur due\nto over compensation",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0005-6d0f8d08fc5d",
+      "document_id": "hci-the-human",
+      "page_number": 8,
+      "bbox": {
+        "x": 674.4005499999998,
+        "y": 480.56739899999997,
+        "width": 105.87477600000024,
+        "height": 38.75954800000017
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "the Muller\nLyer illusion",
+      "section": "Input-output channels / Vision: The signal interpretation (cont’d)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0009-c0001-85630ab457cb",
+      "document_id": "hci-the-human",
+      "page_number": 9,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 672.9355390000003,
+        "height": 360.16311100000024
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Consists of several stages\n The visual patterns of the words are perceived\n Decoded with reference to an internal representation of\nlanguage\n The word is processed as part of the sentence or phrase using\nsyntactic and semantic analysis\n Reading involves saccades (cử động giật giật của mắt)\nand fixations\n Perception occurs during fixation",
+      "section": "Input-output channels / Vision: Reading"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0010-c0001-188233d52695",
+      "document_id": "hci-the-human",
+      "page_number": 10,
+      "bbox": {
+        "x": 71.63928299999999,
+        "y": 154.51346899999996,
+        "width": 690.0531930000003,
+        "height": 366.6489490000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Provide information about environment: distances, directions, objects, etc.\n The ear receives vibrations in the air and transmits them through various\nstages to the auditory nerves\n Physical sections\n Outer ear: protects inner ear and amplifies sound\n Middle ear: transmit sound waves like vibrations to inner ear\n Inner ear: chemical transmitters are released and cause impulses in the auditory\nnerves (thần kinh thính giác )\n Features of sound\n Pitch(độ cao thấp): frequency of the sound\n Loudness(cường độ): amplitude of the sound\n Timbre(âm sắc): type/quality of the sound",
+      "section": "Input-output channels / Hearing"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0010-c0002-af20d3048029",
+      "document_id": "hci-the-human",
+      "page_number": 10,
+      "bbox": {
+        "x": 590.2781039999999,
+        "y": 407.28096899999997,
+        "width": 68.13696400000028,
+        "height": 15.360003000000065
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Amplitude",
+      "section": "Input-output channels / Hearing"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0010-c0003-16b6668d9831",
+      "document_id": "hci-the-human",
+      "page_number": 10,
+      "bbox": {
+        "x": 618.3552429999999,
+        "y": 506.64048599999995,
+        "width": 83.4368030000003,
+        "height": 17.639920000000135
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Frequency",
+      "section": "Input-output channels / Hearing"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0011-c0001-73ddfda51aa4",
+      "document_id": "hci-the-human",
+      "page_number": 11,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 156.29347599999997,
+        "width": 656.2892530000001,
+        "height": 293.53905200000014
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Humans can hear sound at frequencies from 20Hz to 15kHz\n Can perceive changes at low frequency about 1.5Hz\n The higher the frequency, the more difficult to distinguish\n Human auditory system has a filtering system which filter out the\ndistracting noise to concentrate on important sounds\n “Cocktail party effect” – we still can concentrate on the conversation",
+      "section": "Input-output channels / Hearing (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0012-c0001-42f84864a376",
+      "document_id": "hci-the-human",
+      "page_number": 12,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 160.25011799999996,
+        "width": 689.1803920000002,
+        "height": 299.6830840000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Currently sounds are still mainly used to inform some thing, e.g.,\n When pressing a wrong button\n Welcoming to Windows when booting\n Low battery status\n Sound research has been carried out\n Synthesize speech: Listening to an audio material instead of reading, which\nis especially beneficial to blind people & those who have weak visual acuity\n Use sounds to create effect in content displaying",
+      "section": "Input-output channels / Hearing withHCI"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0013-c0001-3bf1a242ea85",
+      "document_id": "hci-the-human",
+      "page_number": 13,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 151.37180599999996,
+        "width": 686.9015220000002,
+        "height": 329.4441090000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Provides important feedback about environment\n Stimuli are received via the receptors (cơ quan nhận cảm) in the\nskin\n Thermoreceptors: hot and cold\n Nociceptors: pain\n Mechanoreceptors (cơ quan cảm thụ cơ học): pressure\n Kinesthesis (cảm giác về sự vận động của tứ chi & cơ thể)\n Second aspect of haptic perception\n Awareness of the position of the body and limbs due to receptors in the\njoints",
+      "section": "Input-output channels / Touch"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0014-c0001-6c0e97fd5cb7",
+      "document_id": "hci-the-human",
+      "page_number": 14,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 157.82113599999997,
+        "width": 655.0627190000002,
+        "height": 108.87497700000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " E.g., we can perceive when a button is being pressed\n New devices: haptic",
+      "section": "Input-output channels / Touch with HCI"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0015-c0001-c5c98fc040b8",
+      "document_id": "hci-the-human",
+      "page_number": 15,
+      "bbox": {
+        "x": 71.63928299999999,
+        "y": 153.55633899999998,
+        "width": 691.0173640000003,
+        "height": 356.04916100000014
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " When making movements, a stimulus is received through the receptors and\ntransmitted to the brain\n After processing, the brain tells the appropriate muscle to respond\n The movement time is dependent on the physical characteristics of the subjects\n(age, fitness )\n The reaction time dependent on the stimulus type\n visual ~ 200ms\n auditory ~ 150 ms\n pain ~ 700ms\n A fast response doesn’t always mean a less accurate response\n Fitts' Law describes the time taken to hit a target\nMovement time = a + b log 2 (Distance/Size + 1)\na and b are empirically determined constants",
+      "section": "Input-output channels / Movement"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0016-c0001-0303ef2b194b",
+      "document_id": "hci-the-human",
+      "page_number": 16,
+      "bbox": {
+        "x": 75.95889199999999,
+        "y": 156.66928399999998,
+        "width": 421.4809560000001,
+        "height": 140.76630000000011
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "There are three types of memory function:\nSensory memories\nShort-term memory or working memory",
+      "section": "Memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0016-c0002-0b851b7d1d35",
+      "document_id": "hci-the-human",
+      "page_number": 16,
+      "bbox": {
+        "x": 75.95889199999999,
+        "y": 370.51010399999996,
+        "width": 464.4954780000002,
+        "height": 69.4824270000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Long-term memory\nSelection of stimuli governed by level of arousal",
+      "section": "Memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0017-c0001-fef2babdd0b5",
+      "document_id": "hci-the-human",
+      "page_number": 17,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 689.8315570000003,
+        "height": 387.7381940000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Act as buffers for stimuli received via each of senses\n iconic memory: visual stimuli\n echoic memory: aural stimuli\n haptic memory: tactile stimuli\n These memories are constantly overwritten by new\ninformation coming in on these channels\n Information is passed to sensory memory into short-term\nmemory by attention",
+      "section": "Memory / Sensory memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0018-c0001-ef5e3a614f58",
+      "document_id": "hci-the-human",
+      "page_number": 18,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 157.82113599999997,
+        "width": 609.3906670000002,
+        "height": 260.6940270000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Is used to store information which is only required\nfleetingly\n Can be accessed rapidly: ~ 70ms\n Also decay rapidly: ~ 200ms\n Has a limited capacity\n Humans can store 7± 2 chunks of information\n E.g.,",
+      "section": "Memory / Short-term memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0018-c0002-0eb3b789a234",
+      "document_id": "hci-the-human",
+      "page_number": 18,
+      "bbox": {
+        "x": 270.71348099999994,
+        "y": 430.86759599999993,
+        "width": 298.43483300000025,
+        "height": 90.60599500000025
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "212348278493202\n0121 414 2626\nHEC ATR ANU PTH ETR EET",
+      "section": "Memory / Short-term memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0019-c0001-25017fa485f3",
+      "document_id": "hci-the-human",
+      "page_number": 19,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 162.53402099999997,
+        "width": 693.5630950000002,
+        "height": 405.04179800000026
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Has an unlimited capacity, a slow access time and forgetting occurs\nmore slowly or not at all\n Information is stored here from the STM through rehearsal\n 2 types of LTM\n Episodic (tình tiết) memory represents our memory of event &\nexperiences in a serial form\n Semantic memory is a structured record of facts, concepts, skills that\nwe have acquired, derived from the episodic memory\n Semantic memory is structured as a network\n The more general the information is, the higher is the level on which it is\nstored\n  allows us to generalize about specific cases",
+      "section": "Memory / Long-term memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0020-c0001-35a4b2c3a069",
+      "document_id": "hci-the-human",
+      "page_number": 20,
+      "bbox": {
+        "x": 104.64192799999998,
+        "y": 88.28881999999999,
+        "width": 632.6594680000002,
+        "height": 30.83993500000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "LTM: example of semantic network model",
+      "section": "Memory"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0021-c0001-0685a7267fa1",
+      "document_id": "hci-the-human",
+      "page_number": 21,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 157.84753599999996,
+        "width": 625.7750760000002,
+        "height": 200.0788280000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Other models about the organization of LTM…\n Frames\n Information is organized in data structures\n Have slots to add attribute values\nDOG",
+      "section": "Memory / LTM: Frames"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0021-c0002-39448c29d07b",
+      "document_id": "hci-the-human",
+      "page_number": 21,
+      "bbox": {
+        "x": 516.1139699999999,
+        "y": 340.28644399999996,
+        "width": 68.54871600000025,
+        "height": 17.639920000000078
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "COLLIE",
+      "section": "Memory / LTM: Frames"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0021-c0003-32cef91938a3",
+      "document_id": "hci-the-human",
+      "page_number": 21,
+      "bbox": {
+        "x": 160.79999299999997,
+        "y": 379.5177709999999,
+        "width": 126.2102500000001,
+        "height": 165.83905400000017
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Fixed\nlegs: 4\nDefault\ndiet: carniverous\nsound: bark\nVariable\nsize:\ncolour",
+      "section": "Memory / LTM: Frames"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0021-c0004-15d92ffa2d03",
+      "document_id": "hci-the-human",
+      "page_number": 21,
+      "bbox": {
+        "x": 457.80001599999997,
+        "y": 379.5177709999999,
+        "width": 115.7826410000002,
+        "height": 147.36092000000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Fixed\nbreed of: DOG\ntype: sheepdog\nDefault\nsize: 65 cm\nVariable\ncolour",
+      "section": "Memory / LTM: Frames"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0001-aa849f4609ee",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 151.37180599999996,
+        "width": 678.5926880000002,
+        "height": 56.304886000000074
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Comprise a number of elements (like slots) which can be filled with\nappropriate information",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0002-8effd4db64e8",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 249.36191699999998,
+        "y": 233.47414399999997,
+        "width": 285.1528620000002,
+        "height": 255.0117270000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Script for a visit to the vet\ndog ill\nvet open\nowner has money\ndog better\nowner poorer\nvet richer\nexamination table\nmedicine\ninstruments",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0003-343e1868847c",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 133.79806399999998,
+        "y": 278.12467999999996,
+        "width": 130.88935700000008,
+        "height": 17.639920000000078
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Entry conditions:",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0004-47d6de661428",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 459.71443899999997,
+        "y": 278.12467999999996,
+        "width": 46.97509900000012,
+        "height": 17.639920000000078
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Roles:",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0005-3fd05d96c907",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 538.9142959999999,
+        "y": 278.12467999999996,
+        "width": 146.41130000000024,
+        "height": 273.7190780000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "vet examines\ndiagnoses\ntreats\nowner brings dog in\npays\ntakes dog out\narriving at reception\nwaiting in room\nexamination\npaying\ndog needs medicine\ndog needs operation",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0006-ccfbca650778",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 133.79806399999998,
+        "y": 353.36995799999994,
+        "width": 52.88785800000006,
+        "height": 17.639920000000135
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Result:",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0007-968e2119e2b5",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 459.71443899999997,
+        "y": 416.72894899999994,
+        "width": 55.79505700000016,
+        "height": 17.639920000000135
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Scenes:",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0008-e0c1cf35b44b",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 133.79806399999998,
+        "y": 428.60658799999993,
+        "width": 49.97388500000006,
+        "height": 17.639921000000133
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Props:",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0022-c0009-bc5bf427d4fa",
+      "document_id": "hci-the-human",
+      "page_number": 22,
+      "bbox": {
+        "x": 459.71443899999997,
+        "y": 513.0852609999998,
+        "width": 57.382649000000136,
+        "height": 17.639920000000306
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Tracks:",
+      "section": "Memory / LTM: Scripts"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0023-c0001-c94d2deb7e8b",
+      "document_id": "hci-the-human",
+      "page_number": 23,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 678.5587460000003,
+        "height": 234.42370300000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " IF-THEN rules\n If information coming into the STM matches one of the\ncondition in the LTM, the appropriate action is executed\nIF a dog is wagging tail\nTHEN pat the dog",
+      "section": "Memory / LTM: Production rules"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0023-c0002-80bedc301e19",
+      "document_id": "hci-the-human",
+      "page_number": 23,
+      "bbox": {
+        "x": 263.6345099999999,
+        "y": 448.53472199999993,
+        "width": 171.86436900000015,
+        "height": 55.435873000000136
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "IF a dog is growling\nTHEN run away",
+      "section": "Memory / LTM: Production rules"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0024-c0001-899562b539c8",
+      "document_id": "hci-the-human",
+      "page_number": 24,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 159.01995599999998,
+        "width": 705.1356730000002,
+        "height": 397.05836200000016
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Storage of information\n Rehearsal of a piece of information from the STM (moved to LTM)\n Total time hypothesis (Ebbinghaus 1885)\n If the total learning time is increased, information is remembered\nbetter (amount retained is proportional to rehearsal time)\n Distribution of practice effect (Baddeley & Longman 1978)\n Optimization: the learning time should be well spread over time\n Repetition alone is enough?\n To help learn efficiently, information should be meaningful & familiar\n So that, it can be related to existing structures\n  more easily incorporated into memory",
+      "section": "Memory / LTM: 3 main activities"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0025-c0001-34d2a8664bc8",
+      "document_id": "hci-the-human",
+      "page_number": 25,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 688.8340210000002,
+        "height": 336.40182500000014
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Forgetting: 2 main theories of forgetting\n Decay\n information held in the LTM is gradually lost but slowly\n Inference\n New information replaces old one (retroactive interference)\n The older information interferes with the newly acquired information\n(proactive inhibition)\n Forgetting is affected by emotional factors too",
+      "section": "Memory / LTM: 3 main activities"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5",
+      "document_id": "hci-the-human",
+      "page_number": 26,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 692.0674600000002,
+        "height": 249.78604200000015
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Retrieval: 2 types of retrieval\n Recall\n information reproduced from memory can be assisted by cues (e.g.,\nthe category in which information can be placed)\n Recognition\n information gives knowledge that it has been seen before\n Less complex than Recall",
+      "section": "Memory / LTM: 3 main activities"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0027-c0001-79a3107361f5",
+      "document_id": "hci-the-human",
+      "page_number": 27,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 672.8247920000002,
+        "height": 368.0763950000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Require different amount of knowledge\n Some thinking are very directed and the knowledge required is\nconstrained\n Others require vast amounts of knowledge from different\ndomains\n Thinking can be divided in\n Reasoning : deductive(diễn dịch), inductive(quy nạp),\nabductive(Truy kích)\n Problem solving",
+      "section": "Thinking"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0028-c0001-a0600d94f4cf",
+      "document_id": "hci-the-human",
+      "page_number": 28,
+      "bbox": {
+        "x": 71.63928299999999,
+        "y": 153.55633899999998,
+        "width": 673.4648500000003,
+        "height": 381.28390800000017
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Is the process in which we use the knowledge to draw conclusion or infer\nsomething new about the domain of interest\n Deductive reasoning\n Derive the logically necessary conclusion from the given premises\n E.g. If it is Friday then she will go to work\nIt is Friday\nTherefore she will go to work\n Logical conclusion not necessarily true\n E.g. If it is raining then the ground is dry\nIt is raining\nTherefore the ground is dry\n When the truth and logical validity clash\nE.g.Some people are babies\nSome babies cry\nInference - Some people cry",
+      "section": "Thinking / Reasoning"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0028-c0002-fb1984e194e5",
+      "document_id": "hci-the-human",
+      "page_number": 28,
+      "bbox": {
+        "x": 164.63858699999997,
+        "y": 471.4786199999999,
+        "width": 10.157467000000056,
+        "height": 11.400074000000133
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "",
+      "section": "Thinking / Reasoning"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0029-c0001-f74d8128c456",
+      "document_id": "hci-the-human",
+      "page_number": 29,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 693.4994190000002,
+        "height": 307.1457980000001
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Inductive reasoning\n generalizing from cases we have seen to infer information about\ncases we have not seen\n E.g., all elephants we’ve been have trunks, therefore all elephants\nhave trunks\n Unbelievable\n Can only prove False not True",
+      "section": "Thinking / Reasoning"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0030-c0001-2233f029bbc1",
+      "document_id": "hci-the-human",
+      "page_number": 30,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 180.74069199999997,
+        "width": 432.42292500000013,
+        "height": 329.95873700000016
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Adduction\n Reasons from event to cause\n E.g., Sam drives fast when drunk\n If I see him driving fast, assume drunk\n Unbelievable\n Can lead to false explanation\n But still useful",
+      "section": "Thinking / Reasoning"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0031-c0001-0cffdc60e895",
+      "document_id": "hci-the-human",
+      "page_number": 31,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 160.25011799999996,
+        "width": 693.9034690000002,
+        "height": 382.8465210000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Is the process of finding a solution to unfamiliar task, using the\nknowledge we have\n There are different views on problem solving\n Gestalt theory\n problem solving is both productive and reproductive\n productive draws on insight and restructuring of problem\n attractive but not enough evidence to explain `insight' etc.\n move away from behaviourism and lead towards information processing\ntheories",
+      "section": "Thinking / Problem solving"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0001-081038361626",
+      "document_id": "hci-the-human",
+      "page_number": 32,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 160.25011799999996,
+        "width": 688.3271300000002,
+        "height": 188.68569600000012
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Problem space theory\n problem space comprises problem states\n problem solving involves generating states using legal operators\n People use these operators to move from the initial state to the goal state\n heuristics may be employed to select operators\nĐói",
+      "section": "Thinking / Problem solving (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0002-69040052f9d2",
+      "document_id": "hci-the-human",
+      "page_number": 32,
+      "bbox": {
+        "x": 485.03955599999995,
+        "y": 341.61719899999997,
+        "width": 62.88448600000016,
+        "height": 19.799904000000087
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Có tiền",
+      "section": "Thinking / Problem solving (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0003-4bc5770dda1d",
+      "document_id": "hci-the-human",
+      "page_number": 32,
+      "bbox": {
+        "x": 656.5182089999998,
+        "y": 341.61719899999997,
+        "width": 97.93030900000032,
+        "height": 19.799904000000087
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Có thức ăn",
+      "section": "Thinking / Problem solving (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0004-6ed5dc0d7fa9",
+      "document_id": "hci-the-human",
+      "page_number": 32,
+      "bbox": {
+        "x": 279.23851799999994,
+        "y": 392.85717399999993,
+        "width": 66.13167000000011,
+        "height": 19.79990500000014
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Có việc",
+      "section": "Thinking / Problem solving (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0005-e46d2f6b71df",
+      "document_id": "hci-the-human",
+      "page_number": 32,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 421.61349299999995,
+        "width": 653.0921110000002,
+        "height": 129.40117500000022
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Use of analogy\n Problems solved by mapping knowledge relating to a similar known\nproblem domain to the new problem\n Analogical mapping",
+      "section": "Thinking / Problem solving (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0033-c0001-ee6d2ab90224",
+      "document_id": "hci-the-human",
+      "page_number": 33,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 690.8642450000002,
+        "height": 352.2391270000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Information structure is fine tuned at a deep level to\nenable efficient and accurate retrieval\n Skills acquired via 3 levels\n The learners uses general-purpose rules to interpret facts about\na problem\n Develop rules specific to the task using proceduralization\n The rules are tuned to speed up performance, using\ngeneralization",
+      "section": "Thinking / Skill acquisition"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0034-c0001-85f83c213dbe",
+      "document_id": "hci-the-human",
+      "page_number": 34,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 162.65573899999998,
+        "width": 634.7449720000002,
+        "height": 391.81131300000015
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "Types of errors\n slips\n Right intention, but failed to do it right\n Causes: poor physical skill, inattention etc.\n Changes in context of skilled behaviour can cause error\n Mistakes\n wrong intention\n An incorrect understanding of a situation can cause errors\nbecause humans tend to create mental models , based on\nexperience, which may differ from the actual situation",
+      "section": "Thinking / Errors & mental models"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0035-c0001-732a97da27a1",
+      "document_id": "hci-the-human",
+      "page_number": 35,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 170.09345699999997,
+        "width": 685.0171190000002,
+        "height": 365.18011500000017
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Various theories of how emotion works\n James-Lange: emotion is our interpretation of a physiological response\nto a stimuli\n Cannon: emotion is a psychological response to a stimuli\n Schacter-Singer: emotion is the result of our evaluation of our\nphysiological responses, in the light of the whole situation we are in\n Emotion clearly involves both cognitive and physical responses to\nstimuli",
+      "section": "Emotion"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0036-c0001-670ec26e5864",
+      "document_id": "hci-the-human",
+      "page_number": 36,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 625.8288180000003,
+        "height": 217.78184300000012
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " The biological response to physical stimuli is called\naffect\n Affect influences how we respond to situations\n positive  creative problem solving\n negative  narrow thinking",
+      "section": "Emotion (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0036-c0002-ba658789cfc5",
+      "document_id": "hci-the-human",
+      "page_number": 36,
+      "bbox": {
+        "x": 111.23624799999999,
+        "y": 437.4727209999999,
+        "width": 646.9271330000003,
+        "height": 61.55844300000013
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "“Negative affect can make it harder to do even easy tasks; positive\naffect can make it easier to do difficult tasks”",
+      "section": "Emotion (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0036-c0003-f9c9bb8866aa",
+      "document_id": "hci-the-human",
+      "page_number": 36,
+      "bbox": {
+        "x": 633.4768829999999,
+        "y": 514.0823379999999,
+        "width": 134.99827600000017,
+        "height": 17.639920000000192
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": "(Donald Norman)",
+      "section": "Emotion (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0037-c0001-649a16e06dfc",
+      "document_id": "hci-the-human",
+      "page_number": 37,
+      "bbox": {
+        "x": 71.63356699999999,
+        "y": 159.47135599999996,
+        "width": 671.7912820000003,
+        "height": 361.1445580000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Implications for interface design\n stress will increase the difficulty of problem solving\n relaxed users will be more forgiving of shortcomings\nin design\n aesthetically pleasing and rewarding interfaces will\nincrease positive affect",
+      "section": "Emotion (cont.)"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0038-c0001-85098dc9f934",
+      "document_id": "hci-the-human",
+      "page_number": 38,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 162.62933899999996,
+        "width": 639.1819780000003,
+        "height": 73.94133500000008
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " The principles and properties discussed apply to the\nmajority of people",
+      "section": "Individual differences"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0038-c0002-e873efbaf48d",
+      "document_id": "hci-the-human",
+      "page_number": 38,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 305.1869219999999,
+        "width": 458.11240200000026,
+        "height": 26.426435000000144
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " But humans are NOT the same at all",
+      "section": "Individual differences"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0038-c0003-381cd047f0cb",
+      "document_id": "hci-the-human",
+      "page_number": 38,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 400.22962499999994,
+        "width": 663.7747290000002,
+        "height": 67.11627000000011
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Differences should be taken into account in the design\n E.g., Divide the users into the target groups",
+      "section": "Individual differences"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0039-c0001-410c0591ccfc",
+      "document_id": "hci-the-human",
+      "page_number": 39,
+      "bbox": {
+        "x": 71.63768499999999,
+        "y": 160.25011799999996,
+        "width": 676.1557440000001,
+        "height": 380.8066040000003
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Some direct applications\n e.g. blue acuity is poor\n blue should not be used for important detail\n However, correct application generally requires understanding of\ncontext in psychology, and an understanding of particular\nexperimental conditions\n A lot of knowledge has been distilled in\n guidelines (chap 7)\n cognitive models (chap 12)\n experimental and analytic evaluation techniques (chap 9)",
+      "section": "Psychology & the design of interactive systems"
+    },
+    {
+      "id": "src-a4f58a351225ae6d9dfd5d79-p0040-c0001-29d965b1b843",
+      "document_id": "hci-the-human",
+      "page_number": 40,
+      "bbox": {
+        "x": 71.64617699999998,
+        "y": 154.34066699999997,
+        "width": 665.4391680000002,
+        "height": 256.1118490000002
+      },
+      "coordinate_system": "pdf_points_top_left",
+      "text": " Input-output channels\n Human Memory\n Thinking\n Emotion\n Individual difference\n Psychology and the design of interactive systems",
+      "section": "Summary"
+    }
+  ]
+}

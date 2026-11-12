@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#153e3d" />
     <title>Trạm đọc · Trợ lý đọc hiểu tài liệu</title>
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/quiz.css" />
     <script type="module" src="/app.mjs"></script>
   </head>
   <body>
@@ -93,6 +94,27 @@
             <footer class="assistant-footer"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m8 1 5 2v4c0 3-2 5-5 7-3-2-5-4-5-7V3l5-2Z" stroke="currentColor" stroke-width="1.2"/><path d="m5.5 7.5 1.5 1.5 3-3" stroke="currentColor" stroke-width="1.2"/></svg><span>Đối chiếu nguồn để tự tin hiểu đúng.</span></footer>
           </aside>
         </div>
+        <section class="quiz-card" id="quiz-card" data-testid="quiz-card" aria-labelledby="quiz-title">
+          <header class="quiz-header">
+            <div><h2 id="quiz-title">Tự kiểm tra theo tài liệu đang đọc</h2><p id="quiz-document-label"></p></div>
+            <span class="quiz-badge">LUYỆN TẬP</span>
+          </header>
+          <p id="quiz-status" class="quiz-status" data-testid="quiz-status" role="status" aria-live="polite">Đang kiểm tra quiz của tài liệu…</p>
+          <div id="quiz-controls" class="quiz-controls" hidden>
+            <div><label for="quiz-topic">Chủ đề</label><select id="quiz-topic"></select></div>
+            <div><label for="quiz-source">Đoạn nguồn (không bắt buộc)</label><select id="quiz-source"></select></div>
+            <button id="quiz-load" class="quiz-primary-button" type="button">Tải quiz</button>
+          </div>
+          <form id="quiz-form" class="quiz-form" novalidate hidden>
+            <div id="quiz-list" class="quiz-list"></div>
+            <button id="quiz-submit" class="quiz-primary-button" type="submit">Nộp đáp án</button>
+          </form>
+          <div id="quiz-result" class="quiz-result" role="status" aria-live="polite" hidden></div>
+          <section id="quiz-history" class="quiz-history" aria-label="Kết quả quiz đã lưu" hidden>
+            <h3>Kết quả đã lưu của tài liệu này</h3>
+            <div id="quiz-history-list"></div>
+          </section>
+        </section>
         <footer class="workspace-footer"><span>TRẠM ĐỌC · NHÓM 4</span><span>Một khoảng nhỏ để học sâu hơn.</span></footer>
       </main>
     </div>

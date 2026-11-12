@@ -19,7 +19,7 @@ class UploadTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.app = create_app(database_path=self.root / "app.sqlite", upload_directory=self.root / "uploads")
+        self.app = create_app(database_path=self.root / "app.sqlite", upload_directory=self.root / "uploads", enable_library=False)
         self.client = TestClient(self.app)
         self.client.__enter__()
 
@@ -100,7 +100,7 @@ class UploadTests(unittest.TestCase):
         document_id = uploaded.json()["document_id"]
         self.app.state.db.execute("UPDATE document_uploads SET status = 'processing' WHERE document_id = ?", (document_id,))
         self.client.__exit__(None, None, None)
-        self.client = TestClient(create_app(database_path=self.root / "app.sqlite", upload_directory=self.root / "uploads"))
+        self.client = TestClient(create_app(database_path=self.root / "app.sqlite", upload_directory=self.root / "uploads", enable_library=False))
         self.client.__enter__()
         status = self.client.get(f"{BASE}/documents/{document_id}/status").json()
         self.assertEqual(status["status"], "failed")

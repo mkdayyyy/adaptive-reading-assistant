@@ -87,6 +87,14 @@ def _seed_database(db: sqlite3.Connection, metadata: dict[str, Any]) -> None:
                      rotation = excluded.rotation""",
                 (document_id, page["page_number"], page["width"], page["height"], page["rotation"]),
             )
+        # The seed is the whole truth for this document. Drop sources left by an
+        # earlier seed (e.g. the mock library, before a RAG index replaced it) so
+        # one passage is never listed under two IDs.
+        current_ids = [source["id"] for source in metadata["sources"]]
+        db.execute(
+            "DELETE FROM sources WHERE document_id = ? AND id NOT IN (SELECT value FROM json_each(?))",
+            (document_id, _json(current_ids)),
+        )
         for source in metadata["sources"]:
             db.execute(
                 """INSERT INTO sources (id, document_id, page_number, metadata_json)

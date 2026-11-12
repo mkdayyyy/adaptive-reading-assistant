@@ -25,6 +25,8 @@ MAX_BODY_BYTES = 16 * 1024
 @contextmanager
 def running_app(**options):
     options.setdefault("database_path", ":memory:")
+    # These T16 tests describe the single bundled sample; the preloaded library has its own tests.
+    options.setdefault("enable_library", False)
     app = create_app(**options)
     with TestClient(app) as client:
         yield client, app
@@ -255,7 +257,7 @@ class BackendTests(unittest.TestCase):
                     "HistoryResponse", client.get(f"{API_PREFIX}/questions?document_id={DOCUMENT_ID}")
                 )
                 self.assertEqual(history["questions"], [question])
-                for table, expected in (("feedback", 1), ("sources", 4), ("schema_migrations", 2)):
+                for table, expected in (("feedback", 1), ("sources", 4), ("schema_migrations", 3)):
                     with self.subTest(table=table):
                         count = app.state.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
                         self.assertEqual(count, expected)

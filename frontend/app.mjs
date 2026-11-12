@@ -1,5 +1,7 @@
 import * as pdfjs from '/vendor/pdfjs/pdf.mjs';
 import { bboxToViewportRect } from '/shared/coordinates.mjs';
+import { createQuiz } from '/quiz.mjs';
+import { findReaderSource } from '/quiz-model.mjs';
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.mjs';
 
@@ -489,6 +491,24 @@ async function sendFeedback(understood) {
   }
 }
 
+// Quiz sources open through the reader's own metadata: same document, same passage ID and same
+// physical page, then the usual highlight. A page number alone is never enough.
+function openQuizSource(quizSource) {
+  if (!state.ready) {
+    // The new PDF is still loading; navigating now would address the previous document's pages.
+    quiz.setStatus('Tài liệu đang được mở. Hãy thử lại sau giây lát.', true);
+    return true;
+  }
+  const source = findReaderSource(state.metadata, state.document?.id, quizSource);
+  if (!source) return false;
+  activateSource(source);
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  $('pdf-stage').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  return true;
+}
+
+const quiz = createQuiz({ $, makeElement, api, openSource: openQuizSource });
+
 function updateLevelDescription() {
   $('level-description').textContent = {
     M1: 'Ngắn gọn, vào ý chính', M2: 'Có diễn giải và ví dụ', M3: 'Chia nhỏ theo từng bước',
@@ -497,6 +517,7 @@ function updateLevelDescription() {
 
 async function initialize(preferredId = null, { keepAnswer = false } = {}) {
   state.ready = false;
+  quiz.reset();
   $('ask-button').disabled = true;
   $('document-select').disabled = true;
   setStatus();
@@ -550,6 +571,7 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     $('open-pdf').href = sourceDocument.pdf_url;
     refreshSelection();
     renderHistory();
+    void quiz.load(sourceDocument);
     // Load bounded local PDFs in one request; download-manager hooks can intercept ranges.
     state.pdf = await pdfjs.getDocument({ url: `/api/v1/documents/${encodeURIComponent(sourceDocument.id)}/content`,
       disableRange: true, disableStream: true, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
@@ -565,6 +587,7 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     $('connection-text').textContent = 'Chưa kết nối';
     $('connection').classList.add('error');
     $('pdf-loading').hidden = true;
+    quiz.setStatus('Chưa mở được tài liệu nên chưa tải quiz.', true);
     setStatus(error.message, true, () => initialize(preferredId));
   }
 }

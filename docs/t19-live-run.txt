@@ -1,0 +1,17 @@
+﻿== T19 live run (mock mode), database in a temporary directory
+1. One app: reader documents, Q&A and quiz share one API
+  [PASS] documents: ['hci-reading-sample', 'dsa-elementary-sorts', 'hci-the-human']
+  [PASS] Q&A cites s1-visibility and opens its page
+2. Quiz matches the right document, page and passage
+  [PASS] DSA catalog: 4 questions, 0 unresolved
+  [PASS] QUIZ-DSA-01 = PDF page 3 / original page 21
+  [PASS] page 3 has 8 passages; resolved passage 3-p0003-c0007-997ba5fa8e34 holds the evidence
+3. Wrong source and a PDF without a quiz
+  [PASS] DSA passage on the HCI quiz -> 400 SOURCE_NOT_FOUND
+  [PASS] no-quiz PDF -> 404 QUIZ_NOT_AVAILABLE
+4. Submit and save a score
+  [PASS] score {'correct': 4, 'total': 4, 'percentage': 100.0}
+5. Server process killed and started again
+  [PASS] score still stored after restart
+  [PASS] HCI history is separate
+== all checks passed

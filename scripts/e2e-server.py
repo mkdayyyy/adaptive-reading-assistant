@@ -1,6 +1,7 @@
 """Run Uvicorn with a stdin shutdown signal so Windows releases the test DB."""
 
 from pathlib import Path
+import os
 import sys
 from threading import Thread
 
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 def main() -> None:
     server = uvicorn.Server(uvicorn.Config(
-        "backend.app:app", host="127.0.0.1", port=4173, timeout_graceful_shutdown=5,
+        "backend.app:app", host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "4173")), timeout_graceful_shutdown=5,
     ))
 
     def shutdown_on_input() -> None:

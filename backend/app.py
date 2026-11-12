@@ -1,6 +1,7 @@
 """FastAPI routes, shared-contract validation, SQLite persistence and static files."""
 
 import json
+import hashlib
 import logging
 import os
 import re
@@ -20,6 +21,10 @@ from pydantic import ValidationError
 from .contracts import ContractError, PROJECT_ROOT, validate
 from .database import open_database, read_metadata, _seed_database
 from .mock import find_source, mock_answer, suggested_level
+from .quiz import (
+    NO_QUIZ, NO_SOURCES, UNRESOLVED, VERSION_MISMATCH, catalog as quiz_catalog,
+    grade, load_quiz_bank, public_question, resolve_document_quiz,
+)
 from .uploads import UploadValidationError, inspect_pdf, stage_pdf
 
 SCHEMA_VERSION = "1.0.0"
@@ -27,6 +32,12 @@ MAX_BODY_BYTES = 16 * 1024
 MAX_PDF_BYTES = 20 * 1024 * 1024
 MAX_PDF_PAGES = 100
 LOGGER = logging.getLogger(__name__)
+QUIZ_UNAVAILABLE_MESSAGES = {
+    NO_QUIZ: "PDF này chưa có quiz. Bạn vẫn có thể đọc và hỏi đáp; quiz của tài liệu khác không được dùng thay.",
+    VERSION_MISMATCH: "Quiz hiện có dành cho một bản PDF khác (SHA-256 hoặc số trang không khớp), nên không được dùng cho tệp này.",
+    NO_SOURCES: "PDF này chưa có metadata đoạn nguồn để đối chiếu quiz. Hãy chạy chế độ rag hoặc dùng tài liệu đã lập chỉ mục.",
+    UNRESOLVED: "Không đối chiếu được câu quiz nào với đúng tài liệu, trang và đoạn của PDF này.",
+}
 MEDIA_TYPES = {
     ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript",
     ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml",
@@ -118,6 +129,9 @@ def create_app(
     max_pdf_bytes: int = MAX_PDF_BYTES,
     max_pdf_pages: int = MAX_PDF_PAGES,
     pipeline=None,
+    quiz_bank_path: str | Path | None = None,
+    library_directory: str | Path | None = None,
+    enable_library: bool = True,
 ) -> FastAPI:
     mode = api_mode if api_mode is not None else os.getenv("API_MODE", "mock")
     if mode not in ("mock", "rag"):
@@ -125,13 +139,33 @@ def create_app(
     database_path = database_path if database_path is not None else os.getenv("DATABASE_PATH", str(PROJECT_ROOT / "data/app.sqlite"))
     metadata_path = Path(metadata_path) if metadata_path is not None else PROJECT_ROOT / "data/source-metadata.json"
     upload_directory = Path(upload_directory) if upload_directory is not None else PROJECT_ROOT / "data/uploads"
+    # The mock-mode library: preloaded course PDFs whose T04 metadata is committed, so
+    # reader, Q&A and quiz run without the T09 index. RAG mode uses the published index.
+    library_directory = Path(library_directory if library_directory is not None else os.getenv("LIBRARY_DIR", PROJECT_ROOT / "data/library"))
+    quiz_bank = load_quiz_bank(quiz_bank_path if quiz_bank_path is not None else os.getenv("QUIZ_BANK_PATH", PROJECT_ROOT / "data/quiz-bank.json"))
     if max_pdf_bytes < 1 or max_pdf_pages < 1:
         raise ValueError("PDF limits must be positive.")
+
+    def seed_library(db) -> dict[str, Path]:
+        files: dict[str, Path] = {}
+        for path in sorted(library_directory.glob("*.source-metadata.json")):
+            metadata = validate("SourceMetadata", json.loads(path.read_text(encoding="utf-8")))
+            document = metadata["document"]
+            pdf = library_directory.parent / "documents" / document["file_name"]
+            if not pdf.is_file() or hashlib.sha256(pdf.read_bytes()).hexdigest() != document["sha256"]:
+                LOGGER.warning("Bỏ qua tài liệu thư viện %s: thiếu PDF hoặc SHA-256 không khớp.", document["id"])
+                continue
+            _seed_database(db, metadata)
+            files[document["id"]] = pdf
+        return files
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
         seed = validate("SourceMetadata", json.loads(metadata_path.read_text(encoding="utf-8")))
         application.state.db = open_database(str(database_path), seed)
+        application.state.library_files = {}
+        if mode == "mock" and enable_library:
+            application.state.library_files = seed_library(application.state.db)
         application.state.db.execute(
             "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE status = 'processing'",
             ("Quá trình xử lý bị gián đoạn; vui lòng tải lên lại.", utc_now()),
@@ -210,7 +244,7 @@ def create_app(
     async def list_documents():
         rows = application.state.db.execute(
             "SELECT metadata_json FROM documents WHERE id NOT IN "
-            "(SELECT document_id FROM document_uploads WHERE status != 'ready') ORDER BY id"
+            "(SELECT document_id FROM document_uploads WHERE status != 'ready') ORDER BY (id = 'hci-reading-sample') DESC, id"
         ).fetchall()
         documents = [json.loads(row["metadata_json"]) for row in rows]
         if mode == "rag":
@@ -373,6 +407,8 @@ def create_app(
             file = application.state.pipeline.pdf_files.get(document_id)
         elif document_id == "hci-reading-sample":
             file = PROJECT_ROOT / "data/hci-reading-sample.pdf"
+        elif document_id in application.state.library_files:
+            file = application.state.library_files[document_id]
         else:
             file = upload_directory / f"{document_id}.pdf"
         if file is None or not file.is_file():
@@ -454,6 +490,104 @@ def create_app(
         )
         return json_response("FeedbackResponse", response)
 
+    # ---- Quiz (T11) on the same app, SQLite connection and source metadata ----
+
+    def query_value(request: Request, name: str, *, required: bool = False, limit: int = 200) -> str | None:
+        value = request.query_params.get(name)
+        if value is None:
+            if required:
+                raise ApiError(422, "VALIDATION_ERROR", f"Cần query parameter {name}.")
+            return None
+        if not value or len(value) > limit:
+            raise ApiError(422, "VALIDATION_ERROR", f"Query parameter {name} phải có 1 đến {limit} ký tự.")
+        return value
+
+    def open_quiz(document_id: str):
+        """Metadata and the quiz bound to this exact document, or a clear error."""
+        if mode == "rag" and document_id not in application.state.pipeline.indexes:
+            raise ApiError(404, "DOCUMENT_NOT_FOUND", "Không tìm thấy tài liệu.")
+        metadata = get_metadata(document_id)
+        return metadata, resolve_document_quiz(quiz_bank, metadata)
+
+    def select_quiz(metadata: dict, quiz, topic_id: str | None, source_id: str | None) -> list[dict]:
+        if not quiz.available:
+            raise ApiError(404, "QUIZ_NOT_AVAILABLE", QUIZ_UNAVAILABLE_MESSAGES[quiz.reason])
+        if topic_id is not None and not any(q["topic_id"] == topic_id for q in quiz.questions):
+            raise ApiError(404, "QUIZ_TOPIC_NOT_FOUND", "Chủ đề quiz không thuộc tài liệu đã chọn.")
+        if source_id is not None and not any(s["id"] == source_id for s in metadata["sources"]):
+            raise ApiError(400, "SOURCE_NOT_FOUND", "Đoạn nguồn không thuộc tài liệu đã chọn.")
+        questions = [
+            q for q in quiz.questions
+            if (topic_id is None or q["topic_id"] == topic_id)
+            and (source_id is None or q["source"]["source_id"] == source_id)
+        ]
+        if not questions:
+            raise ApiError(404, "QUIZ_NOT_FOUND", "Không có câu hỏi quiz nào ứng với chủ đề và đoạn nguồn đã chọn trong tài liệu này.")
+        return questions
+
+    @application.get("/api/v1/quizzes/catalog")
+    async def quiz_catalog_route(request: Request):
+        _, quiz = open_quiz(query_value(request, "document_id", required=True, limit=100))
+        return json_response("QuizCatalog", quiz_catalog(quiz))
+
+    @application.get("/api/v1/quizzes")
+    async def list_quizzes(request: Request):
+        document_id = query_value(request, "document_id", required=True, limit=100)
+        topic_id, source_id = query_value(request, "topic_id"), query_value(request, "source_id", limit=150)
+        metadata, quiz = open_quiz(document_id)
+        questions = select_quiz(metadata, quiz, topic_id, source_id)
+        return json_response("QuizList", {
+            "document_id": document_id, "topic_id": topic_id, "source_id": source_id,
+            "questions": [public_question(q) for q in questions],
+        })
+
+    @application.post("/api/v1/quiz-attempts", status_code=201)
+    async def submit_quiz(request: Request):
+        data = await read_json(request, "QuizAttemptRequest")
+        metadata, quiz = open_quiz(data["document_id"])
+        topic_id, source_id = data.get("topic_id"), data.get("source_id")
+        questions = select_quiz(metadata, quiz, topic_id, source_id)
+        submitted = {answer["question_id"]: answer["selected_option"] for answer in data["answers"]}
+        if len(submitted) != len(data["answers"]) or set(submitted) != {q["id"] for q in questions}:
+            raise ApiError(422, "ANSWERS_MISMATCH", "Cần nộp đúng một đáp án cho mỗi câu hỏi trong quiz đã chọn.")
+        try:
+            score, results = grade(questions, submitted)
+        except ValueError as error:
+            raise ApiError(422, "INVALID_OPTION", f"Đáp án không hợp lệ cho câu hỏi {error.args[0]}.") from error
+        attempt = {
+            "id": str(uuid4()), "document_id": data["document_id"], "topic_id": topic_id, "source_id": source_id,
+            "score": score, "answers": results, "created_at": utc_now(),
+        }
+        validate("QuizAttemptResult", attempt)
+        application.state.db.execute(
+            "INSERT INTO quiz_attempts (id, document_id, topic_id, source_id, answers_json, score_json, result_json, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (attempt["id"], attempt["document_id"], topic_id or "", source_id,
+             json.dumps(data["answers"], ensure_ascii=False), json.dumps(score),
+             json.dumps(attempt, ensure_ascii=False), attempt["created_at"]),
+        )
+        return json_response("QuizAttemptResult", attempt, 201)
+
+    @application.get("/api/v1/quiz-attempts")
+    async def quiz_history(request: Request):
+        document_id = query_value(request, "document_id", required=True, limit=100)
+        open_quiz(document_id)
+        rows = application.state.db.execute(
+            "SELECT result_json FROM quiz_attempts WHERE document_id = ? ORDER BY created_at DESC, rowid DESC",
+            (document_id,),
+        )
+        attempts = []
+        for row in rows:
+            attempt = json.loads(row["result_json"])
+            try:
+                attempts.append(validate("QuizAttemptResult", attempt))
+            except ContractError:
+                # Attempts saved by the pre-T19 quiz service lack resolved sources; never show them as current.
+                LOGGER.warning("Bỏ qua lượt quiz %s: không đúng contract hiện tại.", attempt.get("id"))
+            if len(attempts) == 50:
+                break
+        return json_response("QuizAttemptHistory", {"document_id": document_id, "attempts": attempts})
+
     @application.api_route("/{path:path}", methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"], include_in_schema=False)
     async def serve_static(request: Request, path: str):
         pathname = request.scope["path"]
@@ -469,6 +603,10 @@ def create_app(
                     if not file.is_file():
                         raise ApiError(404, "NOT_FOUND", "Không tìm thấy PDF.")
                     return FileResponse(file, media_type="application/pdf", headers={"Cache-Control": "no-cache"})
+        library = re.fullmatch(r"/files/([A-Za-z0-9][A-Za-z0-9_.-]{0,99})\.pdf", pathname)
+        if library and library.group(1) in application.state.library_files:
+            return FileResponse(application.state.library_files[library.group(1)], media_type="application/pdf",
+                                headers={"Cache-Control": "no-cache"})
         match = re.fullmatch(r"/files/([a-f0-9]{64})\.pdf", pathname)
         if match:
             row = application.state.db.execute(

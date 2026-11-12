@@ -60,6 +60,10 @@ def pdf_bytes(text):
     return stream.getvalue()
 
 
+RUNTIME_INDEX = PROJECT_ROOT / "retrieval/index/hci-dsa-v1/hci-the-human/vectors.json"
+
+
+@unittest.skipUnless(RUNTIME_INDEX.is_file(), "cần runtime T09.b (retrieval/index và retrieval/data, không nằm trong git); xem README")
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory()
