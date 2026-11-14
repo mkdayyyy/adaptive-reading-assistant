@@ -61,6 +61,9 @@ class OfflineClient:
         elif self.mode == "http429":
             return {"http_status": 429, "transport_error": "HTTP_429", "raw_response_text": '{"error":{"code":429}}',
                     "response_json": {"error": {"code": 429}}, "latency_ms": 1.0}
+        elif self.mode == "http503" or (self.mode == "http503_once" and self.calls == 1):
+            return {"http_status": 503, "transport_error": "HTTP_503", "raw_response_text": '{"error":{"code":503}}',
+                    "response_json": {"error": {"code": 503}}, "latency_ms": 1.0}
         value = {"candidates": [{"content": {"parts": [{"text": json.dumps(answer, ensure_ascii=False)}]}, "finishReason": "STOP"}], "modelVersion": "offline-test-double"}
         return {"http_status": 200, "transport_error": None, "raw_response_text": json.dumps(value), "response_json": value, "latency_ms": 1.0}
 
@@ -80,7 +83,7 @@ class PipelineTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.embedder, self.transport = OfflineEmbedder(), OfflineClient()
         self.pipeline = Pipeline(PROJECT_ROOT / "retrieval/index/hci-dsa-v1", PROJECT_ROOT / "retrieval/data",
-                                 self.root / "rag", GenerationConfig(model="offline-test"),
+                                 self.root / "rag", GenerationConfig(model="offline-test", max_unavailable_retries=1),
                                  embedder=self.embedder, client=self.transport)
         self.app = create_app(database_path=self.root / "app.sqlite", api_mode="rag", pipeline=self.pipeline,
                               upload_directory=self.root / "uploads")
@@ -200,6 +203,30 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(response.status_code, 429)
         self.assertEqual(self.transport.calls, 1)
         self.assertIn("query_id", response.json()["error"]["details"][0])
+
+    def test_temporary_generation_503_recovers_with_same_input_and_logs_both_calls(self):
+        self.transport.mode = "http503_once"
+        response = self.ask()
+        self.assertEqual(response.status_code, 201, response.text)
+        value = validate("QuestionResponse", response.json())
+        self.assertEqual(value["status"], "answered")
+        self.assertEqual(self.embedder.calls, 1)
+        self.assertEqual(self.transport.inputs, [self.transport.inputs[0]] * 2)
+        audit = self.root / "rag/queries" / value["id"] / "generation" / value["generation_id"]
+        summary = json.loads((audit / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual((summary["network_calls"], summary["unavailable_retries"], summary["repair_count"]), (2, 1, 0))
+        for filename, status in (("attempt-0-response.json", 503), ("attempt-0-retry-response.json", 200)):
+            self.assertEqual(json.loads((audit / filename).read_text(encoding="utf-8"))["http_status"], status)
+        saved = self.client.get("/api/v1/questions?document_id=hci-the-human").json()["questions"]
+        self.assertEqual(saved, [value])
+
+    def test_persistent_generation_503_stops_after_one_retry(self):
+        self.transport.mode = "http503"
+        response = self.ask()
+        self.assertEqual(response.status_code, 503, response.text)
+        self.assertEqual(response.json()["error"]["code"], "PROVIDER_ERROR")
+        self.assertEqual(self.transport.calls, 2)
+        self.assertEqual(self.client.get("/api/v1/questions?document_id=hci-the-human").json()["questions"], [])
 
     def test_uploaded_pdf_is_processed_indexed_and_survives_restart(self):
         contents = pdf_bytes("Recognition is less complex than recall. Memory supports learning.")

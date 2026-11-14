@@ -197,17 +197,29 @@ class RAGGenerator:
                 "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
                 "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
                                      "temperature": self.config.temperature, "maxOutputTokens": self.config.max_output_tokens}}
+        network_calls = 0
+        unavailable_retries = 0
         for attempt in range(self.config.max_repairs + 1):
             save(f"attempt-{attempt}-request.json", {"created_at": now(), "kind": "generation" if attempt == 0 else "repair",
                                                     "model_requested": self.config.model, "request_without_credentials": body})
             envelope = self.client.call(body)
+            network_calls += 1
             save(f"attempt-{attempt}-response.json", {"received_at": now(), **envelope})
+            if envelope.get("http_status") == 503 and unavailable_retries < self.config.max_unavailable_retries:
+                unavailable_retries += 1
+                save(f"attempt-{attempt}-retry-request.json", {"created_at": now(), "kind": "retry_http_503",
+                                                               "model_requested": self.config.model,
+                                                               "request_without_credentials": body})
+                envelope = self.client.call(body)
+                network_calls += 1
+                save(f"attempt-{attempt}-retry-response.json", {"received_at": now(), **envelope})
             try:
                 text = candidate_text(envelope)
             except GenerationError as exc:
                 exc.generation_id = generation_id
                 save("error.json", {"code": exc.code, "message": str(exc), "generation_id": generation_id})
-                save("summary.json", {"started_at": started, "completed_at": now(), "network_calls": attempt + 1,
+                save("summary.json", {"started_at": started, "completed_at": now(), "network_calls": network_calls,
+                                      "unavailable_retries": unavailable_retries,
                                       "repair_count": attempt, "status": "error", "code": exc.code})
                 raise
             try:
@@ -225,7 +237,8 @@ class RAGGenerator:
                          "instruction": f"Sửa output theo cùng nguồn và quy tắc {request.level}. Không bổ sung nguồn."}, ensure_ascii=False)}]}]
                     continue
                 save("error.json", {"code": "INVALID_MODEL_OUTPUT", "generation_id": generation_id, "issues": issues})
-                save("summary.json", {"started_at": started, "completed_at": now(), "network_calls": attempt + 1,
+                save("summary.json", {"started_at": started, "completed_at": now(), "network_calls": network_calls,
+                                      "unavailable_retries": unavailable_retries,
                                       "repair_count": attempt, "status": "error", "code": "INVALID_MODEL_OUTPUT"})
                 raise GenerationError("INVALID_MODEL_OUTPUT", "Output remains invalid after the allowed repair",
                                       generation_id=generation_id, issues=issues) from exc
@@ -235,7 +248,8 @@ class RAGGenerator:
                         status=answer.status, answer=answer.answer, citations=citations, repair_count=attempt,
                         model_requested=self.config.model, model_returned=envelope["response_json"].get("modelVersion"))
             save("result.json", result.model_dump())
-            save("summary.json", {"started_at": started, "completed_at": now(), "network_calls": attempt + 1,
+            save("summary.json", {"started_at": started, "completed_at": now(), "network_calls": network_calls,
+                                  "unavailable_retries": unavailable_retries,
                                   "repair_count": attempt, "status": result.status})
             return result
         raise AssertionError("Unreachable")

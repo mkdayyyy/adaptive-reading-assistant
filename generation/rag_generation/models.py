@@ -25,6 +25,7 @@ class GenerationConfig(StrictModel):
     timeout_seconds: float = Field(default=60.0, gt=0, le=120)
     min_interval_seconds: float = Field(default=5.0, ge=0, le=60)
     max_repairs: int = Field(default=1, ge=0, le=1)
+    max_unavailable_retries: int = Field(default=0, ge=0, le=1)
     max_context_characters: int = Field(default=60000, ge=1000, le=200000)
 
 
