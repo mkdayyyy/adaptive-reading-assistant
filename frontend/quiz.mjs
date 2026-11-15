@@ -235,5 +235,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
   $('quiz-source').addEventListener('change', clearQuestions);
   $('quiz-load').addEventListener('click', loadQuestions);
   $('quiz-form').addEventListener('submit', submit);
-  return { load, reset, setStatus };
+  // Adaptation uses this only to explain its reasoning; quiz-less documents still adapt from feedback.
+  const hasQuiz = () => quiz.catalog?.has_quiz === true;
+  return { load, reset, setStatus, hasQuiz };
 }

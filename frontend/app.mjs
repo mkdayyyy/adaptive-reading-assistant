@@ -2,6 +2,9 @@ import * as pdfjs from '/vendor/pdfjs/pdf.mjs';
 import { bboxToViewportRect } from '/shared/coordinates.mjs';
 import { createQuiz } from '/quiz.mjs';
 import { findReaderSource } from '/quiz-model.mjs';
+import {
+  LEVEL_DESCRIPTIONS, PREFS_KEY, buildRecommendation, isCurrentAnswer, isLevel, levelMismatchNote, parsePrefs,
+} from '/adaptation-model.mjs';
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.mjs';
 
@@ -21,10 +24,11 @@ const state = {
   textSelection: null,
   answer: null,
   history: [],
-  suggestion: null,
+  recommendation: null,
+  prefs: loadPrefs(),
   ready: false,
   asking: false,
-  feedbackBusy: false,
+  feedbackBusy: new Set(),
 };
 let renderVersion = 0;
 let renderTask = null;
@@ -34,6 +38,14 @@ let resizeTimer;
 let selectionDebounce;
 let lastStageWidth = 0;
 let retryAction = initialize;
+
+function loadPrefs() {
+  try { return parsePrefs(localStorage.getItem(PREFS_KEY)); } catch { return parsePrefs(null); }
+}
+
+function savePrefs() {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs)); } catch { /* Private mode: keep the choice for this session only. */ }
+}
 
 async function api(path, options = {}) {
   const controller = new AbortController();
@@ -377,22 +389,36 @@ function renderHistory() {
   }
 }
 
+// The badge and note always describe the level the answer was generated with, never the dropdown.
+function refreshAnswerLevel() {
+  if (!state.answer) return;
+  $('answer-level').textContent = state.answer.level;
+  const note = levelMismatchNote(state.answer.level, $('level').value);
+  $('answer-level-note').textContent = note;
+  $('answer-level-note').hidden = !note;
+}
+
+function hideRecommendation() {
+  state.recommendation = null;
+  $('adaptation-prompt').hidden = true;
+}
+
 function showAnswer(answer) {
   state.answer = answer;
-  state.suggestion = null;
+  hideRecommendation();
   const insufficient = answer.status === 'insufficient_evidence';
   $('answer-empty').hidden = true;
   $('answer-card').hidden = false;
-  $('answer-level').textContent = answer.level;
+  refreshAnswerLevel();
   $('answer-question').textContent = answer.question;
   $('answer-text').textContent = answer.answer;
   $('answer-text').classList.toggle('insufficient', insufficient);
-  $('adaptation-prompt').hidden = true;
   $('feedback-status').textContent = '';
+  $('feedback-status').classList.remove('note');
   $('feedback-area').hidden = answer.status !== 'answered' || state.mode === 'rag';
   for (const id of ['understood', 'not-understood']) {
     $(id).setAttribute('aria-pressed', 'false');
-    $(id).disabled = false;
+    $(id).disabled = state.feedbackBusy.has(answer.id);
   }
   const container = $('citations');
   container.replaceChildren();
@@ -463,31 +489,56 @@ async function askQuestion(event) {
   }
 }
 
+function renderRecommendation(recommendation) {
+  state.recommendation = recommendation;
+  const status = $('feedback-status');
+  status.classList.remove('note');
+  $('adaptation-prompt').hidden = true;
+  if (recommendation.kind === 'propose') {
+    $('adaptation-text').textContent = `Hệ thống đề nghị chuyển từ ${recommendation.selectedLevel} sang ${recommendation.to} cho các câu hỏi tiếp theo. Mức đang chọn vẫn là ${recommendation.selectedLevel} cho đến khi bạn đồng ý.`;
+    $('adaptation-reason').textContent = recommendation.reason;
+    $('confirm-level').textContent = `Đồng ý chuyển sang ${recommendation.to}`;
+    $('adaptation-prompt').hidden = false;
+    status.textContent = 'Đã ghi nhận phản hồi. Bạn quyết định có đổi mức hay không.';
+  } else if (recommendation.kind === 'locked') {
+    status.textContent = `Đã ghi nhận phản hồi. Bạn đang giữ mức ${recommendation.selectedLevel} nên đề nghị ${recommendation.to} không được áp dụng. ${recommendation.reason} Bỏ giữ mức nếu muốn xem đề nghị.`;
+    status.classList.add('note');
+  } else {
+    status.textContent = `Đã ghi nhận phản hồi. ${recommendation.reason}`;
+  }
+}
+
 async function sendFeedback(understood) {
-  if (!state.answer || state.feedbackBusy) return;
-  const answerId = state.answer.id;
-  state.feedbackBusy = true;
+  const answer = state.answer;
+  if (!answer || state.feedbackBusy.has(answer.id)) return;
+  const answerId = answer.id;
+  state.feedbackBusy.add(answerId);
   for (const id of ['understood', 'not-understood']) $(id).disabled = true;
+  hideRecommendation();
+  $('feedback-status').classList.remove('note');
   $('feedback-status').textContent = 'Đang lưu phản hồi…';
   try {
     const response = await api(`/questions/${encodeURIComponent(answerId)}/feedback`, {
       method: 'POST', body: JSON.stringify({ understood }),
     });
-    if (state.answer?.id !== answerId) return;
+    // The user may have opened another answer while this request was in flight: drop the result.
+    if (!isCurrentAnswer(state.answer?.id, answerId)) return;
     $('understood').setAttribute('aria-pressed', String(understood));
     $('not-understood').setAttribute('aria-pressed', String(!understood));
-    $('feedback-status').textContent = understood ? 'Đã ghi nhận. Cảm ơn bạn đã chia sẻ!' : 'Đã ghi nhận. Bạn có thể thử một cách giải thích rõ hơn.';
-    state.suggestion = response.suggested_level;
-    $('adaptation-prompt').hidden = !response.suggested_level || response.suggested_level === $('level').value;
-    if (!$('adaptation-prompt').hidden) {
-      $('adaptation-text').textContent = `Gợi ý chuyển từ ${response.current_level} sang ${response.suggested_level} cho câu hỏi tiếp theo. Bạn quyết định mức phù hợp với mình.`;
-      $('confirm-level').textContent = `Chuyển sang ${response.suggested_level}`;
-    }
+    renderRecommendation(buildRecommendation({
+      // The reference level is the one the answer was written at, not whatever the dropdown says now.
+      answerLevel: answer.level,
+      selectedLevel: $('level').value,
+      locked: state.prefs.locked,
+      feedback: { understood, suggested_level: response.suggested_level },
+      hasQuiz: quiz.hasQuiz(),
+      allowedLevels: [...$('level').options].filter((option) => !option.disabled).map((option) => option.value),
+    }));
   } catch (error) {
-    if (state.answer?.id === answerId) $('feedback-status').textContent = `Chưa lưu được phản hồi: ${error.message}`;
+    if (isCurrentAnswer(state.answer?.id, answerId)) $('feedback-status').textContent = `Chưa lưu được phản hồi: ${error.message}`;
   } finally {
-    state.feedbackBusy = false;
-    if (state.answer?.id === answerId) for (const id of ['understood', 'not-understood']) $(id).disabled = false;
+    state.feedbackBusy.delete(answerId);
+    if (isCurrentAnswer(state.answer?.id, answerId)) for (const id of ['understood', 'not-understood']) $(id).disabled = false;
   }
 }
 
@@ -510,9 +561,28 @@ function openQuizSource(quizSource) {
 const quiz = createQuiz({ $, makeElement, api, openSource: openQuizSource });
 
 function updateLevelDescription() {
-  $('level-description').textContent = {
-    M1: 'Ngắn gọn, vào ý chính', M2: 'Có diễn giải và ví dụ', M3: 'Chia nhỏ theo từng bước',
-  }[$('level').value];
+  $('level-description').textContent = LEVEL_DESCRIPTIONS[$('level').value];
+}
+
+function renderLock() {
+  const locked = state.prefs.locked;
+  $('level-lock').setAttribute('aria-pressed', String(locked));
+  $('level-lock-text').textContent = locked ? `Đang giữ mức ${$('level').value} · Bỏ giữ` : 'Giữ mức này';
+  $('level-lock-hint').textContent = locked
+    ? 'Hệ thống sẽ không đề nghị đổi mức cho đến khi bạn bỏ giữ.'
+    : 'Giữ mức để không nhận đề nghị đổi mức sau khi phản hồi.';
+}
+
+// The only places the selected level changes: the dropdown, or accepting a recommendation.
+function setLevel(level, { persist = true } = {}) {
+  if (!isLevel(level) || $('level').querySelector(`option[value="${level}"]`)?.disabled) return;
+  $('level').value = level;
+  updateLevelDescription();
+  if (persist) { state.prefs.level = level; savePrefs(); }
+  renderLock();
+  refreshAnswerLevel();
+  // A proposal for the level the user just picked themselves is moot.
+  if (state.recommendation?.kind === 'propose' && state.recommendation.to === level) hideRecommendation();
 }
 
 async function initialize(preferredId = null, { keepAnswer = false } = {}) {
@@ -560,7 +630,8 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     $('api-mode').textContent = health.mode === 'rag' ? 'RAG · M1' : 'Chế độ mô phỏng';
     $('api-mode').title = health.mode === 'rag' ? 'Gọi retrieval và Gemini thật' : 'Câu trả lời mẫu';
     for (const option of $('level').options) option.disabled = health.mode === 'rag' && option.value !== 'M1';
-    if (health.mode === 'rag') $('level').value = 'M1';
+    // RAG supports M1 only: force it for display without overwriting the saved preference.
+    setLevel(health.mode === 'rag' ? 'M1' : state.prefs.level, { persist: false });
     $('query-scope').disabled = health.mode !== 'rag';
     $('upload-form').hidden = health.mode !== 'rag';
     $('suggested-questions').hidden = health.mode === 'rag';
@@ -616,7 +687,15 @@ $('upload-form').addEventListener('submit', async (event) => {
 
 $('ask-form').addEventListener('submit', askQuestion);
 $('retry-button').addEventListener('click', () => retryAction());
-$('level').addEventListener('change', updateLevelDescription);
+$('level').addEventListener('change', (event) => setLevel(event.target.value));
+$('level-lock').addEventListener('click', () => {
+  state.prefs.locked = !state.prefs.locked;
+  state.prefs.level = $('level').value;
+  savePrefs();
+  renderLock();
+  $('feedback-status').classList.remove('note');
+  $('feedback-status').textContent = state.prefs.locked ? `Đã giữ mức ${state.prefs.level}.` : 'Đã bỏ giữ mức.';
+});
 $('clear-source').addEventListener('click', () => {
   clearSelectionContext();
 });
@@ -642,15 +721,19 @@ $('fit-page').addEventListener('click', () => { state.zoom = 1; queueRender(); }
 $('understood').addEventListener('click', () => sendFeedback(true));
 $('not-understood').addEventListener('click', () => sendFeedback(false));
 $('confirm-level').addEventListener('click', () => {
-  if (!state.suggestion) return;
-  $('level').value = state.suggestion;
-  updateLevelDescription();
-  $('adaptation-prompt').hidden = true;
-  $('feedback-status').textContent = `Đã chuyển sang ${state.suggestion} cho câu hỏi tiếp theo.`;
-  state.suggestion = null;
+  const recommendation = state.recommendation;
+  if (recommendation?.kind !== 'propose') return;
+  setLevel(recommendation.to);
+  hideRecommendation();
+  $('feedback-status').textContent = `Đã chuyển sang ${recommendation.to} cho câu hỏi tiếp theo. Câu trả lời đang xem vẫn ở mức ${state.answer?.level ?? recommendation.answerLevel}.`;
 });
-$('dismiss-level').addEventListener('click', () => { state.suggestion = null; $('adaptation-prompt').hidden = true; });
-for (const button of document.querySelectorAll('[data-question]')) {
+$('dismiss-level').addEventListener('click', () => {
+  const selected = $('level').value;
+  hideRecommendation();
+  $('feedback-status').textContent = `Đã giữ nguyên mức ${selected}.`;
+});
+renderLock();
+setLevel(state.prefs.level, { persist: false });for (const button of document.querySelectorAll('[data-question]')) {
   button.addEventListener('click', () => {
     $('question').value = button.dataset.question;
     const source = state.metadata?.sources.find((item) => item.id.includes(button.dataset.concept));
