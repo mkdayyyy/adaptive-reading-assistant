@@ -41,9 +41,19 @@ def validate_upstream(task, name, value):
         raise SessionError(422, "UPSTREAM_CONTRACT_INVALID", f"Payload does not match {task}/{name}.")
 
 
+def validate_quiz_result(value):
+    if not any(upstream_validator(task, "QuizAttemptResult").is_valid(value) for task in ("t11", "t19")):
+        raise SessionError(422, "UPSTREAM_CONTRACT_INVALID", "Quiz result does not match T11 or T19.")
+
+
 class SessionStore:
-    def __init__(self, database_path):
+    def __init__(self, database_path, adaptation_policy=None):
+        from .adaptation import AdaptationPolicy, load_policy
+
         self.path = Path(database_path)
+        self.adaptation_policy = (
+            load_policy() if adaptation_policy is None else AdaptationPolicy.model_validate(adaptation_policy)
+        )
         if str(database_path) == ":memory:":
             raise ValueError("T18 requires a file database for restart-safe storage.")
 
@@ -211,6 +221,7 @@ class SessionStore:
                 state["versions_json"] = encode(envelope["versions"])
                 state["updated_at"] = timestamp
 
+        previous = dict(state)
         query_id, answer_level = self.query_id(event_type, payload), None
         if event_type == "reading.progress":
             self.document(db, payload["document_id"], payload["page_number"])
@@ -246,7 +257,7 @@ class SessionStore:
                 raise SessionError(409, "FEEDBACK_ID_CONFLICT", "Feedback already recorded.")
         elif event_type == "quiz.completed":
             result = payload["result"]
-            validate_upstream("t11", "QuizAttemptResult", result)
+            validate_quiz_result(result)
             self.document(db, result["document_id"], 1)
             answers, score = result["answers"], result["score"]
             correct = sum(a["is_correct"] for a in answers)
@@ -257,6 +268,9 @@ class SessionStore:
                 raise SessionError(422, "QUIZ_SCORE_MISMATCH", "Quiz result has inconsistent scores or sources.")
             if db.execute("SELECT 1 FROM reading_quizzes WHERE attempt_id=?", (result["id"],)).fetchone():
                 raise SessionError(409, "QUIZ_ID_CONFLICT", "Quiz attempt already recorded.")
+
+        from .adaptation import apply_adaptation
+        apply_adaptation(db, state, previous, event_type, payload, envelope, self.adaptation_policy)
 
         db.execute("""UPDATE reading_sessions SET document_id=?,page_number=?,current_level=?,experimental_mode=?,
                       versions_json=?,revision=?,updated_at=? WHERE session_id=?""",
@@ -284,6 +298,14 @@ class SessionStore:
             db.execute("INSERT INTO reading_quizzes VALUES (?,?,?,?,?)",
                        (payload["result"]["id"], session_id, envelope["event_id"], encode(payload["result"]), timestamp))
         return {"session_id": session_id, "event_id": envelope["event_id"], "revision": state["revision"], "replayed": False}
+
+    def adaptation(self, user_id, session_id, event_id=None):
+        from .adaptation import adaptation_state
+
+        with self.connection() as db:
+            db.execute("BEGIN")
+            state = dict(self.owned(db, user_id, session_id))
+            return adaptation_state(db, state, self.adaptation_policy, event_id)
 
     def snapshot(self, user_id, session_id):
         with self.connection() as db:
@@ -336,12 +358,17 @@ class SessionStore:
             if session_id:
                 self.owned(db, user_id, session_id)
             for table, record_type in (("reading_events", "event"), ("reading_requests", "request")):
-                sql = f"SELECT * FROM {table} WHERE user_id=?"
+                if record_type == "event":
+                    sql = ("SELECT reading_events.*,reading_adaptation_evaluations.result_json AS adaptation_result_json "
+                           "FROM reading_events LEFT JOIN reading_adaptation_evaluations USING(event_id) "
+                           "WHERE reading_events.user_id=?")
+                else:
+                    sql = "SELECT * FROM reading_requests WHERE user_id=?"
                 params = [user_id]
                 if session_id:
-                    sql += " AND session_id=?"
+                    sql += f" AND {table}.session_id=?"
                     params.append(session_id)
-                for row in db.execute(sql + " ORDER BY sequence", params):
+                for row in db.execute(sql + f" ORDER BY {table}.sequence", params):
                     item = dict(row)
                     item.pop("fingerprint", None)
                     item["record_type"] = record_type
@@ -351,7 +378,7 @@ class SessionStore:
 EXPORT_FIELDS = ["record_type", "sequence", "user_id", "session_id", "event_id", "query_id", "request_id",
                  "attempt_id", "attempt_number", "event_type", "revision", "occurred_at", "recorded_at",
                  "experimental_mode", "current_level", "answer_level", "versions_json", "payload_json",
-                 "outcome", "http_status", "detail"]
+                 "outcome", "http_status", "detail", "adaptation_result_json"]
 
 
 def export_lines(rows, format):

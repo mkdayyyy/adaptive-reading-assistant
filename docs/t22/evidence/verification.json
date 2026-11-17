@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-11-17T12:47:29.395Z",
+  "test_files": [
+    "test_adaptation.py",
+    "test_sessions.py",
+    "test_backend.py",
+    "test_uploads.py"
+  ],
+  "tests_run": 61,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "sample_api": {
+    "http_exchanges": 23,
+    "snapshot_equal_after_restart": true,
+    "checks": [
+      "confirm",
+      "reject",
+      "hold",
+      "baseline",
+      "quiz",
+      "replay",
+      "old_confirmation",
+      "restart"
+    ]
+  }
+}

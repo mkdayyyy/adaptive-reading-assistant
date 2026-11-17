@@ -297,7 +297,7 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.snapshot()["queries"], [])
         with closing(sqlite3.connect(self.database)) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM questions").fetchone()[0], 1)
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM t18_migrations").fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM t18_migrations").fetchone()[0], 2)
 
     def test_generation_context_survives_a_mode_change_while_answer_is_in_flight(self):
         self.create()

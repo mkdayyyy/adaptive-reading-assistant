@@ -12,7 +12,8 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from . import __version__
 from .models import (EventRequest, RestoreRequest, SessionCreate, Receipt,
-                     RestoreResponse, SessionList, SessionSnapshot)
+                     RestoreResponse, SessionList, SessionSnapshot,
+                     AdaptationRequest, AdaptationResponse, AdaptationState)
 from .store import ROOT, SessionError, SessionStore, export_lines
 
 
@@ -61,8 +62,8 @@ User = Annotated[str, Depends(user_context)]
 RequestId = Annotated[str, Depends(request_context)]
 
 
-def create_app(database_path: str | Path | None = None):
-    store = SessionStore(database_path or os.getenv("T18_DATABASE_PATH", str(ROOT / "data/t18.sqlite")))
+def create_app(database_path: str | Path | None = None, *, adaptation_policy=None):
+    store = SessionStore(database_path or os.getenv("T18_DATABASE_PATH", str(ROOT / "data/t18.sqlite")), adaptation_policy)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -105,6 +106,15 @@ def create_app(database_path: str | Path | None = None):
     def restore_session(session_id: str, body: RestoreRequest, user: User, request_id: RequestId):
         receipt = store.restore(user, session_id, body, request_id)
         return {"receipt": receipt, "session": store.snapshot(user, session_id)}
+
+    @app.get("/api/v1/sessions/{session_id}/adaptation", response_model=AdaptationState)
+    def get_adaptation(session_id: str, user: User):
+        return store.adaptation(user, session_id)
+
+    @app.post("/api/v1/sessions/{session_id}/adaptation", response_model=AdaptationResponse)
+    def update_adaptation(session_id: str, body: AdaptationRequest, user: User, request_id: RequestId):
+        receipt = store.event(user, session_id, body, request_id)
+        return {"receipt": receipt, "adaptation": store.adaptation(user, session_id, body.event.event_id)}
 
     @app.get("/api/v1/session-logs")
     def export_logs(user: User, format: Literal["csv", "jsonl"] = "jsonl", session_id: str | None = None):

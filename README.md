@@ -93,3 +93,9 @@ Chạy `.venv\Scripts\python -m reading_sessions --port 3018`, sau đó mở `ht
 Xem [báo cáo T18](docs/T18-BAO-CAO.md), [contract và hướng dẫn tích hợp](docs/t18/CONTRACT.md), [mẫu sự kiện](contracts/t18/examples/session-flow.json).
 
 Kịch bản trình bày kết quả và trao đổi với T08/T16/T25 nằm trong [tài liệu thảo luận T18](docs/t18/KICH-BAN-THAO-LUAN.md).
+
+## T22 — Đề nghị đổi mức và baseline M1
+
+Module phiên đọc cung cấp API đề nghị, xác nhận/từ chối, giữ mức và chế độ `baseline_m1`. Chạy `.venv\Scripts\python -m reading_sessions --database data/t22.sqlite --port 3022`, mở Swagger ở `http://127.0.0.1:3022/docs`. Chạy `.venv\Scripts\python scripts/verify-t22.py` để kiểm thử và tạo ví dụ API.
+
+Ngưỡng quiz 60%/80% là cấu hình mẫu chờ nhóm xác nhận. Xem [báo cáo T22](docs/T22-BAO-CAO.md), [contract cho T25](docs/t22/CONTRACT.md) và [luồng request/response](contracts/t22/examples/session-flow.json).

@@ -69,3 +69,7 @@ Mỗi dòng CSV hoặc JSONL có `record_type` là `event` hoặc `request`. S�
 `payload_json` và `versions_json` là chuỗi JSON trong cả hai định dạng để giữ cùng cấu trúc cột. CSV bảo vệ ô bắt đầu bằng ký tự công thức bằng dấu nháy đơn; JSONL giữ nguyên giá trị. Nội dung Unicode được lưu UTF-8.
 
 Header `X-User-ID` phục vụ phân tách dữ liệu, chưa xác thực người gửi. Khi nối app, T08/T25 thay nguồn danh tính này bằng session/auth context đáng tin cậy; không tin trực tiếp giá trị do người dùng tùy ý nhập.
+
+## Phần mở rộng T22
+
+Module 1.1.0 bổ sung ba sự kiện `adaptation.evaluated`, `adaptation.decided`, `adaptation.settings_changed`, cùng API trạng thái thích ứng. Log event có thêm cột `adaptation_result_json` để giữ kết quả và phiên bản quy tắc. Chi tiết và ví dụ tích hợp được bàn giao trong contract T22. [Contract T22](../t22/CONTRACT.md)

@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 from typing import Annotated, Literal, Union
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 CONTRACT_VERSION = "t18.v1"
@@ -122,14 +122,64 @@ class QuizEvent(Envelope):
     payload: QuizCompleted
 
 
+class AdaptationEvidence(StrictModel):
+    feedback_id: Identifier | None = None
+    quiz_attempt_id: Identifier | None = None
+
+    @model_validator(mode="after")
+    def require_evidence(self):
+        if self.feedback_id is None and self.quiz_attempt_id is None:
+            raise ValueError("Supply feedback_id or quiz_attempt_id")
+        return self
+
+
+class AdaptationDecision(StrictModel):
+    proposal_id: Identifier
+    decision: Literal["accept", "reject"]
+
+
+class AdaptationSettings(StrictModel):
+    keep_level: bool | None = None
+    mode: Literal["adaptive", "baseline_m1"] | None = None
+
+    @model_validator(mode="after")
+    def require_setting(self):
+        if self.keep_level is None and self.mode is None:
+            raise ValueError("Supply keep_level or mode")
+        return self
+
+
+class AdaptationEvaluationEvent(Envelope):
+    event_type: Literal["adaptation.evaluated"]
+    payload: AdaptationEvidence
+
+
+class AdaptationDecisionEvent(Envelope):
+    event_type: Literal["adaptation.decided"]
+    payload: AdaptationDecision
+
+
+class AdaptationSettingsEvent(Envelope):
+    event_type: Literal["adaptation.settings_changed"]
+    payload: AdaptationSettings
+
+
 Event = Annotated[Union[ProgressEvent, LevelEvent, ExperimentEvent, QueryEvent,
-                        QueryErrorEvent, FeedbackEvent, QuizEvent], Field(discriminator="event_type")]
+                        QueryErrorEvent, FeedbackEvent, QuizEvent,
+                        AdaptationEvaluationEvent, AdaptationDecisionEvent,
+                        AdaptationSettingsEvent], Field(discriminator="event_type")]
 
 
 class EventRequest(StrictModel):
     # Optimistic revision protects state against out-of-order writes / old tabs.
     expected_revision: Annotated[int, Field(ge=1)]
     event: Event
+
+
+class AdaptationRequest(StrictModel):
+    expected_revision: Annotated[int, Field(ge=1)]
+    event: Annotated[Union[AdaptationEvaluationEvent, AdaptationDecisionEvent,
+                           AdaptationSettingsEvent], Field(discriminator="event_type")]
 
 
 class RestoreRequest(Envelope):
@@ -144,6 +194,23 @@ class Receipt(StrictModel):
     attempt_id: str
     attempt_number: int
     request_id: str
+
+
+class AdaptationState(StrictModel):
+    session_id: str
+    revision: int
+    current_level: Level
+    effective_level: Level
+    experimental_mode: str
+    keep_level: bool
+    pending_proposal: dict | None
+    evaluation: dict | None
+    policy: dict
+
+
+class AdaptationResponse(StrictModel):
+    receipt: Receipt
+    adaptation: AdaptationState
 
 
 class SessionSummary(StrictModel):
