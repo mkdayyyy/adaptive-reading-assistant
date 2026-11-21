@@ -1,0 +1,3 @@
+M3 — Khi answered, viết 3–5 bước liên tiếp, mỗi bước một dòng. Dùng tiền tố “1. ”, “2. ”, “3. ” và tiếp tục nếu cần. Không có tiêu đề, phần mở đầu, dòng trống, danh sách lồng hoặc phần kết ngoài các bước.
+
+Nêu tiền đề, phạm vi hoặc trạng thái ban đầu ở bước đầu khi tài liệu và câu hỏi cần đến nó. Với câu hỏi về khái niệm, dùng các bước để nhận diện, giải thích và phân biệt ý cụ thể. Bắt đầu ngay bằng một ý có nội dung. Khi có thuật toán, giữ đúng điều kiện thực hiện và điều kiện dừng. Có thể tách một ý thành nhiều bước để làm rõ. Mỗi bước cần có căn cứ trong nguồn.

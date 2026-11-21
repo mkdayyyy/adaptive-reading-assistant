@@ -1,4 +1,4 @@
-"""T16 adapter for PDF processing, published T09 indexes and T13 M1 generation."""
+"""Adapter for PDF processing, published T09 indexes and T17 generation."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pdf_processing import ChunkConfig, process_pdf
 from rag_generation import GeminiClient, GenerationConfig, GenerationError, RAGGenerator, SourceCatalog
 from rag_generation.core import now, write_json
+from rag_generation.models import GenerationInput, Level
 from rag_retrieval import GeminiEmbedder, Retriever, build_index, open_retriever
 from rag_retrieval.core import QUERY_TEMPLATE, load_bundle
 
@@ -31,7 +32,7 @@ class QuestionInput(BaseModel):
     document_ids: list[str] | None = Field(default=None, min_length=1, max_length=50)
     scope: Literal["document", "collection"] = "document"
     question: str = Field(min_length=3, max_length=1000)
-    level: Literal["M1", "M2", "M3"]
+    level: Level
     source_id: str | None = Field(default=None, min_length=1, max_length=150)
     selected_text: str | None = Field(default=None, min_length=1, max_length=10000)
 
@@ -139,19 +140,16 @@ class Pipeline:
             source = catalog.sources.get(request.source_id)
             if source is None or source.document_id != request.document_id:
                 raise PipelineError(400, "SOURCE_NOT_FOUND", "Đoạn nguồn không thuộc tài liệu đã chọn.")
-        from rag_generation.models import GenerationInput
         try:
             gen_input = GenerationInput(question=request.question,
                   document_id=request.document_id if request.scope == "document" else None,
-                  selected_source_id=request.source_id, selected_text=request.selected_text)
+                  selected_source_id=request.source_id, selected_text=request.selected_text, level=request.level)
             catalog.context(gen_input, [], self.config.max_context_characters)
         except ValueError as exc:
             raise PipelineError(422, "INVALID_SELECTION", "Đoạn được chọn không khớp nguồn trong tài liệu.") from exc
         return indexes, catalog
 
     def ask(self, request: QuestionInput, query_id):
-        if request.level != "M1":
-            raise PipelineError(422, "LEVEL_NOT_SUPPORTED", "Pipeline hiện hỗ trợ M1; M2/M3 thuộc đợt T17.")
         indexes, catalog = self.validate_request(request)
         audit = self.runtime / "queries" / query_id
         audit.mkdir(parents=True, exist_ok=False)
@@ -169,13 +167,13 @@ class Pipeline:
             generator = RAGGenerator(self.config, catalog, audit_root=audit / "generation", client=self.client)
             result = generator.generate(request.question, hits,
                       document_id=request.document_id if request.scope == "document" else None,
-                      selected_source_id=request.source_id, selected_text=request.selected_text)
+                      selected_source_id=request.source_id, selected_text=request.selected_text, level=request.level)
             citations = []
             for c in result.citations:
                 raw = c.model_dump()
                 citations.append({"id": raw.pop("source_id"), **raw})
             response = {"id": query_id, "document_id": request.document_id, "question": request.question,
-                        "level": request.level, "mode": "rag", "scope": request.scope,
+                        "level": result.level, "mode": "rag", "scope": request.scope,
                         "status": result.status, "answer": result.answer, "citations": citations,
                         "generation_id": result.generation_id,
                         "created_at": now().replace("+00:00", "Z")}

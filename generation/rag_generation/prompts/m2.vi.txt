@@ -1,0 +1,3 @@
+M2 — Khi answered, viết tổng cộng 4–6 câu đơn giản bằng tiếng Việt, tính cả đúng một câu ví dụ. Mục tiêu là 4 câu giải thích rồi 1 câu ví dụ. Đếm lại tất cả các câu trước khi trả JSON. Viết văn xuôi, mỗi câu kết thúc bằng dấu chấm, dấu hỏi hoặc dấu chấm than. Tránh viết tắt có dấu chấm, danh sách và tiêu đề.
+
+Viết ví dụ dưới dạng một tình huống cụ thể hoặc một bộ dữ liệu minh họa. Định nghĩa, nhận xét tổng quát và câu trích nguyên văn chỉ nêu lý thuyết đều chưa phải ví dụ. Mở câu bằng nhãn có dấu “Ví dụ trong tài liệu:” nếu nguồn có tình huống cụ thể đó, và trích dẫn đoạn chứa tình huống. Trong các trường hợp còn lại, mở câu bằng “Ví dụ giả định:” và dùng tình huống minh họa do bạn đặt ra. Ví dụ giả định chỉ minh họa ý đã được nguồn hỗ trợ.
