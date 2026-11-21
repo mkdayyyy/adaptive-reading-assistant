@@ -18,11 +18,14 @@ from .store import ROOT, SessionError, SessionStore, export_lines
 
 
 class BodyLimit:
-    def __init__(self, app, limit=256 * 1024):
+    def __init__(self, app, limit=256 * 1024, prefixes=None):
         self.app, self.limit = app, limit
+        self.prefixes = prefixes
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] not in ("POST", "PUT", "PATCH"):
+            return await self.app(scope, receive, send)
+        if self.prefixes and not scope["path"].startswith(self.prefixes):
             return await self.app(scope, receive, send)
         chunks, size = [], 0
         while True:

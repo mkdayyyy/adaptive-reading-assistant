@@ -1,0 +1,13 @@
+{
+  "query_id": "bc701563-a29b-4c6b-9186-c7268460b22a",
+  "created_at": "2026-11-21T04:47:45.781948+00:00",
+  "input": {
+    "document_id": "hci-the-human",
+    "document_ids": null,
+    "scope": "document",
+    "question": "Chỉ dựa vào tài liệu này, hãy đưa kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG.",
+    "level": "M1",
+    "source_id": null,
+    "selected_text": null
+  }
+}

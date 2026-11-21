@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-21T04:48:39.879892+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"answered\\\",\\n  \\\"answer\\\": \\\"1. Tiền đề từ tài liệu cho biết quá trình tri giác thị giác (visual perception) trong tương tác người máy có thể chia thành các giai đoạn cụ thể.\\\\n2. Giai đoạn thứ nhất là sự tiếp nhận vật lý các kích thích từ thế giới bên ngoài (physical reception of the stimulus from the outside world).\\\\n3. Giai đoạn thứ hai là quá trình xử lý và giải thích kích thích đó (the processing and interpretation of that stimulus).\\\",\\n  \\\"citations\\\": [\\n    {\\n      \\\"source_id\\\": \\\"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\\\",\\n      \\\"quote\\\": \\\" Visual perception can be divided into 2 stages\\\\n Physical reception of the stimulus from the outside world\\\\n The processing and interpretation of that stimulus\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo4BCosBAWkUfRN0nabc2bpdG5GXzTiDHJiYBv7lYP8wXtxgTS4C9xN+VWeunowT4TH6a0WTE5FtBd8+C5HL6+NZQgiRan9779z2g8TXxgGJxH0cF48Xj7bOIg9TL17ZYK1ia4rmaf7Zk33tVV+2geTRmHhIUMDRPpabTwnrArFuVQ2mE2mfyaqbqjm8P/Yklg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1858,\n    \"candidatesTokenCount\": 225,\n    \"totalTokenCount\": 2083,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1858\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"piIBa5znDvuw2roP6rCzqQk\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"answered\",\n  \"answer\": \"1. Tiền đề từ tài liệu cho biết quá trình tri giác thị giác (visual perception) trong tương tác người máy có thể chia thành các giai đoạn cụ thể.\\n2. Giai đoạn thứ nhất là sự tiếp nhận vật lý các kích thích từ thế giới bên ngoài (physical reception of the stimulus from the outside world).\\n3. Giai đoạn thứ hai là quá trình xử lý và giải thích kích thích đó (the processing and interpretation of that stimulus).\",\n  \"citations\": [\n    {\n      \"source_id\": \"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\",\n      \"quote\": \" Visual perception can be divided into 2 stages\\n Physical reception of the stimulus from the outside world\\n The processing and interpretation of that stimulus\"\n    }\n  ]\n}",
+              "thoughtSignature": "Eo4BCosBAWkUfRN0nabc2bpdG5GXzTiDHJiYBv7lYP8wXtxgTS4C9xN+VWeunowT4TH6a0WTE5FtBd8+C5HL6+NZQgiRan9779z2g8TXxgGJxH0cF48Xj7bOIg9TL17ZYK1ia4rmaf7Zk33tVV+2geTRmHhIUMDRPpabTwnrArFuVQ2mE2mfyaqbqjm8P/Yklg=="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1858,
+      "candidatesTokenCount": 225,
+      "totalTokenCount": 2083,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1858
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "piIBa5znDvuw2roP6rCzqQk"
+  },
+  "latency_ms": 1840.09
+}

@@ -4,7 +4,7 @@ import { pythonCommand, projectRoot } from '../../scripts/python.mjs';
 
 // Run the real FastAPI app against a database path chosen by the caller, never the user's DB.
 // stop() closes stdin, which makes scripts/e2e-server.py shut Uvicorn down so Windows releases SQLite.
-export async function startServer({ port, databasePath, mode = 'mock' }) {
+export async function startServer({ port, databasePath, mode = process.env.T25_E2E_MODE || 'mock' }) {
   const { command, prefix } = pythonCommand();
   const child = spawn(command, [...prefix, 'scripts/e2e-server.py'], {
     cwd: projectRoot,

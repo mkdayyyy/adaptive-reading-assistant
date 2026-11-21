@@ -1,0 +1,617 @@
+{
+  "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+  "document_id": "hci-the-human",
+  "page_number": 26,
+  "current_level": "M1",
+  "experimental_mode": "adaptive",
+  "revision": 16,
+  "created_at": "2026-11-21T04:47:27.699Z",
+  "updated_at": "2026-11-21T04:47:49.907Z",
+  "user_id": "t25-retest",
+  "versions": {
+    "contract": "t18.v1",
+    "app": "T25:1.0.0",
+    "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+    "model": "configured:gemini-3.5-flash-lite",
+    "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+  },
+  "document": {
+    "id": "hci-the-human",
+    "title": "HCI · The Human",
+    "file_name": "the-human.pdf",
+    "page_count": 40,
+    "pdf_url": "/files/hci-the-human.pdf",
+    "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+    "provenance": {
+      "kind": "licensed_source",
+      "author": "Slide môn học do nhóm cung cấp",
+      "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+      "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+    },
+    "subject": "HCI",
+    "size_bytes": 963750
+  },
+  "document_status": "ready",
+  "page": {
+    "document_id": "hci-the-human",
+    "page_number": 26,
+    "width": 792.0,
+    "height": 612.0,
+    "rotation": 0
+  },
+  "queries": [
+    {
+      "query_id": "d94a539d-c3e9-43dd-a1cc-b82c3a774b5b",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "event_id": "164d8243-ae20-5cc4-8243-39c2aeb3ad69",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "hci-the-human",
+        "level": "M1",
+        "question": "Hai giai đoạn thị giác là gì?"
+      },
+      "response": {
+        "answer": "Nhận thức thị giác (visual perception) được chia thành hai giai đoạn chính trong quá trình tương tác. Giai đoạn thứ nhất là sự tiếp nhận vật lý (physical reception) các kích thích từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và diễn giải (processing and interpretation) các kích thích đó.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 399.0712540000001,
+              "width": 682.7079170000002,
+              "x": 71.63768499999999,
+              "y": 154.24545499999996
+            },
+            "bounding_boxes": [
+              {
+                "height": 21.981848000000074,
+                "width": 316.84751100000017,
+                "x": 71.63768599999999,
+                "y": 154.24545599999996
+              },
+              {
+                "height": 19.79990300000006,
+                "width": 611.2972990000003,
+                "x": 111.24329999999999,
+                "y": 198.45462299999997
+              },
+              {
+                "height": 19.79990300000009,
+                "width": 643.1023010000002,
+                "x": 111.24329999999999,
+                "y": 240.22004899999996
+              },
+              {
+                "height": 19.799902000000092,
+                "width": 295.01850900000017,
+                "x": 135.95996199999996,
+                "y": 268.65340599999996
+              },
+              {
+                "height": 21.981847000000077,
+                "width": 361.7335150000001,
+                "x": 71.63768599999999,
+                "y": 311.08491499999997
+              },
+              {
+                "height": 19.79990300000009,
+                "width": 253.7223060000001,
+                "x": 111.24329999999999,
+                "y": 355.29729999999995
+              },
+              {
+                "height": 21.981847000000133,
+                "width": 237.50644900000012,
+                "x": 71.63768599999999,
+                "y": 397.6055769999999
+              },
+              {
+                "height": 19.799903000000146,
+                "width": 404.39954300000016,
+                "x": 111.24329999999999,
+                "y": 441.93151699999993
+              },
+              {
+                "height": 19.81970300000012,
+                "width": 432.4878200000001,
+                "x": 71.63928399999999,
+                "y": 473.9512179999999
+              },
+              {
+                "height": 17.63991800000014,
+                "width": 464.0523790000002,
+                "x": 111.23701299999999,
+                "y": 506.1581479999999
+              },
+              {
+                "height": 17.639918000000197,
+                "width": 410.74013800000023,
+                "x": 111.23701299999999,
+                "y": 535.6767899999999
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "hci-the-human",
+            "file_name": "the-human.pdf",
+            "id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+            "original_page_number": 4,
+            "page_number": 4,
+            "pdf_url": "/files/hci-the-human.pdf",
+            "quote": "Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+            "quote_end": 503,
+            "quote_start": 344,
+            "section": "Input-output channels",
+            "text": " In interaction with a computer\n The human input is the data output by the computer and vice verse\n In humans, input mainly occurs through the senses and output through\nthe motor controls of the effectors\n The most important senses in HCI\n Vision, hearing, and touch\n The primary effectors\n Eyes, ears, fingers, head and body position\n Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus"
+          }
+        ],
+        "created_at": "2026-11-21T04:47:30.679Z",
+        "document_id": "hci-the-human",
+        "generation_id": "c23dcefe2a2e4a7fb02ee9c34cdd1514",
+        "id": "d94a539d-c3e9-43dd-a1cc-b82c3a774b5b",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Hai giai đoạn thị giác là gì?",
+        "scope": "document",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-21T04:47:30.701Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:27.721Z"
+    },
+    {
+      "query_id": "7b301f3d-dddc-44ea-be7d-affb16746fde",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "event_id": "825a9737-fe78-5024-8e4f-ac723ebc4fbf",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "hci-the-human",
+        "level": "M1",
+        "question": "Hai giai đoạn thị giác là gì?"
+      },
+      "response": {
+        "answer": "Nhận thức thị giác (visual perception) được chia thành hai giai đoạn chính trong tương tác người máy (human-computer interaction). Giai đoạn thứ nhất là sự tiếp nhận vật lý của kích thích từ thế giới bên ngoài (physical reception of the stimulus from the outside world). Giai đoạn thứ hai là quá trình xử lý và giải thích kích thích đó (the processing and interpretation of that stimulus).",
+        "citations": [
+          {
+            "bbox": {
+              "height": 399.0712540000001,
+              "width": 682.7079170000002,
+              "x": 71.63768499999999,
+              "y": 154.24545499999996
+            },
+            "bounding_boxes": [
+              {
+                "height": 21.981848000000074,
+                "width": 316.84751100000017,
+                "x": 71.63768599999999,
+                "y": 154.24545599999996
+              },
+              {
+                "height": 19.79990300000006,
+                "width": 611.2972990000003,
+                "x": 111.24329999999999,
+                "y": 198.45462299999997
+              },
+              {
+                "height": 19.79990300000009,
+                "width": 643.1023010000002,
+                "x": 111.24329999999999,
+                "y": 240.22004899999996
+              },
+              {
+                "height": 19.799902000000092,
+                "width": 295.01850900000017,
+                "x": 135.95996199999996,
+                "y": 268.65340599999996
+              },
+              {
+                "height": 21.981847000000077,
+                "width": 361.7335150000001,
+                "x": 71.63768599999999,
+                "y": 311.08491499999997
+              },
+              {
+                "height": 19.79990300000009,
+                "width": 253.7223060000001,
+                "x": 111.24329999999999,
+                "y": 355.29729999999995
+              },
+              {
+                "height": 21.981847000000133,
+                "width": 237.50644900000012,
+                "x": 71.63768599999999,
+                "y": 397.6055769999999
+              },
+              {
+                "height": 19.799903000000146,
+                "width": 404.39954300000016,
+                "x": 111.24329999999999,
+                "y": 441.93151699999993
+              },
+              {
+                "height": 19.81970300000012,
+                "width": 432.4878200000001,
+                "x": 71.63928399999999,
+                "y": 473.9512179999999
+              },
+              {
+                "height": 17.63991800000014,
+                "width": 464.0523790000002,
+                "x": 111.23701299999999,
+                "y": 506.1581479999999
+              },
+              {
+                "height": 17.639918000000197,
+                "width": 410.74013800000023,
+                "x": 111.23701299999999,
+                "y": 535.6767899999999
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "hci-the-human",
+            "file_name": "the-human.pdf",
+            "id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+            "original_page_number": 4,
+            "page_number": 4,
+            "pdf_url": "/files/hci-the-human.pdf",
+            "quote": "Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+            "quote_end": 503,
+            "quote_start": 344,
+            "section": "Input-output channels",
+            "text": " In interaction with a computer\n The human input is the data output by the computer and vice verse\n In humans, input mainly occurs through the senses and output through\nthe motor controls of the effectors\n The most important senses in HCI\n Vision, hearing, and touch\n The primary effectors\n Eyes, ears, fingers, head and body position\n Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus"
+          }
+        ],
+        "created_at": "2026-11-21T04:47:35.149Z",
+        "document_id": "hci-the-human",
+        "generation_id": "9f13a30f80f54376bf2015eae14fa00a",
+        "id": "7b301f3d-dddc-44ea-be7d-affb16746fde",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Hai giai đoạn thị giác là gì?",
+        "scope": "document",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-21T04:47:35.170Z",
+      "experimental_mode": "baseline_m1",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:31.408Z"
+    },
+    {
+      "query_id": "a402b8d2-8072-4551-bd7a-944913342cc2",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "event_id": "56b0d1a3-dc05-50e4-93c5-3ee451686c54",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "hci-the-human",
+        "level": "M1",
+        "question": "Giải thích đoạn đã chọn",
+        "selected_text": "Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a"
+      },
+      "response": {
+        "answer": "Quá trình nhận thức thị giác (visual perception) được chia thành hai giai đoạn chính. Giai đoạn đầu là sự tiếp nhận vật lý các kích thích từ thế giới bên ngoài. Giai đoạn tiếp theo liên quan đến việc xử lý và diễn giải các kích thích đó.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 399.0712540000001,
+              "width": 682.7079170000002,
+              "x": 71.63768499999999,
+              "y": 154.24545499999996
+            },
+            "bounding_boxes": [
+              {
+                "height": 21.981848000000074,
+                "width": 316.84751100000017,
+                "x": 71.63768599999999,
+                "y": 154.24545599999996
+              },
+              {
+                "height": 19.79990300000006,
+                "width": 611.2972990000003,
+                "x": 111.24329999999999,
+                "y": 198.45462299999997
+              },
+              {
+                "height": 19.79990300000009,
+                "width": 643.1023010000002,
+                "x": 111.24329999999999,
+                "y": 240.22004899999996
+              },
+              {
+                "height": 19.799902000000092,
+                "width": 295.01850900000017,
+                "x": 135.95996199999996,
+                "y": 268.65340599999996
+              },
+              {
+                "height": 21.981847000000077,
+                "width": 361.7335150000001,
+                "x": 71.63768599999999,
+                "y": 311.08491499999997
+              },
+              {
+                "height": 19.79990300000009,
+                "width": 253.7223060000001,
+                "x": 111.24329999999999,
+                "y": 355.29729999999995
+              },
+              {
+                "height": 21.981847000000133,
+                "width": 237.50644900000012,
+                "x": 71.63768599999999,
+                "y": 397.6055769999999
+              },
+              {
+                "height": 19.799903000000146,
+                "width": 404.39954300000016,
+                "x": 111.24329999999999,
+                "y": 441.93151699999993
+              },
+              {
+                "height": 19.81970300000012,
+                "width": 432.4878200000001,
+                "x": 71.63928399999999,
+                "y": 473.9512179999999
+              },
+              {
+                "height": 17.63991800000014,
+                "width": 464.0523790000002,
+                "x": 111.23701299999999,
+                "y": 506.1581479999999
+              },
+              {
+                "height": 17.639918000000197,
+                "width": 410.74013800000023,
+                "x": 111.23701299999999,
+                "y": 535.6767899999999
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "hci-the-human",
+            "file_name": "the-human.pdf",
+            "id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+            "original_page_number": 4,
+            "page_number": 4,
+            "pdf_url": "/files/hci-the-human.pdf",
+            "quote": "Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+            "quote_end": 503,
+            "quote_start": 344,
+            "section": "Input-output channels",
+            "text": " In interaction with a computer\n The human input is the data output by the computer and vice verse\n In humans, input mainly occurs through the senses and output through\nthe motor controls of the effectors\n The most important senses in HCI\n Vision, hearing, and touch\n The primary effectors\n Eyes, ears, fingers, head and body position\n Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus"
+          }
+        ],
+        "created_at": "2026-11-21T04:47:39.913Z",
+        "document_id": "hci-the-human",
+        "generation_id": "f4662cb923934e68bf4f1277514d7733",
+        "id": "a402b8d2-8072-4551-bd7a-944913342cc2",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Giải thích đoạn đã chọn",
+        "scope": "document",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-21T04:47:39.938Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:36.106Z"
+    },
+    {
+      "query_id": "edc3775e-3983-4db0-b958-8377de75c34b",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "event_id": "8af1efb1-bbff-50bc-86f4-7a76fa1f3e14",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "hci-the-human",
+        "document_ids": [
+          "dsa-elementary-sorts"
+        ],
+        "level": "M1",
+        "question": "Theo tài liệu Elementary Sorts, selection sort chọn phần tử tiếp theo như thế nào?",
+        "scope": "collection"
+      },
+      "response": {
+        "answer": "Thuật toán selection sort duyệt qua từng chỉ số i để tìm chỉ số min của phần tử nhỏ nhất trong các phần tử còn lại. Sau đó, thuật toán thực hiện đổi chỗ các phần tử tại vị trí i và min cho nhau.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 154.4274370000001,
+              "width": 772.7735040000002,
+              "x": 72.49999799999999,
+              "y": 158.99999799999998
+            },
+            "bounding_boxes": [
+              {
+                "height": 34.00000200000006,
+                "width": 682.0925020000002,
+                "x": 72.49999899999999,
+                "y": 158.99999899999997
+              },
+              {
+                "height": 53.333333000000074,
+                "width": 769.2735020000002,
+                "x": 75.99999899999999,
+                "y": 205.25040099999998
+              },
+              {
+                "height": 53.3333330000001,
+                "width": 601.4385020000002,
+                "x": 75.99999899999999,
+                "y": 260.09410099999997
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "dsa-elementary-sorts",
+            "file_name": "dsa-elementary-sorts.pdf",
+            "id": "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894",
+            "original_page_number": 19,
+            "page_number": 1,
+            "pdf_url": "/files/dsa-elementary-sorts.pdf",
+            "quote": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.",
+            "quote_end": 131,
+            "quote_start": 0,
+            "section": "Selection sort demo",
+            "text": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min."
+          }
+        ],
+        "created_at": "2026-11-21T04:47:45.429Z",
+        "document_id": "hci-the-human",
+        "generation_id": "1ad7616f885543f8a85486a431208ab8",
+        "id": "edc3775e-3983-4db0-b958-8377de75c34b",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Theo tài liệu Elementary Sorts, selection sort chọn phần tử tiếp theo như thế nào?",
+        "scope": "collection",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-21T04:47:45.449Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:40.180Z"
+    },
+    {
+      "query_id": "bc701563-a29b-4c6b-9186-c7268460b22a",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "event_id": "758493c5-3898-56fd-bc75-44a2b0e1e4da",
+      "status": "insufficient_evidence",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "hci-the-human",
+        "level": "M1",
+        "question": "Chỉ dựa vào tài liệu này, hãy đưa kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG."
+      },
+      "response": {
+        "answer": "Tài liệu hiện tại không chứa thông tin về kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG. Xin vui lòng bổ sung các đoạn tài liệu hoặc trang đề cập đến kiến trúc mạng neural và siêu tham số huấn luyện.",
+        "citations": [],
+        "created_at": "2026-11-21T04:47:49.887Z",
+        "document_id": "hci-the-human",
+        "generation_id": "bfd9bd9360b44d0a935b0742d31ec26e",
+        "id": "bc701563-a29b-4c6b-9186-c7268460b22a",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Chỉ dựa vào tài liệu này, hãy đưa kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG.",
+        "scope": "document",
+        "status": "insufficient_evidence"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-21T04:47:49.907Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:45.768Z"
+    }
+  ],
+  "feedback": [
+    {
+      "feedback_id": "4a9baff8-e097-59eb-9052-4f77d5bfdf8d",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "query_id": "d94a539d-c3e9-43dd-a1cc-b82c3a774b5b",
+      "event_id": "5ceff6ca-9a93-519e-850f-925f85b9dfdd",
+      "understood": false,
+      "suggested_level": "M2",
+      "created_at": "2026-11-21T04:47:30.851Z",
+      "answer_level": "M1",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:30.825Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "attempt_id": "46d48bb7-afd5-4514-a177-973fd64e578e",
+      "session_id": "retest-a81bd698-338e-40ab-882b-3a1273716d66",
+      "event_id": "9de91afc-19c7-54e0-a06d-ce2457d5c204",
+      "result": {
+        "answers": [
+          {
+            "correct_option": "A",
+            "explanation": "Recognition là nhận ra thông tin đã thấy trước đây; slide cho biết loại này ít phức tạp hơn recall.",
+            "is_correct": false,
+            "question_id": "QUIZ-HCI-06",
+            "selected_option": "B",
+            "source": {
+              "bank_source_id": "hci-p26-text",
+              "document_id": "hci-the-human",
+              "evidence_quote": "Less complex than Recall",
+              "original_page_number": 26,
+              "page_number": 26,
+              "section": "Memory / LTM: 3 main activities",
+              "source_id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+            }
+          }
+        ],
+        "created_at": "2026-11-21T04:47:35.534Z",
+        "document_id": "hci-the-human",
+        "id": "46d48bb7-afd5-4514-a177-973fd64e578e",
+        "score": {
+          "correct": 0,
+          "percentage": 0.0,
+          "total": 1
+        },
+        "source_id": null,
+        "topic_id": "hci.recall-recognition"
+      },
+      "created_at": "2026-11-21T04:47:35.551Z",
+      "experimental_mode": "adaptive",
+      "current_level": "M1",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:1.0.0",
+        "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+        "model": "configured:gemini-3.5-flash-lite",
+        "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+      },
+      "occurred_at": "2026-11-21T04:47:35.522Z"
+    }
+  ]
+}

@@ -145,6 +145,9 @@ def create_app(
     quiz_bank = load_quiz_bank(quiz_bank_path if quiz_bank_path is not None else os.getenv("QUIZ_BANK_PATH", PROJECT_ROOT / "data/quiz-bank.json"))
     if max_pdf_bytes < 1 or max_pdf_pages < 1:
         raise ValueError("PDF limits must be positive.")
+    from reading_sessions.api import create_app as create_session_app, BodyLimit, user_context
+    from .pilot import PilotService, install_pilot
+    session_app = create_session_app(database_path if str(database_path) != ":memory:" else PROJECT_ROOT / "data/app.sqlite")
 
     def seed_library(db) -> dict[str, Path]:
         files: dict[str, Path] = {}
@@ -185,14 +188,27 @@ def create_app(
                 )
                 for metadata in application.state.pipeline.metadata.values():
                     _seed_database(application.state.db, validate("SourceMetadata", metadata))
+            if str(database_path) != ":memory:":
+                session_app.state.store.initialize()
+                application.state.pilot = PilotService(application, session_app.state.store, mode, PROJECT_ROOT)
+                application.state.pilot.initialize()
             yield
         finally:
+            if application.state.pilot is not None:
+                await application.state.pilot.close()
             application.state.db.close()
 
     application = FastAPI(
         title="Nhóm 4 - Course Reading Assistant", version=SCHEMA_VERSION,
         lifespan=lifespan, openapi_url="/api/v1/openapi.json",
     )
+    application.state.pilot = None
+    application.add_middleware(BodyLimit, prefixes=("/api/v1/sessions", "/api/v1/pilot"))
+    if str(database_path) == ":memory:":
+        def require_file_storage():
+            from reading_sessions.store import SessionError
+            raise SessionError(503, "PILOT_STORAGE_UNAVAILABLE", "Cần SQLite dạng file để lưu phiên pilot.")
+        application.dependency_overrides[user_context] = require_file_storage
 
     # The same canonical OpenAPI drives Swagger/ReDoc and other API clients.
     def openapi() -> dict:
@@ -587,6 +603,8 @@ def create_app(
             if len(attempts) == 50:
                 break
         return json_response("QuizAttemptHistory", {"document_id": document_id, "attempts": attempts})
+
+    install_pilot(application, session_app, PROJECT_ROOT)
 
     @application.api_route("/{path:path}", methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE"], include_in_schema=False)
     async def serve_static(request: Request, path: str):

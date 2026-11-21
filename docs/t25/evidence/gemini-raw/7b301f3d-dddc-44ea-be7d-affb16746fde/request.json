@@ -1,0 +1,13 @@
+{
+  "query_id": "7b301f3d-dddc-44ea-be7d-affb16746fde",
+  "created_at": "2026-11-21T04:47:31.418008+00:00",
+  "input": {
+    "document_id": "hci-the-human",
+    "document_ids": null,
+    "scope": "document",
+    "question": "Hai giai đoạn thị giác là gì?",
+    "level": "M1",
+    "source_id": null,
+    "selected_text": null
+  }
+}

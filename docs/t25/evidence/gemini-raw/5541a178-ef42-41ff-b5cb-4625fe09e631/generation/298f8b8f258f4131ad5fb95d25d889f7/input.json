@@ -1,0 +1,441 @@
+{
+  "generation_id": "298f8b8f258f4131ad5fb95d25d889f7",
+  "created_at": "2026-11-21T04:48:32.090864+00:00",
+  "input": {
+    "question": "Theo slide The Human, tri giác thị giác gồm hai giai đoạn nào?",
+    "document_id": "hci-the-human",
+    "selected_source_id": null,
+    "selected_text": null,
+    "level": "M2",
+    "sources": [
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0009-c0001-85630ab457cb",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 9,
+        "original_page_number": 9,
+        "text": " Consists of several stages\n The visual patterns of the words are perceived\n Decoded with reference to an internal representation of\nlanguage\n The word is processed as part of the sentence or phrase using\nsyntactic and semantic analysis\n Reading involves saccades (cử động giật giật của mắt)\nand fixations\n Perception occurs during fixation",
+        "section": "Input-output channels / Vision: Reading",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 162.62933899999996,
+          "width": 672.9355390000003,
+          "height": 360.16311100000024
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 162.62933999999998,
+            "width": 337.8399540000001,
+            "height": 26.426433000000035
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 207.79463299999998,
+            "width": 475.44888500000013,
+            "height": 21.959888000000067
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 247.39320399999997,
+            "width": 560.9483810000003,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 135.96256999999997,
+            "y": 286.99175799999995,
+            "width": 90.60648600000006,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 326.5903119999999,
+            "width": 632.9235410000002,
+            "height": 21.959887000000155
+          },
+          {
+            "x": 135.96256999999997,
+            "y": 366.18889799999994,
+            "width": 307.87758100000013,
+            "height": 21.959888000000095
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 408.14445799999993,
+            "width": 672.9355370000003,
+            "height": 26.42643300000015
+          },
+          {
+            "x": 101.39777699999999,
+            "y": 455.68577799999997,
+            "width": 148.10417300000006,
+            "height": 26.400033000000068
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 500.83256199999994,
+            "width": 343.71186500000016,
+            "height": 21.95988700000021
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 5,
+        "original_page_number": 5,
+        "text": " Eye: is a mechanism for receiving light and transforming it into electrical energy\n Light is reflected from objects in the visual field and their image is focused on the\nback of the eye, where it is transformed into an electrical signal and passed to\nthe brain\n The most important components are the cornea (giác mạc) and lens (thủy tinh\nthể/đồng tử) and the retina (võng mạc) with the blind spot and\nphotoreceptors(các tế bào nhận kích thích ánh sáng): rods, cones located on the\nfovea (hố võng mạc)\n Rods are highly sensitive to light\nand are usable under low\nillumination\n Cones are less sensitive to light\nand can distinguish color",
+        "section": "Input-output channels / Vision",
+        "bbox": {
+          "x": 71.63928299999999,
+          "y": 158.96071799999999,
+          "width": 693.1162340000003,
+          "height": 397.9320620000002
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63928399999999,
+            "y": 158.96071899999998,
+            "width": 652.3376480000003,
+            "height": 19.81970200000004
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 193.32527399999998,
+            "width": 652.9342910000001,
+            "height": 17.639918000000055
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 225.00478199999998,
+            "width": 605.8684260000003,
+            "height": 17.639919000000052
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 256.68427799999995,
+            "width": 68.72511300000009,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 288.3637739999999,
+            "width": 631.9884900000003,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 320.04326899999995,
+            "width": 482.0772090000002,
+            "height": 17.63991900000008
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 351.7227649999999,
+            "width": 628.7955190000002,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 383.40226099999995,
+            "width": 160.6712450000001,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 403.99413499999997,
+            "width": 313.68704000000014,
+            "height": 19.81970100000007
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 437.25224699999995,
+            "width": 222.1944780000001,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 470.50023799999997,
+            "width": 99.31630000000004,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 503.83476199999996,
+            "width": 308.2830490000001,
+            "height": 19.81970300000012
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 537.0928759999999,
+            "width": 218.0675190000001,
+            "height": 19.799903000000203
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0006-c0001-3873688ad1cb",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 6,
+        "original_page_number": 6,
+        "text": " Size and depth\n Visual angle indicates how much of view an object occupies\n(relates to size and distance from eye)\n Visual acuity (thị lực) is ability to perceive detail\n Familiar objects perceived as constant size\n(in spite of changes in visual angle when far away)",
+        "section": "Input-output channels / Vision: The signal interpretation",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 162.62933899999996,
+          "width": 646.3228110000002,
+          "height": 225.06516300000013
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 162.62933999999998,
+            "width": 205.7342040000001,
+            "height": 26.426433000000035
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 207.79463299999998,
+            "width": 606.7289990000003,
+            "height": 21.959888000000067
+          },
+          {
+            "x": 150.83888999999996,
+            "y": 249.09519299999997,
+            "width": 335.46970500000015,
+            "height": 19.799903000000118
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 286.99175799999995,
+            "width": 485.5667940000002,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 326.5903119999999,
+            "width": 444.0685360000002,
+            "height": 21.959887000000155
+          },
+          {
+            "x": 150.83888999999996,
+            "y": 367.89459899999997,
+            "width": 442.19116400000013,
+            "height": 19.799902000000092
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 4,
+        "original_page_number": 4,
+        "text": " In interaction with a computer\n The human input is the data output by the computer and vice verse\n In humans, input mainly occurs through the senses and output through\nthe motor controls of the effectors\n The most important senses in HCI\n Vision, hearing, and touch\n The primary effectors\n Eyes, ears, fingers, head and body position\n Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+        "section": "Input-output channels",
+        "bbox": {
+          "x": 71.63768499999999,
+          "y": 154.24545499999996,
+          "width": 682.7079170000002,
+          "height": 399.0712540000001
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63768599999999,
+            "y": 154.24545599999996,
+            "width": 316.84751100000017,
+            "height": 21.981848000000074
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 198.45462299999997,
+            "width": 611.2972990000003,
+            "height": 19.79990300000006
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 240.22004899999996,
+            "width": 643.1023010000002,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 135.95996199999996,
+            "y": 268.65340599999996,
+            "width": 295.01850900000017,
+            "height": 19.799902000000092
+          },
+          {
+            "x": 71.63768599999999,
+            "y": 311.08491499999997,
+            "width": 361.7335150000001,
+            "height": 21.981847000000077
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 355.29729999999995,
+            "width": 253.7223060000001,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 71.63768599999999,
+            "y": 397.6055769999999,
+            "width": 237.50644900000012,
+            "height": 21.981847000000133
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 441.93151699999993,
+            "width": 404.39954300000016,
+            "height": 19.799903000000146
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 473.9512179999999,
+            "width": 432.4878200000001,
+            "height": 19.81970300000012
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 506.1581479999999,
+            "width": 464.0523790000002,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 535.6767899999999,
+            "width": 410.74013800000023,
+            "height": 17.639918000000197
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0002-045270995f43",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 8,
+        "original_page_number": 8,
+        "text": " The visual system compensates for\n Movements\n Changes in luminance\n The context in which an object appears\nallows us to clearly disambiguate the\ninterpretation of the object",
+        "section": "Input-output channels / Vision: The signal interpretation (cont’d)",
+        "bbox": {
+          "x": 71.63768499999999,
+          "y": 156.29347599999997,
+          "width": 410.98953700000015,
+          "height": 214.09865500000012
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63768599999999,
+            "y": 156.29347699999997,
+            "width": 380.3115770000001,
+            "height": 21.98184600000005
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 189.69548999999998,
+            "width": 127.08214700000005,
+            "height": 19.79990300000006
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 220.53616399999999,
+            "width": 220.85447200000013,
+            "height": 19.799902000000035
+          },
+          {
+            "x": 71.63768599999999,
+            "y": 279.77494199999995,
+            "width": 410.98953500000016,
+            "height": 21.98184800000013
+          },
+          {
+            "x": 101.40362599999999,
+            "y": 314.10922199999993,
+            "width": 358.29747600000013,
+            "height": 21.959888000000152
+          },
+          {
+            "x": 101.40362599999999,
+            "y": 348.43224299999997,
+            "width": 254.0099850000001,
+            "height": 21.959887000000098
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0003-cb82e8c0831a",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 8,
+        "original_page_number": 8,
+        "text": "the Ponzo\nillusion",
+        "section": "Input-output channels / Vision: The signal interpretation (cont’d)",
+        "bbox": {
+          "x": 669.1195259999998,
+          "y": 288.9228089999999,
+          "width": 86.54142900000024,
+          "height": 38.75957500000016
+        },
+        "bounding_boxes": [
+          {
+            "x": 669.1195269999998,
+            "y": 288.92280999999997,
+            "width": 86.54142700000024,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 681.5979999999998,
+            "y": 310.04246499999994,
+            "width": 61.42218800000024,
+            "height": 17.63991800000014
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0008-c0005-6d0f8d08fc5d",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 8,
+        "original_page_number": 8,
+        "text": "the Muller\nLyer illusion",
+        "section": "Input-output channels / Vision: The signal interpretation (cont’d)",
+        "bbox": {
+          "x": 674.4005499999998,
+          "y": 480.56739899999997,
+          "width": 105.87477600000024,
+          "height": 38.75954800000017
+        },
+        "bounding_boxes": [
+          {
+            "x": 683.0407079999999,
+            "y": 480.56739999999996,
+            "width": 88.30541800000027,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 674.4005509999998,
+            "y": 501.68702799999994,
+            "width": 105.87477400000024,
+            "height": 17.639918000000197
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      }
+    ]
+  },
+  "input_sha256": "f5b298fd7b746ce6690b0bad445dd2cb2b4b7909629986bfc37ba5274a4f8a91"
+}

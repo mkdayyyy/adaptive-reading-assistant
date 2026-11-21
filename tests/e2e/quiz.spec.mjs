@@ -122,7 +122,7 @@ test('submit grades, explains with a source link, saves the attempt and reports 
 
   await page.getByRole('button', { name: 'Làm lại quiz này' }).click();
   await answerAll(page, { correct: true });
-  await page.route('**/api/v1/quiz-attempts', (route) => route.request().method() === 'POST'
+  await page.route('**/api/v1/pilot/sessions/*/operations', (route) => route.request().method() === 'POST'
     ? route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: { code: 'QUIZ_NOT_AVAILABLE', message: 'PDF này chưa có quiz.' } }) })
     : route.continue());
   await page.locator('#quiz-submit').click();
@@ -145,11 +145,12 @@ test('quiz scores stay after the server restarts', async ({ browser }) => {
     await page.locator('#quiz-submit').click();
     await expect(page.getByTestId('quiz-score')).toContainText('4/4');
     await expect(page.getByTestId('quiz-history-item')).toHaveCount(1);
+    const storageState = await context.storageState();
     await context.close();
     await server.stop();
 
     server = await startServer({ port: 4174, databasePath });
-    context = await browser.newContext({ baseURL: server.url, viewport: { width: 1440, height: 1000 } });
+    context = await browser.newContext({ baseURL: server.url, storageState, viewport: { width: 1440, height: 1000 } });
     page = await context.newPage();
     await start(page);
     await openDocument(page, DSA);

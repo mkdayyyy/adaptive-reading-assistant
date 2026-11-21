@@ -1,5 +1,7 @@
 # T23 · Giao diện thích ứng mức giải thích
 
+Ghi chú khi đọc trên nhánh T25: đây là thiết kế riêng của T23. Bản tích hợp dùng trạng thái T18/T22 ở server và cơ chế operation replay; xem [T25](T25.md) cùng [checklist hiện tại](t25/CHECKLIST.md). Ca T23-5b được thay bằng kiểm thử mất phản hồi và khôi phục thao tác T25. Ca quiz nêu ở cuối tài liệu đã qua trên bản tích hợp.
+
 Chạy với API mẫu (mock mode), không đổi contract API.
 
 ## Thiết kế

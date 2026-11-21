@@ -17,8 +17,8 @@
     "verify:sources": "node scripts/verify-fixture.mjs",
     "verify:library": "node scripts/python.mjs scripts/build-library-metadata.py --check",
     "fixture:build": "node scripts/build-fixture.mjs",
-    "contract:build": "node scripts/generate-openapi.mjs",
-    "contract:check": "node scripts/generate-openapi.mjs --check",
+    "contract:build": "node scripts/python.mjs scripts/build-pilot-contracts.py && node scripts/generate-openapi.mjs",
+    "contract:check": "node scripts/python.mjs scripts/build-pilot-contracts.py --check && node scripts/generate-openapi.mjs --check",
     "syntax:check": "node scripts/check-syntax.mjs",
     "check": "npm run contract:check && npm run verify:sources && npm run verify:library && npm run syntax:check && npm test"
   },

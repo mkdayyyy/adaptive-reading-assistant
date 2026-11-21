@@ -56,6 +56,13 @@
 
         <div class="global-status" id="global-status" role="status" aria-live="polite" hidden><span id="global-status-text"></span><button id="retry-button" class="text-button" type="button" hidden>Thử lại</button></div>
 
+        <section class="pilot-controls" aria-label="Phiên thử nghiệm">
+          <form id="participant-form"><label for="participant-id">Mã người tham gia</label><input id="participant-id" maxlength="128" required /><button type="submit">Mở phiên</button></form>
+          <label for="experiment-mode">Chế độ</label><select id="experiment-mode"><option value="adaptive">Thích ứng</option><option value="baseline_m1">Baseline · M1</option></select>
+          <span id="session-status" role="status">Đang mở phiên…</span>
+          <button id="export-csv" type="button">Xuất CSV</button><button id="export-jsonl" type="button">Xuất JSONL</button>
+        </section>
+
         <div class="study-layout">
           <section class="reader-card" aria-label="Trình đọc PDF">
             <header class="reader-header"><div class="reader-heading"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 2.5v4h3M8 10h4M8 13h4" stroke="currentColor" stroke-width="1.4"/></svg><h2>Tài liệu gốc</h2></div><span class="source-badge">NGUỒN ĐÃ ĐỐI CHIẾU</span></header>

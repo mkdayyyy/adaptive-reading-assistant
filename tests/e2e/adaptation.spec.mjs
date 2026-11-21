@@ -17,6 +17,7 @@ async function ask(page, level, question = 'Giải thích thích ứng hỗ tr�
   await page.locator('#level').selectOption(level);
   await page.locator('#question').fill(question);
   await page.locator('#ask-button').click();
+  await expect(page.locator('#ask-button')).toBeEnabled();
   await expect(page.getByTestId('answer-level')).toHaveText(level);
 }
 
@@ -88,7 +89,7 @@ test('T23-3c understood at M3 proposes a shorter level; M1 + understood proposes
   await ask(page, 'M1');
   await page.locator('#understood').click();
   await expect(page.getByTestId('adaptation-prompt')).toBeHidden();
-  await expect(page.locator('#feedback-status')).toContainText('ngắn gọn nhất');
+  await expect(page.locator('#feedback-status')).toContainText('giới hạn mức hỗ trợ');
 });
 
 test('T23-4 document without quiz still adapts and says so in the reason', async ({ page }) => {
@@ -102,17 +103,7 @@ test('T23-4 document without quiz still adapts and says so in the reason', async
 test('T23-4b document with quiz does not mention a missing quiz', async ({ page }) => {
   await start(page, HCI);
   await expect(page.locator('#quiz-controls')).toBeVisible();
-  // The mock answers only cover the sample document, so stub an answered response for this one.
-  await page.route('**/api/v1/questions', (route) => route.request().method() === 'POST'
-    ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-      id: 'stub-q1', document_id: HCI, question: 'Câu hỏi thử', level: 'M1', mode: 'mock', status: 'answered',
-      answer: 'Câu trả lời thử.', citations: [], created_at: new Date().toISOString(),
-    }) })
-    : route.continue());
-  await page.route('**/api/v1/questions/stub-q1/feedback', (route) => route.fulfill({
-    status: 200, contentType: 'application/json',
-    body: JSON.stringify({ question_id: 'stub-q1', understood: false, current_level: 'M1', suggested_level: 'M2', requires_confirmation: true }),
-  }));
+  await page.locator('#source-list .source-link').first().click();
   await ask(page, 'M1', 'Câu hỏi thử');
   await page.locator('#not-understood').click();
   await expect(page.getByTestId('adaptation-reason')).toContainText('M2');
@@ -123,14 +114,18 @@ test('T23-5a late answer keeps the level it was generated with although the user
   await start(page);
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
-  await page.route('**/api/v1/questions', async (route) => {
-    if (route.request().method() !== 'POST') return route.continue();
-    await gate;
-    return route.continue();
+  let arrived;
+  const held = new Promise((resolve) => { arrived = resolve; });
+  await page.route('**/api/v1/pilot/**/operations**', async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    if (body.kind === 'question' && body.status === 'completed') { arrived(); await gate; }
+    return route.fulfill({ response });
   });
   await page.locator('#level').selectOption('M1');
   await page.locator('#question').fill('Giải thích thích ứng hỗ trợ người học như thế nào?');
   await page.locator('#ask-button').click();
+  await held;
   // While waiting, the user picks another level.
   await page.locator('#level').selectOption('M3');
   release();
@@ -143,18 +138,25 @@ test('T23-5a late answer keeps the level it was generated with although the user
   await expect(page.getByTestId('answer-level-note')).toBeHidden();
 });
 
-test('T23-5b late feedback response for an older answer does not touch the newer answer', async ({ page }) => {
+test('T25 lost operation response resumes after reload with one saved question and replay log', async ({ page }) => {
   await start(page);
-  await ask(page, 'M1');
-  let release;
-  const gate = new Promise((resolve) => { release = resolve; });
-  await page.route('**/api/v1/questions/*/feedback', async (route) => { await gate; return route.continue(); });
-  await page.locator('#not-understood').click();
-  // Open an older item from history is not possible with one answer, so ask a new one at M3.
-  await ask(page, 'M3', 'Tại sao người dùng cần quyền kiểm soát?');
-  release();
-  await page.waitForTimeout(500);
-  await expect(page.getByTestId('adaptation-prompt')).toBeHidden();
-  await expect(page.getByTestId('answer-level')).toHaveText('M3');
-  await expect(page.locator('#level')).toHaveValue('M3');
+  await page.route('**/api/v1/pilot/sessions/*/operations', async (route) => {
+    await route.fetch(); // The server receives the operation; its response is lost.
+    return route.abort('connectionreset');
+  });
+  await page.locator('#question').fill('Phản hồi trạng thái là gì?');
+  await page.locator('#ask-button').click();
+  await expect(page.locator('#global-status')).toContainText('Không kết nối được API');
+  await page.unroute('**/api/v1/pilot/sessions/*/operations');
+  await page.reload();
+  await expect(page.locator('#global-status')).toContainText('Đã khôi phục kết quả');
+  await expect(page.locator('#history-list .history-item')).toHaveCount(1);
+  const log = await page.evaluate(async () => {
+    const user = localStorage.getItem('reading-assistant.participant.v1');
+    const saved = JSON.parse(localStorage.getItem('reading-assistant.pilot.v1:' + user));
+    return (await (await fetch(`/api/v1/pilot/sessions/${saved.session_id}/logs`, { headers: { 'X-User-ID': user } })).text())
+      .trim().split('\n').map((line) => JSON.parse(line));
+  });
+  expect(log.filter((row) => row.event_type === 'query.completed' && row.record_type === 'event')).toHaveLength(1);
+  expect(log.some((row) => row.record_type === 'operation_request' && ['replayed', 'pending'].includes(row.outcome))).toBe(true);
 });

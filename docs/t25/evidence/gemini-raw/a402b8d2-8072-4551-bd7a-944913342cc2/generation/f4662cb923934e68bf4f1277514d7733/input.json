@@ -1,0 +1,515 @@
+{
+  "generation_id": "f4662cb923934e68bf4f1277514d7733",
+  "created_at": "2026-11-21T04:47:36.763384+00:00",
+  "input": {
+    "question": "Giải thích đoạn đã chọn",
+    "document_id": "hci-the-human",
+    "selected_source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+    "selected_text": "Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+    "level": "M1",
+    "sources": [
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 4,
+        "original_page_number": 4,
+        "text": " In interaction with a computer\n The human input is the data output by the computer and vice verse\n In humans, input mainly occurs through the senses and output through\nthe motor controls of the effectors\n The most important senses in HCI\n Vision, hearing, and touch\n The primary effectors\n Eyes, ears, fingers, head and body position\n Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus",
+        "section": "Input-output channels",
+        "bbox": {
+          "x": 71.63768499999999,
+          "y": 154.24545499999996,
+          "width": 682.7079170000002,
+          "height": 399.0712540000001
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63768599999999,
+            "y": 154.24545599999996,
+            "width": 316.84751100000017,
+            "height": 21.981848000000074
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 198.45462299999997,
+            "width": 611.2972990000003,
+            "height": 19.79990300000006
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 240.22004899999996,
+            "width": 643.1023010000002,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 135.95996199999996,
+            "y": 268.65340599999996,
+            "width": 295.01850900000017,
+            "height": 19.799902000000092
+          },
+          {
+            "x": 71.63768599999999,
+            "y": 311.08491499999997,
+            "width": 361.7335150000001,
+            "height": 21.981847000000077
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 355.29729999999995,
+            "width": 253.7223060000001,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 71.63768599999999,
+            "y": 397.6055769999999,
+            "width": 237.50644900000012,
+            "height": 21.981847000000133
+          },
+          {
+            "x": 111.24329999999999,
+            "y": 441.93151699999993,
+            "width": 404.39954300000016,
+            "height": 19.799903000000146
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 473.9512179999999,
+            "width": 432.4878200000001,
+            "height": 19.81970300000012
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 506.1581479999999,
+            "width": 464.0523790000002,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 535.6767899999999,
+            "width": 410.74013800000023,
+            "height": 17.639918000000197
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0006-c0001-3873688ad1cb",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 6,
+        "original_page_number": 6,
+        "text": " Size and depth\n Visual angle indicates how much of view an object occupies\n(relates to size and distance from eye)\n Visual acuity (thị lực) is ability to perceive detail\n Familiar objects perceived as constant size\n(in spite of changes in visual angle when far away)",
+        "section": "Input-output channels / Vision: The signal interpretation",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 162.62933899999996,
+          "width": 646.3228110000002,
+          "height": 225.06516300000013
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 162.62933999999998,
+            "width": 205.7342040000001,
+            "height": 26.426433000000035
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 207.79463299999998,
+            "width": 606.7289990000003,
+            "height": 21.959888000000067
+          },
+          {
+            "x": 150.83888999999996,
+            "y": 249.09519299999997,
+            "width": 335.46970500000015,
+            "height": 19.799903000000118
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 286.99175799999995,
+            "width": 485.5667940000002,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 326.5903119999999,
+            "width": 444.0685360000002,
+            "height": 21.959887000000155
+          },
+          {
+            "x": 150.83888999999996,
+            "y": 367.89459899999997,
+            "width": 442.19116400000013,
+            "height": 19.799902000000092
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0009-c0001-85630ab457cb",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 9,
+        "original_page_number": 9,
+        "text": " Consists of several stages\n The visual patterns of the words are perceived\n Decoded with reference to an internal representation of\nlanguage\n The word is processed as part of the sentence or phrase using\nsyntactic and semantic analysis\n Reading involves saccades (cử động giật giật của mắt)\nand fixations\n Perception occurs during fixation",
+        "section": "Input-output channels / Vision: Reading",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 162.62933899999996,
+          "width": 672.9355390000003,
+          "height": 360.16311100000024
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 162.62933999999998,
+            "width": 337.8399540000001,
+            "height": 26.426433000000035
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 207.79463299999998,
+            "width": 475.44888500000013,
+            "height": 21.959888000000067
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 247.39320399999997,
+            "width": 560.9483810000003,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 135.96256999999997,
+            "y": 286.99175799999995,
+            "width": 90.60648600000006,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 326.5903119999999,
+            "width": 632.9235410000002,
+            "height": 21.959887000000155
+          },
+          {
+            "x": 135.96256999999997,
+            "y": 366.18889799999994,
+            "width": 307.87758100000013,
+            "height": 21.959888000000095
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 408.14445799999993,
+            "width": 672.9355370000003,
+            "height": 26.42643300000015
+          },
+          {
+            "x": 101.39777699999999,
+            "y": 455.68577799999997,
+            "width": 148.10417300000006,
+            "height": 26.400033000000068
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 500.83256199999994,
+            "width": 343.71186500000016,
+            "height": 21.95988700000021
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 5,
+        "original_page_number": 5,
+        "text": " Eye: is a mechanism for receiving light and transforming it into electrical energy\n Light is reflected from objects in the visual field and their image is focused on the\nback of the eye, where it is transformed into an electrical signal and passed to\nthe brain\n The most important components are the cornea (giác mạc) and lens (thủy tinh\nthể/đồng tử) and the retina (võng mạc) with the blind spot and\nphotoreceptors(các tế bào nhận kích thích ánh sáng): rods, cones located on the\nfovea (hố võng mạc)\n Rods are highly sensitive to light\nand are usable under low\nillumination\n Cones are less sensitive to light\nand can distinguish color",
+        "section": "Input-output channels / Vision",
+        "bbox": {
+          "x": 71.63928299999999,
+          "y": 158.96071799999999,
+          "width": 693.1162340000003,
+          "height": 397.9320620000002
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63928399999999,
+            "y": 158.96071899999998,
+            "width": 652.3376480000003,
+            "height": 19.81970200000004
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 193.32527399999998,
+            "width": 652.9342910000001,
+            "height": 17.639918000000055
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 225.00478199999998,
+            "width": 605.8684260000003,
+            "height": 17.639919000000052
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 256.68427799999995,
+            "width": 68.72511300000009,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 288.3637739999999,
+            "width": 631.9884900000003,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 320.04326899999995,
+            "width": 482.0772090000002,
+            "height": 17.63991900000008
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 351.7227649999999,
+            "width": 628.7955190000002,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 383.40226099999995,
+            "width": 160.6712450000001,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 403.99413499999997,
+            "width": 313.68704000000014,
+            "height": 19.81970100000007
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 437.25224699999995,
+            "width": 222.1944780000001,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 470.50023799999997,
+            "width": 99.31630000000004,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 503.83476199999996,
+            "width": 308.2830490000001,
+            "height": 19.81970300000012
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 537.0928759999999,
+            "width": 218.0675190000001,
+            "height": 19.799903000000203
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0030-c0001-2233f029bbc1",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 30,
+        "original_page_number": 30,
+        "text": " Adduction\n Reasons from event to cause\n E.g., Sam drives fast when drunk\n If I see him driving fast, assume drunk\n Unbelievable\n Can lead to false explanation\n But still useful",
+        "section": "Thinking / Reasoning",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 180.74069199999997,
+          "width": 432.42292500000013,
+          "height": 329.95873700000016
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 180.74069299999996,
+            "width": 147.12613700000006,
+            "height": 26.426433000000063
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 239.71581799999998,
+            "width": 310.54129700000016,
+            "height": 21.959888000000067
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 292.51388999999995,
+            "width": 347.09368700000016,
+            "height": 21.959888000000095
+          },
+          {
+            "x": 150.83837799999998,
+            "y": 343.05770999999993,
+            "width": 353.2307230000001,
+            "height": 19.79990200000015
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 392.83453299999996,
+            "width": 151.78247600000012,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 150.83837799999998,
+            "y": 443.3720569999999,
+            "width": 275.3379180000001,
+            "height": 19.799903000000146
+          },
+          {
+            "x": 150.83837799999998,
+            "y": 490.8995259999999,
+            "width": 142.0053930000001,
+            "height": 19.79990200000015
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0001-081038361626",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 32,
+        "original_page_number": 32,
+        "text": " Problem space theory\n problem space comprises problem states\n problem solving involves generating states using legal operators\n People use these operators to move from the initial state to the goal state\n heuristics may be employed to select operators\nĐói",
+        "section": "Thinking / Problem solving (cont.)",
+        "bbox": {
+          "x": 71.63768499999999,
+          "y": 160.25011799999996,
+          "width": 688.3271300000002,
+          "height": 188.68569600000012
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63768599999999,
+            "y": 160.25011899999998,
+            "width": 243.65521700000014,
+            "height": 21.981847000000048
+          },
+          {
+            "x": 88.20264099999999,
+            "y": 198.58031099999997,
+            "width": 385.79963100000015,
+            "height": 19.79990300000006
+          },
+          {
+            "x": 88.20264099999999,
+            "y": 234.21627899999996,
+            "width": 587.0137780000002,
+            "height": 19.79990300000006
+          },
+          {
+            "x": 88.20264099999999,
+            "y": 269.85221799999994,
+            "width": 671.7621730000003,
+            "height": 19.799903000000146
+          },
+          {
+            "x": 88.20264099999999,
+            "y": 305.49783399999995,
+            "width": 438.53657400000014,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 166.91663099999997,
+            "y": 329.13591099999996,
+            "width": 29.739453000000058,
+            "height": 19.799902000000092
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0002-69040052f9d2",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 32,
+        "original_page_number": 32,
+        "text": "Có tiền",
+        "section": "Thinking / Problem solving (cont.)",
+        "bbox": {
+          "x": 485.03955599999995,
+          "y": 341.61719899999997,
+          "width": 62.88448600000016,
+          "height": 19.799904000000087
+        },
+        "bounding_boxes": [
+          {
+            "x": 485.03955699999995,
+            "y": 341.61719899999997,
+            "width": 62.884484000000164,
+            "height": 19.79990300000009
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0003-4bc5770dda1d",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 32,
+        "original_page_number": 32,
+        "text": "Có thức ăn",
+        "section": "Thinking / Problem solving (cont.)",
+        "bbox": {
+          "x": 656.5182089999998,
+          "y": 341.61719899999997,
+          "width": 97.93030900000032,
+          "height": 19.799904000000087
+        },
+        "bounding_boxes": [
+          {
+            "x": 656.5182099999998,
+            "y": 341.61719899999997,
+            "width": 97.93030700000033,
+            "height": 19.79990300000009
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0032-c0004-6ed5dc0d7fa9",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 32,
+        "original_page_number": 32,
+        "text": "Có việc",
+        "section": "Thinking / Problem solving (cont.)",
+        "bbox": {
+          "x": 279.23851799999994,
+          "y": 392.85717399999993,
+          "width": 66.13167000000011,
+          "height": 19.79990500000014
+        },
+        "bounding_boxes": [
+          {
+            "x": 279.23851899999994,
+            "y": 392.8571749999999,
+            "width": 66.13166800000012,
+            "height": 19.799903000000146
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      }
+    ]
+  },
+  "input_sha256": "5a183ffba6096a0deb31df0bbb4ee86d147ffe510ec1a74ee665c7419b68455a"
+}

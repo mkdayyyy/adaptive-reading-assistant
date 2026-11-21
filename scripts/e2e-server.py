@@ -6,11 +6,13 @@ import sys
 from threading import Thread
 
 import uvicorn
+from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 
 def main() -> None:
+    load_dotenv(os.getenv("T25_ENV_FILE", Path(__file__).resolve().parent.parent / ".env"))
     server = uvicorn.Server(uvicorn.Config(
         "backend.app:app", host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "4173")), timeout_graceful_shutdown=5,
     ))

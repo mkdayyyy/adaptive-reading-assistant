@@ -34,6 +34,9 @@ export const openapi = {
   },
   components: { schemas: JSON.parse(JSON.stringify(schemas.$defs).replaceAll('#/$defs/', '#/components/schemas/')) }
 };
+const pilot = JSON.parse(readFileSync(new URL('../contracts/pilot-openapi.json', import.meta.url), 'utf8'));
+Object.assign(openapi.paths, pilot.paths);
+Object.assign(openapi.components.schemas, pilot.components.schemas);
 const output = `${JSON.stringify(openapi, null, 2)}\n`;
 const target = new URL('../contracts/openapi.json', import.meta.url);
 if (process.argv.includes('--check')) {

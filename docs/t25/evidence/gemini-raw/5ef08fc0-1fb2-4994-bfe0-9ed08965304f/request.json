@@ -1,0 +1,13 @@
+{
+  "query_id": "5ef08fc0-1fb2-4994-bfe0-9ed08965304f",
+  "created_at": "2026-11-21T04:48:42.738093+00:00",
+  "input": {
+    "document_id": "hci-the-human",
+    "document_ids": null,
+    "scope": "document",
+    "question": "Theo slide The Human, tri giác thị giác gồm hai giai đoạn nào?",
+    "level": "M1",
+    "source_id": null,
+    "selected_text": null
+  }
+}

@@ -2,8 +2,9 @@ import * as pdfjs from '/vendor/pdfjs/pdf.mjs';
 import { bboxToViewportRect } from '/shared/coordinates.mjs';
 import { createQuiz } from '/quiz.mjs';
 import { findReaderSource } from '/quiz-model.mjs';
+import { createPilotClient } from '/pilot-client.mjs';
 import {
-  LEVEL_DESCRIPTIONS, PREFS_KEY, buildRecommendation, isCurrentAnswer, isLevel, levelMismatchNote, parsePrefs,
+  LEVEL_DESCRIPTIONS, PREFS_KEY, isCurrentAnswer, isLevel, levelMismatchNote, parsePrefs,
 } from '/adaptation-model.mjs';
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.mjs';
@@ -47,7 +48,7 @@ function savePrefs() {
   try { localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs)); } catch { /* Private mode: keep the choice for this session only. */ }
 }
 
-async function api(path, options = {}) {
+async function rawApi(path, options = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 180000);
   try {
@@ -57,7 +58,12 @@ async function api(path, options = {}) {
       signal: controller.signal,
     });
     const body = await response.json();
-    if (!response.ok) throw new Error(body.error?.message || `Yêu cầu không thành công (${response.status}).`);
+    if (!response.ok) {
+      const error = new Error(body.error?.message || `Yêu cầu không thành công (${response.status}).`);
+      error.code = body.error?.code;
+      error.httpStatus = response.status;
+      throw error;
+    }
     return body;
   } catch (error) {
     if (error.name === 'AbortError') throw new Error('Kết nối mất quá nhiều thời gian. Hãy thử lại.');
@@ -66,6 +72,63 @@ async function api(path, options = {}) {
   } finally {
     clearTimeout(timeout);
   }
+}
+
+const pilot = createPilotClient({ request: rawApi, onState: applySessionState });
+let progressTimer;
+
+async function api(path, options = {}) {
+  if (pilot.ready && options.method === 'POST') {
+    const payload = options.body instanceof FormData ? null : JSON.parse(options.body || '{}');
+    let kind;
+    if (path === '/questions') kind = 'question';
+    else if (path === '/quiz-attempts') kind = 'quiz';
+    else if (/^\/questions\/[^/]+\/feedback$/.test(path)) {
+      kind = 'feedback';
+      payload.query_id = decodeURIComponent(path.split('/')[2]);
+    }
+    if (kind) {
+      await pilot.progress(state.document.id, state.page);
+      return (await pilot.operation(kind, payload)).result;
+    }
+  }
+  if (pilot.ready && path.startsWith('/questions?')) {
+    await pilot.refresh();
+    const documentId = new URLSearchParams(path.split('?')[1]).get('document_id');
+    return { questions: pilot.session.queries.map((item) => item.response)
+      .filter((item) => item && (item.document_id === documentId || item.scope === 'collection')).reverse() };
+  }
+  if (pilot.ready && path.startsWith('/quiz-attempts?')) {
+    return pilot.quizHistory(new URLSearchParams(path.split('?')[1]).get('document_id'));
+  }
+  return rawApi(path, options);
+}
+
+function applySessionState({ session, adaptation }) {
+  state.prefs.locked = adaptation.keep_level;
+  state.prefs.level = adaptation.effective_level;
+  $('experiment-mode').value = adaptation.experimental_mode === 'baseline_m1' ? 'baseline_m1' : 'adaptive';
+  $('level').disabled = adaptation.experimental_mode === 'baseline_m1';
+  for (const option of $('level').options) option.disabled = adaptation.experimental_mode === 'baseline_m1' && option.value !== 'M1';
+  setLevel(adaptation.effective_level);
+  renderLock();
+  if (adaptation.pending_proposal) {
+    const proposal = adaptation.pending_proposal;
+    renderRecommendation({ kind: 'propose', to: proposal.to_level, selectedLevel: adaptation.current_level,
+      reason: `${proposal.reason}${quiz.hasQuiz() ? '' : ' PDF này chưa có quiz; đề nghị dựa trên phản hồi của bạn.'}`, proposal_id: proposal.proposal_id });
+  } else {
+    hideRecommendation();
+    if (adaptation.evaluation) $('feedback-status').textContent = adaptation.evaluation.reason;
+    if (adaptation.keep_level) $('feedback-status').textContent = `Bạn đang giữ mức ${adaptation.current_level}. Hệ thống không đề nghị thêm.`;
+  }
+  $('session-status').textContent = `Phiên ${session.session_id.slice(0, 8)} · Trang ${session.page_number}`;
+}
+
+function scheduleProgress() {
+  if (!state.ready || !pilot.ready) return;
+  clearTimeout(progressTimer);
+  progressTimer = setTimeout(() => pilot.progress(state.document.id, state.page)
+    .catch((error) => setStatus(error.message, true, () => pilot.progress(state.document.id, state.page))), 200);
 }
 
 function setStatus(message = '', isError = false, retry = null) {
@@ -154,6 +217,7 @@ async function activateSource(source, selectForQuestion = false) {
   if (state.page !== source.page_number) {
     state.page = source.page_number;
     queueRender(true);
+    scheduleProgress();
   } else {
     drawOverlays();
     scrollToSource(source);
@@ -415,9 +479,10 @@ function showAnswer(answer) {
   $('answer-text').classList.toggle('insufficient', insufficient);
   $('feedback-status').textContent = '';
   $('feedback-status').classList.remove('note');
-  $('feedback-area').hidden = answer.status !== 'answered' || state.mode === 'rag';
+  $('feedback-area').hidden = answer.status !== 'answered';
+  const feedback = pilot.session?.feedback.filter((item) => item.query_id === answer.id).at(-1);
   for (const id of ['understood', 'not-understood']) {
-    $(id).setAttribute('aria-pressed', 'false');
+    $(id).setAttribute('aria-pressed', String(Boolean(feedback && feedback.understood === (id === 'understood'))));
     $(id).disabled = state.feedbackBusy.has(answer.id);
   }
   const container = $('citations');
@@ -525,15 +590,7 @@ async function sendFeedback(understood) {
     if (!isCurrentAnswer(state.answer?.id, answerId)) return;
     $('understood').setAttribute('aria-pressed', String(understood));
     $('not-understood').setAttribute('aria-pressed', String(!understood));
-    renderRecommendation(buildRecommendation({
-      // The reference level is the one the answer was written at, not whatever the dropdown says now.
-      answerLevel: answer.level,
-      selectedLevel: $('level').value,
-      locked: state.prefs.locked,
-      feedback: { understood, suggested_level: response.suggested_level },
-      hasQuiz: quiz.hasQuiz(),
-      allowedLevels: [...$('level').options].filter((option) => !option.disabled).map((option) => option.value),
-    }));
+    applySessionState({ session: pilot.session, adaptation: pilot.adaptation });
   } catch (error) {
     if (isCurrentAnswer(state.answer?.id, answerId)) $('feedback-status').textContent = `Chưa lưu được phản hồi: ${error.message}`;
   } finally {
@@ -597,7 +654,10 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     const [health, documentResponse] = await Promise.all([api('/health'), api('/documents')]);
     state.mode = health.mode;
     state.documents = documentResponse.documents;
-    const sourceDocument = state.documents.find((d) => d.id === preferredId) || state.documents[0];
+    if (!state.documents.length) throw new Error('Chưa có tài liệu sẵn sàng.');
+    if (!pilot.ready) await pilot.init(state.documents[0].id);
+    const targetId = preferredId || pilot.session.document_id;
+    const sourceDocument = state.documents.find((d) => d.id === targetId) || state.documents[0];
     if (!sourceDocument) throw new Error('Chưa có tài liệu sẵn sàng.');
     const [metadata, history] = await Promise.all([
       api(`/documents/${encodeURIComponent(sourceDocument.id)}/sources`),
@@ -614,7 +674,7 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     state.selectedSource = null;
     state.textSelection = null;
     state.focusSource = null;
-    state.page = 1;
+    state.page = preferredId ? 1 : Math.min(pilot.session.page_number, sourceDocument.page_count);
     if (!keepAnswer) {
       state.answer = null;
       $('answer-card').hidden = true;
@@ -627,11 +687,9 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
       return option;
     }));
     $('document-count').textContent = String(state.documents.length).padStart(2, '0');
-    $('api-mode').textContent = health.mode === 'rag' ? 'RAG · M1' : 'Chế độ mô phỏng';
+    $('api-mode').textContent = health.mode === 'rag' ? 'RAG · M1/M2/M3' : 'Chế độ mô phỏng';
     $('api-mode').title = health.mode === 'rag' ? 'Gọi retrieval và Gemini thật' : 'Câu trả lời mẫu';
-    for (const option of $('level').options) option.disabled = health.mode === 'rag' && option.value !== 'M1';
-    // RAG supports M1 only: force it for display without overwriting the saved preference.
-    setLevel(health.mode === 'rag' ? 'M1' : state.prefs.level, { persist: false });
+    applySessionState({ session: pilot.session, adaptation: pilot.adaptation });
     $('query-scope').disabled = health.mode !== 'rag';
     $('upload-form').hidden = health.mode !== 'rag';
     $('suggested-questions').hidden = health.mode === 'rag';
@@ -648,12 +706,28 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
       disableRange: true, disableStream: true, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
     $('page-total').textContent = String(state.pdf.numPages);
     await queueRender();
+    await pilot.progress(sourceDocument.id, state.page);
     state.ready = true;
     $('ask-button').disabled = false;
     $('document-select').disabled = false;
     $('connection-text').textContent = health.mode === 'rag' ? 'RAG sẵn sàng' : 'Mock sẵn sàng';
     $('connection').classList.add('connected');
     updateReaderControls();
+    const latest = state.history[0];
+    if (!keepAnswer && latest) showAnswer(latest);
+    applySessionState({ session: pilot.session, adaptation: pilot.adaptation });
+    if (pilot.pending) {
+      setStatus('Đang khôi phục kết quả lượt xử lý trước…');
+      const recovered = await pilot.resume();
+      if (recovered?.kind === 'question') {
+        showAnswer(recovered.result);
+        state.history = [recovered.result, ...state.history.filter((item) => item.id !== recovered.result.id)];
+        renderHistory();
+      }
+      else if (recovered?.kind === 'quiz') await quiz.load(state.document);
+      applySessionState({ session: pilot.session, adaptation: pilot.adaptation });
+      setStatus('Đã khôi phục kết quả của lượt xử lý trước.');
+    }
   } catch (error) {
     $('connection-text').textContent = 'Chưa kết nối';
     $('connection').classList.add('error');
@@ -687,14 +761,12 @@ $('upload-form').addEventListener('submit', async (event) => {
 
 $('ask-form').addEventListener('submit', askQuestion);
 $('retry-button').addEventListener('click', () => retryAction());
-$('level').addEventListener('change', (event) => setLevel(event.target.value));
+$('level').addEventListener('change', (event) => {
+  pilot.event('level.changed', { level: event.target.value }).catch((error) => setStatus(error.message, true));
+});
 $('level-lock').addEventListener('click', () => {
-  state.prefs.locked = !state.prefs.locked;
-  state.prefs.level = $('level').value;
-  savePrefs();
-  renderLock();
-  $('feedback-status').classList.remove('note');
-  $('feedback-status').textContent = state.prefs.locked ? `Đã giữ mức ${state.prefs.level}.` : 'Đã bỏ giữ mức.';
+  pilot.event('adaptation.settings_changed', { keep_level: !pilot.adaptation.keep_level })
+    .catch((error) => setStatus(error.message, true));
 });
 $('clear-source').addEventListener('click', () => {
   clearSelectionContext();
@@ -710,28 +782,43 @@ document.addEventListener('selectionchange', () => {
   selectionDebounce = setTimeout(captureTextSelection, 180);
 });
 $('previous-page').addEventListener('click', () => {
-  if (state.page > 1) { state.page -= 1; $('pdf-stage').scrollTop = 0; queueRender(); }
+  if (state.page > 1) { state.page -= 1; $('pdf-stage').scrollTop = 0; queueRender(); scheduleProgress(); }
 });
 $('next-page').addEventListener('click', () => {
-  if (state.pdf && state.page < state.pdf.numPages) { state.page += 1; $('pdf-stage').scrollTop = 0; queueRender(); }
+  if (state.pdf && state.page < state.pdf.numPages) { state.page += 1; $('pdf-stage').scrollTop = 0; queueRender(); scheduleProgress(); }
 });
 $('zoom-in').addEventListener('click', () => { state.zoom = Math.min(2, Math.round((state.zoom + 0.25) * 100) / 100); queueRender(); });
 $('zoom-out').addEventListener('click', () => { state.zoom = Math.max(0.75, Math.round((state.zoom - 0.25) * 100) / 100); queueRender(); });
 $('fit-page').addEventListener('click', () => { state.zoom = 1; queueRender(); });
 $('understood').addEventListener('click', () => sendFeedback(true));
 $('not-understood').addEventListener('click', () => sendFeedback(false));
-$('confirm-level').addEventListener('click', () => {
+$('confirm-level').addEventListener('click', async () => {
   const recommendation = state.recommendation;
   if (recommendation?.kind !== 'propose') return;
-  setLevel(recommendation.to);
-  hideRecommendation();
-  $('feedback-status').textContent = `Đã chuyển sang ${recommendation.to} cho câu hỏi tiếp theo. Câu trả lời đang xem vẫn ở mức ${state.answer?.level ?? recommendation.answerLevel}.`;
+  try {
+    await pilot.event('adaptation.decided', { proposal_id: recommendation.proposal_id, decision: 'accept' });
+    $('feedback-status').textContent = `Đã chuyển sang ${pilot.adaptation.current_level} cho câu hỏi tiếp theo.`;
+  } catch (error) { setStatus(error.message, true); }
 });
-$('dismiss-level').addEventListener('click', () => {
-  const selected = $('level').value;
-  hideRecommendation();
-  $('feedback-status').textContent = `Đã giữ nguyên mức ${selected}.`;
+$('dismiss-level').addEventListener('click', async () => {
+  if (!state.recommendation?.proposal_id) return;
+  try {
+    await pilot.event('adaptation.decided', { proposal_id: state.recommendation.proposal_id, decision: 'reject' });
+    $('feedback-status').textContent = `Đã giữ nguyên mức ${pilot.adaptation.current_level}.`;
+  } catch (error) { setStatus(error.message, true); }
 });
+$('experiment-mode').addEventListener('change', (event) => {
+  pilot.event('adaptation.settings_changed', { mode: event.target.value }).catch((error) => setStatus(error.message, true));
+});
+$('participant-id').value = pilot.user;
+$('participant-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  pilot.changeParticipant($('participant-id').value.trim()).catch((error) => setStatus(error.message, true));
+});
+for (const format of ['csv', 'jsonl']) {
+  $(`export-${format}`).addEventListener('click', () => pilot.downloadLogs(format).catch((error) => setStatus(error.message, true)));
+}
+$('ask-form').after($('adaptation-prompt'));
 renderLock();
 setLevel(state.prefs.level, { persist: false });for (const button of document.querySelectorAll('[data-question]')) {
   button.addEventListener('click', () => {

@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-21T04:48:29.646587+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"answered\\\",\\n  \\\"answer\\\": \\\"Theo tài liệu, tri giác thị giác được chia thành hai giai đoạn chính. Giai đoạn thứ nhất là sự tiếp nhận vật lý các kích thích từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và giải thích các kích thích đó.\\\",\\n  \\\"citations\\\": [\\n    {\\n      \\\"source_id\\\": \\\"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\\\",\\n      \\\"quote\\\": \\\" Visual perception can be divided into 2 stages\\\\n Physical reception of the stimulus from the outside world\\\\n The processing and interpretation of that stimulus\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo4BCosBAWkUfRNuPqqVgQqov+DWCBQR/jKgl0hIJSAUS8+NsvJOUNi/OJq0axI/6f3toH4hnlGuS/vtjcaJwEtP1i/o647cTNKlYg1haqJWDz2tbiBYsBdiAEHQ2/RVF/Plm4lzwYKUbrriH4jJ3UEMQ+zGfAD9IrOiuN1SDZ692geSehThMFZ7q/8XDEdETA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1752,\n    \"candidatesTokenCount\": 182,\n    \"totalTokenCount\": 1934,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1752\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"nCIBa86NBZWbvr0PmdiEsQ0\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"answered\",\n  \"answer\": \"Theo tài liệu, tri giác thị giác được chia thành hai giai đoạn chính. Giai đoạn thứ nhất là sự tiếp nhận vật lý các kích thích từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và giải thích các kích thích đó.\",\n  \"citations\": [\n    {\n      \"source_id\": \"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\",\n      \"quote\": \" Visual perception can be divided into 2 stages\\n Physical reception of the stimulus from the outside world\\n The processing and interpretation of that stimulus\"\n    }\n  ]\n}",
+              "thoughtSignature": "Eo4BCosBAWkUfRNuPqqVgQqov+DWCBQR/jKgl0hIJSAUS8+NsvJOUNi/OJq0axI/6f3toH4hnlGuS/vtjcaJwEtP1i/o647cTNKlYg1haqJWDz2tbiBYsBdiAEHQ2/RVF/Plm4lzwYKUbrriH4jJ3UEMQ+zGfAD9IrOiuN1SDZ692geSehThMFZ7q/8XDEdETA=="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1752,
+      "candidatesTokenCount": 182,
+      "totalTokenCount": 1934,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1752
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "nCIBa86NBZWbvr0PmdiEsQ0"
+  },
+  "latency_ms": 1603.488
+}

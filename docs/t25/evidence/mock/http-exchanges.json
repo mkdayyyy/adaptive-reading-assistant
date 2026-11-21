@@ -1,0 +1,2756 @@
+[
+  {
+    "method": "GET",
+    "path": "/health",
+    "request": null,
+    "status": 200,
+    "response": {
+      "status": "ok",
+      "mode": "mock",
+      "database": "sqlite",
+      "schema_version": "1.0.0"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/documents",
+    "request": null,
+    "status": 200,
+    "response": {
+      "documents": [
+        {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        {
+          "id": "dsa-elementary-sorts",
+          "title": "DSA · Elementary Sorts",
+          "file_name": "dsa-elementary-sorts.pdf",
+          "page_count": 16,
+          "pdf_url": "/files/dsa-elementary-sorts.pdf",
+          "sha256": "f96fe86e31a8f67fb213834f3f10d3837e6c1ace5a1015829aaf754c0e098a2c",
+          "provenance": {
+            "kind": "licensed_source",
+            "author": "Slide môn học do nhóm cung cấp",
+            "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+            "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+          },
+          "subject": "DSA",
+          "size_bytes": 418532
+        },
+        {
+          "id": "hci-the-human",
+          "title": "HCI · The Human",
+          "file_name": "the-human.pdf",
+          "page_count": 40,
+          "pdf_url": "/files/hci-the-human.pdf",
+          "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+          "provenance": {
+            "kind": "licensed_source",
+            "author": "Slide môn học do nhóm cung cấp",
+            "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+            "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+          },
+          "subject": "HCI",
+          "size_bytes": 963750
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions",
+    "request": {
+      "event_id": "ef3cba3e-e9b5-4abb-8083-aeef4a4edf06",
+      "occurred_at": "2026-11-21T04:39:55.416204+00:00",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:retest"
+      },
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "document_id": "hci-reading-sample",
+      "current_level": "M1",
+      "experimental_mode": "adaptive"
+    },
+    "status": 201,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "event_id": "ef3cba3e-e9b5-4abb-8083-aeef4a4edf06",
+      "revision": 1,
+      "replayed": false,
+      "attempt_id": "1a1b3f81-5083-49de-875f-64a70c0ed20c",
+      "attempt_number": 1,
+      "request_id": "8745a958-b2cf-43a8-adfb-ef625a4301a1"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pilot/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/operations",
+    "request": {
+      "operation_id": "f483069d-ca0a-4f16-8a7f-70e52208ac03",
+      "kind": "question",
+      "payload": {
+        "question": "Giải thích khả năng quan sát trạng thái",
+        "level": "M3"
+      }
+    },
+    "status": 202,
+    "response": {
+      "operation_id": "f483069d-ca0a-4f16-8a7f-70e52208ac03",
+      "status": "running",
+      "kind": "question",
+      "http_status": null,
+      "result": null,
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "user_id": "t25-retest",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 1,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:55.429Z",
+        "versions": {
+          "app": "T25:retest",
+          "contract": "t18.v1",
+          "model": null,
+          "pipeline": null,
+          "prompt": null
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [],
+        "feedback": [],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 1,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pilot/operations/f483069d-ca0a-4f16-8a7f-70e52208ac03",
+    "request": null,
+    "status": 200,
+    "response": {
+      "operation_id": "f483069d-ca0a-4f16-8a7f-70e52208ac03",
+      "status": "completed",
+      "kind": "question",
+      "http_status": 201,
+      "result": {
+        "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 72.848,
+              "width": 389.252,
+              "x": 48,
+              "y": 244.589
+            },
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "hci-reading-sample",
+            "id": "s1-visibility",
+            "page_number": 1,
+            "section": "Visibility of system status",
+            "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+          }
+        ],
+        "created_at": "2026-11-21T04:39:55.594Z",
+        "document_id": "hci-reading-sample",
+        "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+        "level": "M1",
+        "mode": "mock",
+        "question": "Giải thích khả năng quan sát trạng thái",
+        "status": "answered"
+      },
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 2,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:55.613Z",
+        "user_id": "t25-retest",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:1.0.0",
+          "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+          "model": "configured:mock",
+          "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:55.581Z"
+          }
+        ],
+        "feedback": [],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 2,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/documents/hci-reading-sample/sources",
+    "request": null,
+    "status": 200,
+    "response": {
+      "schema_version": "1.0.0",
+      "document": {
+        "id": "hci-reading-sample",
+        "title": "HCI Reading Notes",
+        "file_name": "hci-reading-sample.pdf",
+        "page_count": 2,
+        "pdf_url": "/files/hci-reading-sample.pdf",
+        "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+        "provenance": {
+          "kind": "self_authored",
+          "author": "Nhom 4",
+          "license": "CC0-1.0",
+          "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+        }
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        {
+          "page_number": 2,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1-visibility",
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "bbox": {
+            "x": 48,
+            "y": 244.589,
+            "width": 389.252,
+            "height": 72.848
+          },
+          "coordinate_system": "pdf_points_top_left",
+          "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response.",
+          "section": "Visibility of system status"
+        },
+        {
+          "id": "s2-control",
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "bbox": {
+            "x": 48,
+            "y": 446.589,
+            "width": 395.669,
+            "height": 72.848
+          },
+          "coordinate_system": "pdf_points_top_left",
+          "text": "Learners need a clear way to undo actions and leave an unwanted state. Provide controls to cancel a request, clear a selection, and return to a source. Ask for consent before changing the explanation level or replacing an answer. Keep the previous explanation available so the learner can compare versions.",
+          "section": "User control and freedom"
+        },
+        {
+          "id": "s3-feedback",
+          "document_id": "hci-reading-sample",
+          "page_number": 2,
+          "bbox": {
+            "x": 48,
+            "y": 244.589,
+            "width": 367.552,
+            "height": 72.848
+          },
+          "coordinate_system": "pdf_points_top_left",
+          "text": "Feedback should connect an action with a clear, useful result. After a learner asks a question, show an answer with a page reference. Highlight the supporting passage so the learner can check the evidence. If the source is insufficient, state that limitation and ask for more context.",
+          "section": "Meaningful feedback"
+        },
+        {
+          "id": "s4-adaptation",
+          "document_id": "hci-reading-sample",
+          "page_number": 2,
+          "bbox": {
+            "x": 48,
+            "y": 446.589,
+            "width": 382.237,
+            "height": 72.848
+          },
+          "coordinate_system": "pdf_points_top_left",
+          "text": "Adaptive help offers different levels of detail for the same learning goal. Start with a short explanation and offer examples or step-by-step guidance. Use learner feedback and quiz results to suggest a different level of help. Change the level only after the learner accepts the suggestion.",
+          "section": "Adaptive help"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pilot/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/operations",
+    "request": {
+      "operation_id": "f483069d-ca0a-4f16-8a7f-70e52208ac03",
+      "kind": "question",
+      "payload": {
+        "question": "Giải thích khả năng quan sát trạng thái",
+        "level": "M3"
+      }
+    },
+    "status": 200,
+    "response": {
+      "operation_id": "f483069d-ca0a-4f16-8a7f-70e52208ac03",
+      "status": "completed",
+      "kind": "question",
+      "http_status": 201,
+      "result": {
+        "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 72.848,
+              "width": 389.252,
+              "x": 48,
+              "y": 244.589
+            },
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "hci-reading-sample",
+            "id": "s1-visibility",
+            "page_number": 1,
+            "section": "Visibility of system status",
+            "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+          }
+        ],
+        "created_at": "2026-11-21T04:39:55.594Z",
+        "document_id": "hci-reading-sample",
+        "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+        "level": "M1",
+        "mode": "mock",
+        "question": "Giải thích khả năng quan sát trạng thái",
+        "status": "answered"
+      },
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "user_id": "t25-retest",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 2,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:55.613Z",
+        "versions": {
+          "app": "T25:1.0.0",
+          "contract": "t18.v1",
+          "model": "configured:mock",
+          "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+          "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "occurred_at": "2026-11-21T04:39:55.581Z",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          }
+        ],
+        "feedback": [],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 2,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pilot/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/operations",
+    "request": {
+      "operation_id": "3c062cd1-bf1c-4173-8209-b2182061f280",
+      "kind": "feedback",
+      "payload": {
+        "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+        "understood": false
+      }
+    },
+    "status": 202,
+    "response": {
+      "operation_id": "3c062cd1-bf1c-4173-8209-b2182061f280",
+      "status": "running",
+      "kind": "feedback",
+      "http_status": null,
+      "result": null,
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "user_id": "t25-retest",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 2,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:55.613Z",
+        "versions": {
+          "app": "T25:1.0.0",
+          "contract": "t18.v1",
+          "model": "configured:mock",
+          "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+          "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "occurred_at": "2026-11-21T04:39:55.581Z",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          }
+        ],
+        "feedback": [],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 2,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pilot/operations/3c062cd1-bf1c-4173-8209-b2182061f280",
+    "request": null,
+    "status": 200,
+    "response": {
+      "operation_id": "3c062cd1-bf1c-4173-8209-b2182061f280",
+      "status": "completed",
+      "kind": "feedback",
+      "http_status": 200,
+      "result": {
+        "current_level": "M1",
+        "question_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+        "requires_confirmation": true,
+        "suggested_level": "M2",
+        "understood": false
+      },
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 4,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:56.177Z",
+        "user_id": "t25-retest",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:1.0.0",
+          "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+          "model": "configured:mock",
+          "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:55.581Z"
+          }
+        ],
+        "feedback": [
+          {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+            "understood": false,
+            "suggested_level": "M2",
+            "created_at": "2026-11-21T04:39:56.165Z",
+            "answer_level": "M1",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.137Z"
+          }
+        ],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 4,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": {
+          "proposal_id": "2140210a-1acb-4aa1-ae67-81800896fa85",
+          "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+          "event_id": "364d759e-b594-538d-b701-add297d28346",
+          "from_level": "M1",
+          "to_level": "M2",
+          "status": "pending",
+          "context_version": 4,
+          "reason": "Bạn báo chưa hiểu câu trả lời. Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+          "created_at": "2026-11-21T04:39:56.177Z",
+          "decided_at": null,
+          "evidence": {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "quiz_attempt_id": null
+          },
+          "policy": {
+            "quiz_decrease_at_least": 80.0,
+            "quiz_increase_below": 60.0,
+            "version": "t22.rules.v1"
+          }
+        },
+        "evaluation": {
+          "evidence": {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "quiz_attempt_id": null
+          },
+          "from_level": "M1",
+          "outcome": "proposed",
+          "policy": {
+            "quiz_decrease_at_least": 80.0,
+            "quiz_increase_below": 60.0,
+            "version": "t22.rules.v1"
+          },
+          "proposal_id": "2140210a-1acb-4aa1-ae67-81800896fa85",
+          "reason": "Bạn báo chưa hiểu câu trả lời. Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+          "reason_code": "increase",
+          "to_level": "M2"
+        },
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 4,
+      "current_level": "M1",
+      "effective_level": "M1",
+      "experimental_mode": "adaptive",
+      "keep_level": false,
+      "pending_proposal": {
+        "proposal_id": "2140210a-1acb-4aa1-ae67-81800896fa85",
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "364d759e-b594-538d-b701-add297d28346",
+        "from_level": "M1",
+        "to_level": "M2",
+        "status": "pending",
+        "context_version": 4,
+        "reason": "Bạn báo chưa hiểu câu trả lời. Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+        "created_at": "2026-11-21T04:39:56.177Z",
+        "decided_at": null,
+        "evidence": {
+          "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+          "quiz_attempt_id": null
+        },
+        "policy": {
+          "quiz_decrease_at_least": 80.0,
+          "quiz_increase_below": 60.0,
+          "version": "t22.rules.v1"
+        }
+      },
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": {
+      "expected_revision": 4,
+      "event": {
+        "event_id": "30553e3a-a5c7-442c-9884-5c8ae33614a9",
+        "occurred_at": "2026-11-21T04:39:56.673418+00:00",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest"
+        },
+        "event_type": "adaptation.decided",
+        "payload": {
+          "proposal_id": "2140210a-1acb-4aa1-ae67-81800896fa85",
+          "decision": "accept"
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "receipt": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "30553e3a-a5c7-442c-9884-5c8ae33614a9",
+        "revision": 5,
+        "replayed": false,
+        "attempt_id": "b61cf4af-ab63-4c1a-81c1-d76df9887779",
+        "attempt_number": 1,
+        "request_id": "8c457f27-3c9e-432f-899f-0ed4ff4aa485"
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 5,
+        "current_level": "M2",
+        "effective_level": "M2",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 5,
+      "current_level": "M2",
+      "effective_level": "M2",
+      "experimental_mode": "adaptive",
+      "keep_level": false,
+      "pending_proposal": null,
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 5,
+      "current_level": "M2",
+      "effective_level": "M2",
+      "experimental_mode": "adaptive",
+      "keep_level": false,
+      "pending_proposal": null,
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": {
+      "expected_revision": 5,
+      "event": {
+        "event_id": "3e9f4661-7b9d-4b18-91fa-ba8c81fd8436",
+        "occurred_at": "2026-11-21T04:39:56.692643+00:00",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest"
+        },
+        "event_type": "adaptation.settings_changed",
+        "payload": {
+          "mode": "baseline_m1"
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "receipt": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "3e9f4661-7b9d-4b18-91fa-ba8c81fd8436",
+        "revision": 6,
+        "replayed": false,
+        "attempt_id": "705ddd73-8f6d-4094-b6b8-543410caeebf",
+        "attempt_number": 1,
+        "request_id": "83b80f3d-62d8-4ea0-ab10-593e39017599"
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 6,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "baseline_m1",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pilot/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/operations",
+    "request": {
+      "operation_id": "a715d236-3dac-423d-99d8-0e5d1c74ad9e",
+      "kind": "question",
+      "payload": {
+        "question": "Giải thích khả năng quan sát trạng thái",
+        "level": "M3"
+      }
+    },
+    "status": 202,
+    "response": {
+      "operation_id": "a715d236-3dac-423d-99d8-0e5d1c74ad9e",
+      "status": "running",
+      "kind": "question",
+      "http_status": null,
+      "result": null,
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "user_id": "t25-retest",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "baseline_m1",
+        "revision": 6,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:56.694Z",
+        "versions": {
+          "app": "T25:retest",
+          "contract": "t18.v1",
+          "model": null,
+          "pipeline": null,
+          "prompt": null
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "occurred_at": "2026-11-21T04:39:55.581Z",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          }
+        ],
+        "feedback": [
+          {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+            "understood": false,
+            "suggested_level": "M2",
+            "created_at": "2026-11-21T04:39:56.165Z",
+            "answer_level": "M1",
+            "experimental_mode": "adaptive",
+            "occurred_at": "2026-11-21T04:39:56.137Z",
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          }
+        ],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 6,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "baseline_m1",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pilot/operations/a715d236-3dac-423d-99d8-0e5d1c74ad9e",
+    "request": null,
+    "status": 200,
+    "response": {
+      "operation_id": "a715d236-3dac-423d-99d8-0e5d1c74ad9e",
+      "status": "completed",
+      "kind": "question",
+      "http_status": 201,
+      "result": {
+        "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 72.848,
+              "width": 389.252,
+              "x": 48,
+              "y": 244.589
+            },
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "hci-reading-sample",
+            "id": "s1-visibility",
+            "page_number": 1,
+            "section": "Visibility of system status",
+            "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+          }
+        ],
+        "created_at": "2026-11-21T04:39:56.715Z",
+        "document_id": "hci-reading-sample",
+        "id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+        "level": "M1",
+        "mode": "mock",
+        "question": "Giải thích khả năng quan sát trạng thái",
+        "status": "answered"
+      },
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "document_id": "hci-reading-sample",
+        "page_number": 1,
+        "current_level": "M1",
+        "experimental_mode": "baseline_m1",
+        "revision": 7,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:56.734Z",
+        "user_id": "t25-retest",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:1.0.0",
+          "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+          "model": "configured:mock",
+          "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+        },
+        "document": {
+          "id": "hci-reading-sample",
+          "title": "HCI Reading Notes",
+          "file_name": "hci-reading-sample.pdf",
+          "page_count": 2,
+          "pdf_url": "/files/hci-reading-sample.pdf",
+          "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "provenance": {
+            "kind": "self_authored",
+            "author": "Nhom 4",
+            "license": "CC0-1.0",
+            "description": "Original English HCI reading notes authored for this project fixture. The two-page PDF is generated deterministically by scripts/build-fixture.mjs; it is not an excerpt from a published textbook or the one-page group proposal."
+          }
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-reading-sample",
+          "page_number": 1,
+          "width": 612.0,
+          "height": 792.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:55.581Z"
+          },
+          {
+            "query_id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "46b9b360-35bf-5f5d-a269-45e09c98a1b6",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:56.715Z",
+              "document_id": "hci-reading-sample",
+              "id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:56.734Z",
+            "experimental_mode": "baseline_m1",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.707Z"
+          }
+        ],
+        "feedback": [
+          {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+            "understood": false,
+            "suggested_level": "M2",
+            "created_at": "2026-11-21T04:39:56.165Z",
+            "answer_level": "M1",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.137Z"
+          }
+        ],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 7,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "baseline_m1",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 7,
+      "current_level": "M1",
+      "effective_level": "M1",
+      "experimental_mode": "baseline_m1",
+      "keep_level": false,
+      "pending_proposal": null,
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": {
+      "expected_revision": 7,
+      "event": {
+        "event_id": "cd698ce6-75e7-43d2-8c7d-1987ed9695d6",
+        "occurred_at": "2026-11-21T04:39:57.243825+00:00",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest"
+        },
+        "event_type": "adaptation.settings_changed",
+        "payload": {
+          "mode": "adaptive"
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "receipt": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "cd698ce6-75e7-43d2-8c7d-1987ed9695d6",
+        "revision": 8,
+        "replayed": false,
+        "attempt_id": "2447f96a-0478-414c-8de4-e5917d08fca4",
+        "attempt_number": 1,
+        "request_id": "9fac313e-c246-4ff4-96bc-b99b895fe575"
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 8,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 8,
+      "current_level": "M1",
+      "effective_level": "M1",
+      "experimental_mode": "adaptive",
+      "keep_level": false,
+      "pending_proposal": null,
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/events",
+    "request": {
+      "expected_revision": 8,
+      "event": {
+        "event_id": "eaaab26e-5ee2-4f84-aa46-f4e847974596",
+        "occurred_at": "2026-11-21T04:39:57.270288+00:00",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest"
+        },
+        "event_type": "reading.progress",
+        "payload": {
+          "document_id": "hci-the-human",
+          "page_number": 26
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "event_id": "eaaab26e-5ee2-4f84-aa46-f4e847974596",
+      "revision": 9,
+      "replayed": false,
+      "attempt_id": "81c9b67e-55f4-4faa-85f7-7093db822a73",
+      "attempt_number": 1,
+      "request_id": "1abe83b3-343d-4b48-bc2c-ba8502cdb60e"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/quizzes?document_id=hci-the-human&topic_id=hci.recall-recognition",
+    "request": null,
+    "status": 200,
+    "response": {
+      "document_id": "hci-the-human",
+      "topic_id": "hci.recall-recognition",
+      "source_id": null,
+      "questions": [
+        {
+          "id": "QUIZ-HCI-06",
+          "document_id": "hci-the-human",
+          "subject": "HCI",
+          "topic_id": "hci.recall-recognition",
+          "source": {
+            "document_id": "hci-the-human",
+            "source_id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5",
+            "page_number": 26,
+            "original_page_number": 26,
+            "section": "Memory / LTM: 3 main activities",
+            "bank_source_id": "hci-p26-text",
+            "evidence_quote": "Less complex than Recall"
+          },
+          "difficulty": "easy",
+          "type": "single_choice",
+          "stem": "Một ứng dụng hiển thị danh sách lựa chọn để người dùng nhận ra mục đã từng gặp. Theo slide, đây gần với kiểu truy hồi nào và độ phức tạp tương đối ra sao?",
+          "options": [
+            {
+              "id": "A",
+              "text": "Recognition; ít phức tạp hơn recall."
+            },
+            {
+              "id": "B",
+              "text": "Recall; ít phức tạp hơn recognition."
+            },
+            {
+              "id": "C",
+              "text": "Recognition; phức tạp hơn recall."
+            },
+            {
+              "id": "D",
+              "text": "Rehearsal; không liên quan đến truy hồi."
+            }
+          ],
+          "tags": [
+            "memory",
+            "retrieval"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pilot/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/operations",
+    "request": {
+      "operation_id": "9a222a95-e55a-4dee-a03e-bfa1ad29acd3",
+      "kind": "quiz",
+      "payload": {
+        "document_id": "hci-the-human",
+        "topic_id": "hci.recall-recognition",
+        "answers": [
+          {
+            "question_id": "QUIZ-HCI-06",
+            "selected_option": "B"
+          }
+        ]
+      }
+    },
+    "status": 202,
+    "response": {
+      "operation_id": "9a222a95-e55a-4dee-a03e-bfa1ad29acd3",
+      "status": "running",
+      "kind": "quiz",
+      "http_status": null,
+      "result": null,
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "user_id": "t25-retest",
+        "document_id": "hci-the-human",
+        "page_number": 26,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 9,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:57.273Z",
+        "versions": {
+          "app": "T25:retest",
+          "contract": "t18.v1",
+          "model": null,
+          "pipeline": null,
+          "prompt": null
+        },
+        "document": {
+          "id": "hci-the-human",
+          "title": "HCI · The Human",
+          "file_name": "the-human.pdf",
+          "page_count": 40,
+          "pdf_url": "/files/hci-the-human.pdf",
+          "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+          "provenance": {
+            "kind": "licensed_source",
+            "author": "Slide môn học do nhóm cung cấp",
+            "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+            "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+          },
+          "subject": "HCI",
+          "size_bytes": 963750
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-the-human",
+          "page_number": 26,
+          "width": 792.0,
+          "height": 612.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "occurred_at": "2026-11-21T04:39:55.581Z",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          },
+          {
+            "query_id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "46b9b360-35bf-5f5d-a269-45e09c98a1b6",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:56.734Z",
+            "experimental_mode": "baseline_m1",
+            "occurred_at": "2026-11-21T04:39:56.707Z",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:56.715Z",
+              "document_id": "hci-reading-sample",
+              "id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          }
+        ],
+        "feedback": [
+          {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+            "understood": false,
+            "suggested_level": "M2",
+            "created_at": "2026-11-21T04:39:56.165Z",
+            "answer_level": "M1",
+            "experimental_mode": "adaptive",
+            "occurred_at": "2026-11-21T04:39:56.137Z",
+            "versions": {
+              "app": "T25:1.0.0",
+              "contract": "t18.v1",
+              "model": "configured:mock",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            }
+          }
+        ],
+        "quizzes": []
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 9,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pilot/operations/9a222a95-e55a-4dee-a03e-bfa1ad29acd3",
+    "request": null,
+    "status": 200,
+    "response": {
+      "operation_id": "9a222a95-e55a-4dee-a03e-bfa1ad29acd3",
+      "status": "completed",
+      "kind": "quiz",
+      "http_status": 201,
+      "result": {
+        "answers": [
+          {
+            "correct_option": "A",
+            "explanation": "Recognition là nhận ra thông tin đã thấy trước đây; slide cho biết loại này ít phức tạp hơn recall.",
+            "is_correct": false,
+            "question_id": "QUIZ-HCI-06",
+            "selected_option": "B",
+            "source": {
+              "bank_source_id": "hci-p26-text",
+              "document_id": "hci-the-human",
+              "evidence_quote": "Less complex than Recall",
+              "original_page_number": 26,
+              "page_number": 26,
+              "section": "Memory / LTM: 3 main activities",
+              "source_id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+            }
+          }
+        ],
+        "created_at": "2026-11-21T04:39:57.311Z",
+        "document_id": "hci-the-human",
+        "id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+        "score": {
+          "correct": 0,
+          "percentage": 0.0,
+          "total": 1
+        },
+        "source_id": null,
+        "topic_id": "hci.recall-recognition"
+      },
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "document_id": "hci-the-human",
+        "page_number": 26,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 11,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:57.345Z",
+        "user_id": "t25-retest",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:1.0.0",
+          "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+          "model": "configured:mock",
+          "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+        },
+        "document": {
+          "id": "hci-the-human",
+          "title": "HCI · The Human",
+          "file_name": "the-human.pdf",
+          "page_count": 40,
+          "pdf_url": "/files/hci-the-human.pdf",
+          "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+          "provenance": {
+            "kind": "licensed_source",
+            "author": "Slide môn học do nhóm cung cấp",
+            "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+            "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+          },
+          "subject": "HCI",
+          "size_bytes": 963750
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-the-human",
+          "page_number": 26,
+          "width": 792.0,
+          "height": 612.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:55.581Z"
+          },
+          {
+            "query_id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "46b9b360-35bf-5f5d-a269-45e09c98a1b6",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:56.715Z",
+              "document_id": "hci-reading-sample",
+              "id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:56.734Z",
+            "experimental_mode": "baseline_m1",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.707Z"
+          }
+        ],
+        "feedback": [
+          {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+            "understood": false,
+            "suggested_level": "M2",
+            "created_at": "2026-11-21T04:39:56.165Z",
+            "answer_level": "M1",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.137Z"
+          }
+        ],
+        "quizzes": [
+          {
+            "attempt_id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "81993ec4-2e35-554c-b1b1-2c07b89438ed",
+            "result": {
+              "answers": [
+                {
+                  "correct_option": "A",
+                  "explanation": "Recognition là nhận ra thông tin đã thấy trước đây; slide cho biết loại này ít phức tạp hơn recall.",
+                  "is_correct": false,
+                  "question_id": "QUIZ-HCI-06",
+                  "selected_option": "B",
+                  "source": {
+                    "bank_source_id": "hci-p26-text",
+                    "document_id": "hci-the-human",
+                    "evidence_quote": "Less complex than Recall",
+                    "original_page_number": 26,
+                    "page_number": 26,
+                    "section": "Memory / LTM: 3 main activities",
+                    "source_id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+                  }
+                }
+              ],
+              "created_at": "2026-11-21T04:39:57.311Z",
+              "document_id": "hci-the-human",
+              "id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+              "score": {
+                "correct": 0,
+                "percentage": 0.0,
+                "total": 1
+              },
+              "source_id": null,
+              "topic_id": "hci.recall-recognition"
+            },
+            "created_at": "2026-11-21T04:39:57.331Z",
+            "experimental_mode": "adaptive",
+            "current_level": "M1",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:57.292Z"
+          }
+        ]
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 11,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": {
+          "proposal_id": "49e85f6d-cfef-4070-9729-a0d8228183ee",
+          "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+          "event_id": "89a071c3-3253-55df-bcd2-6c143dad1b2a",
+          "from_level": "M1",
+          "to_level": "M2",
+          "status": "pending",
+          "context_version": 11,
+          "reason": "Quiz đạt 0% (0/1). Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+          "created_at": "2026-11-21T04:39:57.345Z",
+          "decided_at": null,
+          "evidence": {
+            "feedback_id": null,
+            "quiz_attempt_id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7"
+          },
+          "policy": {
+            "quiz_decrease_at_least": 80.0,
+            "quiz_increase_below": 60.0,
+            "version": "t22.rules.v1"
+          }
+        },
+        "evaluation": {
+          "evidence": {
+            "feedback_id": null,
+            "quiz_attempt_id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7"
+          },
+          "from_level": "M1",
+          "outcome": "proposed",
+          "policy": {
+            "quiz_decrease_at_least": 80.0,
+            "quiz_increase_below": 60.0,
+            "version": "t22.rules.v1"
+          },
+          "proposal_id": "49e85f6d-cfef-4070-9729-a0d8228183ee",
+          "reason": "Quiz đạt 0% (0/1). Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+          "reason_code": "increase",
+          "to_level": "M2"
+        },
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 11,
+      "current_level": "M1",
+      "effective_level": "M1",
+      "experimental_mode": "adaptive",
+      "keep_level": false,
+      "pending_proposal": {
+        "proposal_id": "49e85f6d-cfef-4070-9729-a0d8228183ee",
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "89a071c3-3253-55df-bcd2-6c143dad1b2a",
+        "from_level": "M1",
+        "to_level": "M2",
+        "status": "pending",
+        "context_version": 11,
+        "reason": "Quiz đạt 0% (0/1). Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+        "created_at": "2026-11-21T04:39:57.345Z",
+        "decided_at": null,
+        "evidence": {
+          "feedback_id": null,
+          "quiz_attempt_id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7"
+        },
+        "policy": {
+          "quiz_decrease_at_least": 80.0,
+          "quiz_increase_below": 60.0,
+          "version": "t22.rules.v1"
+        }
+      },
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": {
+      "expected_revision": 11,
+      "event": {
+        "event_id": "b5f35c29-11ef-41ed-b1ef-3f28f37e75c6",
+        "occurred_at": "2026-11-21T04:39:57.842034+00:00",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest"
+        },
+        "event_type": "adaptation.decided",
+        "payload": {
+          "proposal_id": "49e85f6d-cfef-4070-9729-a0d8228183ee",
+          "decision": "reject"
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "receipt": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "b5f35c29-11ef-41ed-b1ef-3f28f37e75c6",
+        "revision": 12,
+        "replayed": false,
+        "attempt_id": "cdef519a-b634-460c-b4a8-627528133ca9",
+        "attempt_number": 1,
+        "request_id": "ff3913df-9067-4d1d-9a37-2c0edeb74302"
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 12,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": false,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 12,
+      "current_level": "M1",
+      "effective_level": "M1",
+      "experimental_mode": "adaptive",
+      "keep_level": false,
+      "pending_proposal": null,
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": {
+      "expected_revision": 12,
+      "event": {
+        "event_id": "8827ee8c-7903-41ea-ac28-49040c6fac63",
+        "occurred_at": "2026-11-21T04:39:57.861180+00:00",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest"
+        },
+        "event_type": "adaptation.settings_changed",
+        "payload": {
+          "keep_level": true
+        }
+      }
+    },
+    "status": 200,
+    "response": {
+      "receipt": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "8827ee8c-7903-41ea-ac28-49040c6fac63",
+        "revision": 13,
+        "replayed": false,
+        "attempt_id": "40cf3617-7abe-4e5f-92f0-f827f72cdab7",
+        "attempt_number": 1,
+        "request_id": "26f717e1-8707-4469-8925-6c27def1e520"
+      },
+      "adaptation": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "revision": 13,
+        "current_level": "M1",
+        "effective_level": "M1",
+        "experimental_mode": "adaptive",
+        "keep_level": true,
+        "pending_proposal": null,
+        "evaluation": null,
+        "policy": {
+          "version": "t22.rules.v1",
+          "quiz_increase_below": 60.0,
+          "quiz_decrease_at_least": 80.0
+        }
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "document_id": "hci-the-human",
+      "page_number": 26,
+      "current_level": "M1",
+      "experimental_mode": "adaptive",
+      "revision": 13,
+      "created_at": "2026-11-21T04:39:55.429Z",
+      "updated_at": "2026-11-21T04:39:57.864Z",
+      "user_id": "t25-retest",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:retest",
+        "pipeline": null,
+        "model": null,
+        "prompt": null
+      },
+      "document": {
+        "id": "hci-the-human",
+        "title": "HCI · The Human",
+        "file_name": "the-human.pdf",
+        "page_count": 40,
+        "pdf_url": "/files/hci-the-human.pdf",
+        "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+        "provenance": {
+          "kind": "licensed_source",
+          "author": "Slide môn học do nhóm cung cấp",
+          "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+          "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+        },
+        "subject": "HCI",
+        "size_bytes": 963750
+      },
+      "document_status": "ready",
+      "page": {
+        "document_id": "hci-the-human",
+        "page_number": 26,
+        "width": 792.0,
+        "height": 612.0,
+        "rotation": 0
+      },
+      "queries": [
+        {
+          "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+          "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+          "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+          "status": "answered",
+          "requested_level": "M1",
+          "answer_level": "M1",
+          "request": {
+            "document_id": "hci-reading-sample",
+            "level": "M1",
+            "question": "Giải thích khả năng quan sát trạng thái"
+          },
+          "response": {
+            "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+            "citations": [
+              {
+                "bbox": {
+                  "height": 72.848,
+                  "width": 389.252,
+                  "x": 48,
+                  "y": 244.589
+                },
+                "coordinate_system": "pdf_points_top_left",
+                "document_id": "hci-reading-sample",
+                "id": "s1-visibility",
+                "page_number": 1,
+                "section": "Visibility of system status",
+                "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+              }
+            ],
+            "created_at": "2026-11-21T04:39:55.594Z",
+            "document_id": "hci-reading-sample",
+            "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "level": "M1",
+            "mode": "mock",
+            "question": "Giải thích khả năng quan sát trạng thái",
+            "status": "answered"
+          },
+          "error": null,
+          "http_status": 201,
+          "created_at": "2026-11-21T04:39:55.613Z",
+          "experimental_mode": "adaptive",
+          "versions": {
+            "contract": "t18.v1",
+            "app": "T25:1.0.0",
+            "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+            "model": "configured:mock",
+            "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+          },
+          "occurred_at": "2026-11-21T04:39:55.581Z"
+        },
+        {
+          "query_id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+          "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+          "event_id": "46b9b360-35bf-5f5d-a269-45e09c98a1b6",
+          "status": "answered",
+          "requested_level": "M1",
+          "answer_level": "M1",
+          "request": {
+            "document_id": "hci-reading-sample",
+            "level": "M1",
+            "question": "Giải thích khả năng quan sát trạng thái"
+          },
+          "response": {
+            "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+            "citations": [
+              {
+                "bbox": {
+                  "height": 72.848,
+                  "width": 389.252,
+                  "x": 48,
+                  "y": 244.589
+                },
+                "coordinate_system": "pdf_points_top_left",
+                "document_id": "hci-reading-sample",
+                "id": "s1-visibility",
+                "page_number": 1,
+                "section": "Visibility of system status",
+                "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+              }
+            ],
+            "created_at": "2026-11-21T04:39:56.715Z",
+            "document_id": "hci-reading-sample",
+            "id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+            "level": "M1",
+            "mode": "mock",
+            "question": "Giải thích khả năng quan sát trạng thái",
+            "status": "answered"
+          },
+          "error": null,
+          "http_status": 201,
+          "created_at": "2026-11-21T04:39:56.734Z",
+          "experimental_mode": "baseline_m1",
+          "versions": {
+            "contract": "t18.v1",
+            "app": "T25:1.0.0",
+            "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+            "model": "configured:mock",
+            "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+          },
+          "occurred_at": "2026-11-21T04:39:56.707Z"
+        }
+      ],
+      "feedback": [
+        {
+          "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+          "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+          "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+          "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+          "understood": false,
+          "suggested_level": "M2",
+          "created_at": "2026-11-21T04:39:56.165Z",
+          "answer_level": "M1",
+          "experimental_mode": "adaptive",
+          "versions": {
+            "contract": "t18.v1",
+            "app": "T25:1.0.0",
+            "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+            "model": "configured:mock",
+            "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+          },
+          "occurred_at": "2026-11-21T04:39:56.137Z"
+        }
+      ],
+      "quizzes": [
+        {
+          "attempt_id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+          "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+          "event_id": "81993ec4-2e35-554c-b1b1-2c07b89438ed",
+          "result": {
+            "answers": [
+              {
+                "correct_option": "A",
+                "explanation": "Recognition là nhận ra thông tin đã thấy trước đây; slide cho biết loại này ít phức tạp hơn recall.",
+                "is_correct": false,
+                "question_id": "QUIZ-HCI-06",
+                "selected_option": "B",
+                "source": {
+                  "bank_source_id": "hci-p26-text",
+                  "document_id": "hci-the-human",
+                  "evidence_quote": "Less complex than Recall",
+                  "original_page_number": 26,
+                  "page_number": 26,
+                  "section": "Memory / LTM: 3 main activities",
+                  "source_id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+                }
+              }
+            ],
+            "created_at": "2026-11-21T04:39:57.311Z",
+            "document_id": "hci-the-human",
+            "id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+            "score": {
+              "correct": 0,
+              "percentage": 0.0,
+              "total": 1
+            },
+            "source_id": null,
+            "topic_id": "hci.recall-recognition"
+          },
+          "created_at": "2026-11-21T04:39:57.331Z",
+          "experimental_mode": "adaptive",
+          "current_level": "M1",
+          "versions": {
+            "contract": "t18.v1",
+            "app": "T25:1.0.0",
+            "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+            "model": "configured:mock",
+            "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+          },
+          "occurred_at": "2026-11-21T04:39:57.292Z"
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/restore",
+    "request": {
+      "event_id": "3a5fec78-57cf-4f7f-8ce5-aba3cbbbc365",
+      "occurred_at": "2026-11-21T04:39:58.918975+00:00",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T25:retest"
+      }
+    },
+    "status": 200,
+    "response": {
+      "receipt": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "event_id": "3a5fec78-57cf-4f7f-8ce5-aba3cbbbc365",
+        "revision": 13,
+        "replayed": false,
+        "attempt_id": "52ae1fa7-1937-4295-b121-decdd3857a52",
+        "attempt_number": 1,
+        "request_id": "73b7b738-cf9c-41af-a1a8-7e354d6650fc"
+      },
+      "session": {
+        "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+        "document_id": "hci-the-human",
+        "page_number": 26,
+        "current_level": "M1",
+        "experimental_mode": "adaptive",
+        "revision": 13,
+        "created_at": "2026-11-21T04:39:55.429Z",
+        "updated_at": "2026-11-21T04:39:57.864Z",
+        "user_id": "t25-retest",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T25:retest",
+          "pipeline": null,
+          "model": null,
+          "prompt": null
+        },
+        "document": {
+          "id": "hci-the-human",
+          "title": "HCI · The Human",
+          "file_name": "the-human.pdf",
+          "page_count": 40,
+          "pdf_url": "/files/hci-the-human.pdf",
+          "sha256": "0fb7bbb6220ca051581774e8ae53365fbbef6a4494f5ee32290a13d3cf09a727",
+          "provenance": {
+            "kind": "licensed_source",
+            "author": "Slide môn học do nhóm cung cấp",
+            "license": "Chưa xác định; chỉ dùng học tập nội bộ",
+            "description": "PDF học phần nạp sẵn cho bài tập lớn; không phải tài liệu do nhóm tự soạn."
+          },
+          "subject": "HCI",
+          "size_bytes": 963750
+        },
+        "document_status": "ready",
+        "page": {
+          "document_id": "hci-the-human",
+          "page_number": 26,
+          "width": 792.0,
+          "height": 612.0,
+          "rotation": 0
+        },
+        "queries": [
+          {
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "d431c582-a1ee-5582-80f1-9d56fe8f3f73",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:55.594Z",
+              "document_id": "hci-reading-sample",
+              "id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:55.613Z",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:55.581Z"
+          },
+          {
+            "query_id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "46b9b360-35bf-5f5d-a269-45e09c98a1b6",
+            "status": "answered",
+            "requested_level": "M1",
+            "answer_level": "M1",
+            "request": {
+              "document_id": "hci-reading-sample",
+              "level": "M1",
+              "question": "Giải thích khả năng quan sát trạng thái"
+            },
+            "response": {
+              "answer": "Hệ thống cần cho người học biết điều gì đang diễn ra. Khi tải tài liệu, hãy hiển thị tiến độ; khi hoàn tất, hãy báo kết quả hoặc bước tiếp theo.",
+              "citations": [
+                {
+                  "bbox": {
+                    "height": 72.848,
+                    "width": 389.252,
+                    "x": 48,
+                    "y": 244.589
+                  },
+                  "coordinate_system": "pdf_points_top_left",
+                  "document_id": "hci-reading-sample",
+                  "id": "s1-visibility",
+                  "page_number": 1,
+                  "section": "Visibility of system status",
+                  "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response."
+                }
+              ],
+              "created_at": "2026-11-21T04:39:56.715Z",
+              "document_id": "hci-reading-sample",
+              "id": "ef8e3f64-f0f0-405c-83a8-7380ca742784",
+              "level": "M1",
+              "mode": "mock",
+              "question": "Giải thích khả năng quan sát trạng thái",
+              "status": "answered"
+            },
+            "error": null,
+            "http_status": 201,
+            "created_at": "2026-11-21T04:39:56.734Z",
+            "experimental_mode": "baseline_m1",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.707Z"
+          }
+        ],
+        "feedback": [
+          {
+            "feedback_id": "a886399e-658c-5dbe-95af-40d02c8b0fd7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "query_id": "626e5ff1-b50a-4ce6-9cc5-f427fbe0e2b0",
+            "event_id": "5b048cc8-ec2f-5af0-bb85-48d4437e7802",
+            "understood": false,
+            "suggested_level": "M2",
+            "created_at": "2026-11-21T04:39:56.165Z",
+            "answer_level": "M1",
+            "experimental_mode": "adaptive",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:56.137Z"
+          }
+        ],
+        "quizzes": [
+          {
+            "attempt_id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+            "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+            "event_id": "81993ec4-2e35-554c-b1b1-2c07b89438ed",
+            "result": {
+              "answers": [
+                {
+                  "correct_option": "A",
+                  "explanation": "Recognition là nhận ra thông tin đã thấy trước đây; slide cho biết loại này ít phức tạp hơn recall.",
+                  "is_correct": false,
+                  "question_id": "QUIZ-HCI-06",
+                  "selected_option": "B",
+                  "source": {
+                    "bank_source_id": "hci-p26-text",
+                    "document_id": "hci-the-human",
+                    "evidence_quote": "Less complex than Recall",
+                    "original_page_number": 26,
+                    "page_number": 26,
+                    "section": "Memory / LTM: 3 main activities",
+                    "source_id": "src-a4f58a351225ae6d9dfd5d79-p0026-c0001-d0b2f76b87b5"
+                  }
+                }
+              ],
+              "created_at": "2026-11-21T04:39:57.311Z",
+              "document_id": "hci-the-human",
+              "id": "2cee8c4c-0ce6-4850-bdea-be85901ec8a7",
+              "score": {
+                "correct": 0,
+                "percentage": 0.0,
+                "total": 1
+              },
+              "source_id": null,
+              "topic_id": "hci.recall-recognition"
+            },
+            "created_at": "2026-11-21T04:39:57.331Z",
+            "experimental_mode": "adaptive",
+            "current_level": "M1",
+            "versions": {
+              "contract": "t18.v1",
+              "app": "T25:1.0.0",
+              "pipeline": "b69572990b587f620b3c479f3357170b80f68076c9cd03d517a09903d5153bdd",
+              "model": "configured:mock",
+              "prompt": "4163c2167cb1f61fb3a296ffcc2b7fb5011470d52bae71c0d608aa215a0da80c"
+            },
+            "occurred_at": "2026-11-21T04:39:57.292Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c/adaptation",
+    "request": null,
+    "status": 200,
+    "response": {
+      "session_id": "retest-eb7e7a03-d1b4-4cbf-9c9a-6bc4c359067c",
+      "revision": 13,
+      "current_level": "M1",
+      "effective_level": "M1",
+      "experimental_mode": "adaptive",
+      "keep_level": true,
+      "pending_proposal": null,
+      "evaluation": null,
+      "policy": {
+        "version": "t22.rules.v1",
+        "quiz_increase_below": 60.0,
+        "quiz_decrease_at_least": 80.0
+      }
+    }
+  }
+]

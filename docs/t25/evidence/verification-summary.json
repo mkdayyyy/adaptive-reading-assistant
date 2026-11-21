@@ -1,0 +1,36 @@
+{
+  "backend": {
+    "run": 123,
+    "passed": 123,
+    "skipped": 0,
+    "duration_seconds": 26.687
+  },
+  "frontend_unit": {
+    "passed": 18
+  },
+  "browser_mock": {
+    "passed": 20,
+    "includes": "lost POST response and lost refresh after a completed operation",
+    "reported_duration": "1.1m"
+  },
+  "browser_real_gemini": {
+    "passed": 1,
+    "duration_seconds": 27.5
+  },
+  "http_mock": {
+    "checks_passed": 19,
+    "passed": true
+  },
+  "http_real_gemini": {
+    "checks_passed": 27,
+    "passed": true
+  },
+  "observed_model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "real_generation_count": 10,
+  "remaining_group_decisions": [
+    "quiz answer-key review by Bao",
+    "T22 thresholds confirmation"
+  ]
+}

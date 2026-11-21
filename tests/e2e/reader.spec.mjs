@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { isCompletedOperation } from './pilot-helpers.mjs';
 
 const metadata = JSON.parse(readFileSync(new URL('../../data/source-metadata.json', import.meta.url), 'utf8'));
 
@@ -32,11 +33,12 @@ test('all four citations open the correct actual PDF page and scale their source
   for (const source of metadata.sources) {
     await page.locator(`#source-list [data-source-id="${source.id}"]`).click();
     await page.locator('#question').fill('Giải thích đoạn đã chọn giúp tôi');
-    const responsePromise = page.waitForResponse((response) => response.url().endsWith('/api/v1/questions') && response.request().method() === 'POST');
+    const responsePromise = page.waitForResponse((response) => isCompletedOperation(response, 'question'));
     await page.locator('#ask-button').click();
     const response = await responsePromise;
-    expect(response.status()).toBe(201);
-    const body = await response.json();
+    const operation = await response.json();
+    expect(operation.http_status).toBe(201);
+    const body = operation.result;
     expect(body.citations).toEqual([source]);
     await expect(page.getByTestId('answer')).not.toBeEmpty();
     // Navigate away, then use the returned citation to recover the source page.

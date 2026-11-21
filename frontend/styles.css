@@ -17,6 +17,10 @@
 
 #document-select, #query-scope, .upload-form input, .upload-form button { width:100%; max-width:100%; padding:8px; border:1px solid #b6c9c3; border-radius:6px; background:white; color:#153e3d; margin:5px 0; }
 .upload-form { margin:12px 0; font-size:12px; }
+.pilot-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:12px 0 20px; font-size:12px; }
+.pilot-controls form { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.pilot-controls input, .pilot-controls select, .pilot-controls button { padding:7px; border:1px solid #b6c9c3; border-radius:6px; background:white; color:#153e3d; }
+.pilot-controls input { max-width:240px; }
 #query-scope { margin-bottom:14px; }
 @media (min-width: 1101px) {
   .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; align-self: start; }
