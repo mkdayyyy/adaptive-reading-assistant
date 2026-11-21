@@ -1,0 +1,250 @@
+{
+  "user_id": "participant-demo",
+  "create": {
+    "event_id": "event-create",
+    "occurred_at": "2026-11-09T08:00:00.000Z",
+    "versions": {
+      "contract": "t18.v1",
+      "app": "T18:1.0.0",
+      "pipeline": "T16:6dc8790",
+      "model": "offline",
+      "prompt": "T13:0.1.0"
+    },
+    "session_id": "session-demo",
+    "document_id": "hci-reading-sample",
+    "page_number": 1,
+    "current_level": "M1",
+    "experimental_mode": "adaptive"
+  },
+  "events": [
+    {
+      "expected_revision": 1,
+      "event": {
+        "event_id": "event-1",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "reading.progress",
+        "payload": {
+          "document_id": "hci-reading-sample",
+          "page_number": 2
+        }
+      }
+    },
+    {
+      "expected_revision": 2,
+      "event": {
+        "event_id": "event-2",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.completed",
+        "payload": {
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "hci-reading-sample",
+            "question": "Phản hồi là gì?",
+            "level": "M1"
+          },
+          "response": {
+            "id": "query-1",
+            "document_id": "hci-reading-sample",
+            "question": "Phản hồi là gì?",
+            "level": "M1",
+            "mode": "mock",
+            "status": "answered",
+            "answer": "Đây là phản hồi được lưu.",
+            "citations": [
+              {
+                "id": "s1-visibility",
+                "document_id": "hci-reading-sample",
+                "page_number": 1,
+                "bbox": {
+                  "x": 48,
+                  "y": 244.589,
+                  "width": 389.252,
+                  "height": 72.848
+                },
+                "coordinate_system": "pdf_points_top_left",
+                "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response.",
+                "section": "Visibility of system status"
+              }
+            ],
+            "created_at": "2026-11-09T08:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "expected_revision": 2,
+      "event": {
+        "event_id": "event-2",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.completed",
+        "payload": {
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "hci-reading-sample",
+            "question": "Phản hồi là gì?",
+            "level": "M1"
+          },
+          "response": {
+            "id": "query-1",
+            "document_id": "hci-reading-sample",
+            "question": "Phản hồi là gì?",
+            "level": "M1",
+            "mode": "mock",
+            "status": "answered",
+            "answer": "Đây là phản hồi được lưu.",
+            "citations": [
+              {
+                "id": "s1-visibility",
+                "document_id": "hci-reading-sample",
+                "page_number": 1,
+                "bbox": {
+                  "x": 48,
+                  "y": 244.589,
+                  "width": 389.252,
+                  "height": 72.848
+                },
+                "coordinate_system": "pdf_points_top_left",
+                "text": "A system should keep learners informed about what is happening. When a document loads, show a visible progress indicator and current state. After the operation finishes, confirm success or explain the next action. Visible status reduces uncertainty while students wait for a response.",
+                "section": "Visibility of system status"
+              }
+            ],
+            "created_at": "2026-11-09T08:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "expected_revision": 3,
+      "event": {
+        "event_id": "event-3",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "feedback.submitted",
+        "payload": {
+          "feedback_id": "feedback-demo",
+          "query_id": "query-1",
+          "understood": false,
+          "suggested_level": "M2"
+        }
+      }
+    },
+    {
+      "expected_revision": 4,
+      "event": {
+        "event_id": "event-4",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "level.changed",
+        "payload": {
+          "level": "M2"
+        }
+      }
+    },
+    {
+      "expected_revision": 5,
+      "event": {
+        "event_id": "event-5",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "quiz.completed",
+        "payload": {
+          "result": {
+            "id": "quiz-1",
+            "document_id": "hci-reading-sample",
+            "topic_id": "feedback",
+            "source_id": "s1-visibility",
+            "score": {
+              "correct": 1,
+              "total": 1,
+              "percentage": 100.0
+            },
+            "created_at": "2026-11-09T08:00:00.000Z",
+            "answers": [
+              {
+                "question_id": "item-1",
+                "selected_option": "A",
+                "correct_option": "A",
+                "is_correct": true,
+                "explanation": "Phản hồi giúp người đọc biết trạng thái.",
+                "source": {
+                  "document_id": "hci-reading-sample",
+                  "source_id": "s1-visibility",
+                  "page_number": 1,
+                  "original_page_number": 1
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "expected_revision": 6,
+      "event": {
+        "event_id": "event-6",
+        "occurred_at": "2026-11-09T08:00:00.000Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc8790",
+          "model": "offline",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "experiment.changed",
+        "payload": {
+          "experimental_mode": "fixed"
+        }
+      }
+    }
+  ],
+  "restore": {
+    "event_id": "event-restore",
+    "occurred_at": "2026-11-09T08:00:00.000Z",
+    "versions": {
+      "contract": "t18.v1",
+      "app": "T18:1.0.0",
+      "pipeline": "T16:6dc8790",
+      "model": "offline",
+      "prompt": "T13:0.1.0"
+    }
+  }
+}

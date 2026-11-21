@@ -1,0 +1,492 @@
+{
+  "session_id": "integration-session",
+  "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+  "page_number": 2,
+  "current_level": "M2",
+  "experimental_mode": "adaptive",
+  "revision": 11,
+  "created_at": "2026-11-11T08:15:15.141Z",
+  "updated_at": "2026-11-11T08:15:15.601Z",
+  "user_id": "participant-t18-demo",
+  "versions": {
+    "contract": "t18.v1",
+    "app": "T18:1.0.0",
+    "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+    "model": "offline-t18",
+    "prompt": "T13:0.1.0"
+  },
+  "document": {
+    "id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+    "title": "notes",
+    "file_name": "notes.pdf",
+    "page_count": 2,
+    "pdf_url": "/files/7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3.pdf",
+    "sha256": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+    "subject": "HCI",
+    "size_bytes": 4728,
+    "provenance": {
+      "kind": "user_uploaded",
+      "author": "Người tải lên",
+      "license": "Chưa xác định",
+      "description": "PDF do người dùng tải lên."
+    }
+  },
+  "document_status": "ready",
+  "page": {
+    "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+    "page_number": 2,
+    "width": 612.0,
+    "height": 792.0,
+    "rotation": 0
+  },
+  "queries": [
+    {
+      "query_id": "9f2ca288-7754-4023-aceb-291259a91409",
+      "session_id": "integration-session",
+      "event_id": "8db40d7f-98dd-4147-b2be-81ae9222ddb7",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "t18-pdf",
+        "level": "M1",
+        "question": "Phản hồi của hệ thống giúp ích gì?"
+      },
+      "response": {
+        "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 111.86150400000007,
+              "width": 389.2520050000001,
+              "x": 47.99999799999999,
+              "y": 205.51899799999998
+            },
+            "bounding_boxes": [
+              {
+                "height": 17.000002000000055,
+                "width": 238.79400200000006,
+                "x": 47.999998999999995,
+                "y": 205.51899899999998
+              },
+              {
+                "height": 11.50000300000008,
+                "width": 336.2140030000001,
+                "x": 47.999998999999995,
+                "y": 245.88049799999996
+              },
+              {
+                "height": 11.500003000000108,
+                "width": 389.2520030000001,
+                "x": 47.999998999999995,
+                "y": 265.88049799999993
+              },
+              {
+                "height": 11.50000200000011,
+                "width": 359.8580030000001,
+                "x": 47.999998999999995,
+                "y": 285.88049899999993
+              },
+              {
+                "height": 11.50000200000011,
+                "width": 350.8995030000001,
+                "x": 47.999998999999995,
+                "y": 305.88049899999993
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "t18-pdf",
+            "file_name": "hci-reading-sample.pdf",
+            "id": "src-bd12f67a1fe91569b527cdc2-p0001-c0002-8c0acc4d493f",
+            "original_page_number": 1,
+            "page_number": 1,
+            "pdf_url": "/files/t18-pdf.pdf",
+            "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+            "quote_end": 315,
+            "quote_start": 0,
+            "section": "HCI Reading Notes",
+            "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response."
+          }
+        ],
+        "created_at": "2026-11-11T08:15:15.166Z",
+        "document_id": "t18-pdf",
+        "generation_id": "3adf1437b8fd4f43b52b5550285fa36e",
+        "id": "9f2ca288-7754-4023-aceb-291259a91409",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Phản hồi của hệ thống giúp ích gì?",
+        "scope": "document",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-11T08:15:15.187Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.173Z"
+    },
+    {
+      "query_id": "2e807e2a-bbf0-416d-9a4d-47bcc30ef148",
+      "session_id": "integration-session",
+      "event_id": "907908e3-1185-411f-9362-3455d541dbca",
+      "status": "insufficient_evidence",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "t18-pdf",
+        "level": "M1",
+        "question": "Phản hồi của hệ thống giúp ích gì?"
+      },
+      "response": {
+        "answer": "Chưa đủ căn cứ trong tài liệu.",
+        "citations": [],
+        "created_at": "2026-11-11T08:15:15.248Z",
+        "document_id": "t18-pdf",
+        "generation_id": "9a294a8e88a6440796ea80330d8a0129",
+        "id": "2e807e2a-bbf0-416d-9a4d-47bcc30ef148",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Phản hồi của hệ thống giúp ích gì?",
+        "scope": "document",
+        "status": "insufficient_evidence"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-11T08:15:15.264Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.250Z"
+    },
+    {
+      "query_id": "0e03c754-fe65-4794-85e1-7b0a7185ce8b",
+      "session_id": "integration-session",
+      "event_id": "7830e338-ea7c-4524-8f08-17a2d3bbc570",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_ids": [
+          "t18-pdf"
+        ],
+        "level": "M1",
+        "question": "Phản hồi của hệ thống giúp ích gì?",
+        "scope": "collection"
+      },
+      "response": {
+        "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 111.86150400000007,
+              "width": 389.2520050000001,
+              "x": 47.99999799999999,
+              "y": 205.51899799999998
+            },
+            "bounding_boxes": [
+              {
+                "height": 17.000002000000055,
+                "width": 238.79400200000006,
+                "x": 47.999998999999995,
+                "y": 205.51899899999998
+              },
+              {
+                "height": 11.50000300000008,
+                "width": 336.2140030000001,
+                "x": 47.999998999999995,
+                "y": 245.88049799999996
+              },
+              {
+                "height": 11.500003000000108,
+                "width": 389.2520030000001,
+                "x": 47.999998999999995,
+                "y": 265.88049799999993
+              },
+              {
+                "height": 11.50000200000011,
+                "width": 359.8580030000001,
+                "x": 47.999998999999995,
+                "y": 285.88049899999993
+              },
+              {
+                "height": 11.50000200000011,
+                "width": 350.8995030000001,
+                "x": 47.999998999999995,
+                "y": 305.88049899999993
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "t18-pdf",
+            "file_name": "hci-reading-sample.pdf",
+            "id": "src-bd12f67a1fe91569b527cdc2-p0001-c0002-8c0acc4d493f",
+            "original_page_number": 1,
+            "page_number": 1,
+            "pdf_url": "/files/t18-pdf.pdf",
+            "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+            "quote_end": 315,
+            "quote_start": 0,
+            "section": "HCI Reading Notes",
+            "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response."
+          }
+        ],
+        "created_at": "2026-11-11T08:15:15.279Z",
+        "document_id": null,
+        "generation_id": "3b0be592fe234a7196b00ed2a535ad15",
+        "id": "0e03c754-fe65-4794-85e1-7b0a7185ce8b",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Phản hồi của hệ thống giúp ích gì?",
+        "scope": "collection",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-11T08:15:15.298Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.285Z"
+    },
+    {
+      "query_id": "bd59a7c7-8071-458e-9b50-c451c187ef62",
+      "session_id": "integration-session",
+      "event_id": "4157a20b-fb7e-4e7f-ab86-523622a3590f",
+      "status": "failed",
+      "requested_level": "M1",
+      "answer_level": null,
+      "request": {
+        "document_id": "t18-pdf",
+        "level": "M1",
+        "question": "Phản hồi của hệ thống giúp ích gì?"
+      },
+      "response": null,
+      "error": {
+        "code": "PROVIDER_ERROR",
+        "details": [
+          {
+            "query_id": "bd59a7c7-8071-458e-9b50-c451c187ef62"
+          }
+        ],
+        "message": "Chưa tạo được câu trả lời hợp lệ. Xem logs theo mã câu hỏi."
+      },
+      "http_status": 503,
+      "created_at": "2026-11-11T08:15:15.334Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.320Z"
+    },
+    {
+      "query_id": "e734cf6f-c6a6-4f6e-afbd-b34b0409a900",
+      "session_id": "integration-session",
+      "event_id": "73ee20f3-fc21-414e-bd5d-5a437628bdde",
+      "status": "failed",
+      "requested_level": "M2",
+      "answer_level": null,
+      "request": {
+        "document_id": "t18-pdf",
+        "level": "M2",
+        "question": "Phản hồi của hệ thống giúp ích gì?"
+      },
+      "response": null,
+      "error": {
+        "code": "LEVEL_NOT_SUPPORTED",
+        "details": [
+          {
+            "query_id": "e734cf6f-c6a6-4f6e-afbd-b34b0409a900"
+          }
+        ],
+        "message": "Pipeline hiện hỗ trợ M1; M2/M3 thuộc đợt T17."
+      },
+      "http_status": 422,
+      "created_at": "2026-11-11T08:15:15.356Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.350Z"
+    },
+    {
+      "query_id": "7e7dc073-f25e-4407-9ccf-5c24ad3e56c6",
+      "session_id": "integration-session",
+      "event_id": "6cb2cd07-1045-4916-9270-48ffc2ae2df2",
+      "status": "answered",
+      "requested_level": "M1",
+      "answer_level": "M1",
+      "request": {
+        "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+        "level": "M1",
+        "question": "Phản hồi của hệ thống giúp ích gì?"
+      },
+      "response": {
+        "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+        "citations": [
+          {
+            "bbox": {
+              "height": 111.86150400000007,
+              "width": 389.2520050000001,
+              "x": 47.99999799999999,
+              "y": 205.51899799999998
+            },
+            "bounding_boxes": [
+              {
+                "height": 17.000002000000055,
+                "width": 238.79400200000006,
+                "x": 47.999998999999995,
+                "y": 205.51899899999998
+              },
+              {
+                "height": 11.50000300000008,
+                "width": 336.2140030000001,
+                "x": 47.999998999999995,
+                "y": 245.88049799999996
+              },
+              {
+                "height": 11.500003000000108,
+                "width": 389.2520030000001,
+                "x": 47.999998999999995,
+                "y": 265.88049799999993
+              },
+              {
+                "height": 11.50000200000011,
+                "width": 359.8580030000001,
+                "x": 47.999998999999995,
+                "y": 285.88049899999993
+              },
+              {
+                "height": 11.50000200000011,
+                "width": 350.8995030000001,
+                "x": 47.999998999999995,
+                "y": 305.88049899999993
+              }
+            ],
+            "coordinate_system": "pdf_points_top_left",
+            "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+            "file_name": "notes.pdf",
+            "id": "src-b7947b6cd27ab2015653020f-p0001-c0002-8c0acc4d493f",
+            "original_page_number": 1,
+            "page_number": 1,
+            "pdf_url": "/files/7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3.pdf",
+            "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+            "quote_end": 315,
+            "quote_start": 0,
+            "section": "HCI Reading Notes",
+            "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response."
+          }
+        ],
+        "created_at": "2026-11-11T08:15:15.515Z",
+        "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+        "generation_id": "45a288e1abef49e7ad371ea9b889bcde",
+        "id": "7e7dc073-f25e-4407-9ccf-5c24ad3e56c6",
+        "level": "M1",
+        "mode": "rag",
+        "question": "Phản hồi của hệ thống giúp ích gì?",
+        "scope": "document",
+        "status": "answered"
+      },
+      "error": null,
+      "http_status": 201,
+      "created_at": "2026-11-11T08:15:15.533Z",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.515Z"
+    }
+  ],
+  "feedback": [
+    {
+      "feedback_id": "feedback-integration",
+      "session_id": "integration-session",
+      "query_id": "9f2ca288-7754-4023-aceb-291259a91409",
+      "event_id": "c562dd17-9321-4cd2-a781-a8c80d452422",
+      "understood": false,
+      "suggested_level": "M2",
+      "created_at": "2026-11-11T08:15:15.217Z",
+      "answer_level": "M1",
+      "experimental_mode": "adaptive",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.217Z"
+    }
+  ],
+  "quizzes": [
+    {
+      "attempt_id": "adbb1879-274b-4eb4-bce1-42b3139d4e51",
+      "session_id": "integration-session",
+      "event_id": "0bed1a17-eb2c-4d9b-8098-df8bf5af604a",
+      "result": {
+        "answers": [
+          {
+            "correct_option": "A",
+            "explanation": "Phản hồi cung cấp thông tin trạng thái.",
+            "is_correct": true,
+            "question_id": "quiz-item",
+            "selected_option": "A",
+            "source": {
+              "document_id": "t18-pdf",
+              "original_page_number": 1,
+              "page_number": 1,
+              "source_id": "src-bd12f67a1fe91569b527cdc2-p0001-c0001-3a1cfd132bd2"
+            }
+          }
+        ],
+        "created_at": "2026-11-11T08:15:15.585Z",
+        "document_id": "t18-pdf",
+        "id": "adbb1879-274b-4eb4-bce1-42b3139d4e51",
+        "score": {
+          "correct": 1,
+          "percentage": 100.0,
+          "total": 1
+        },
+        "source_id": null,
+        "topic_id": "feedback"
+      },
+      "created_at": "2026-11-11T08:15:15.601Z",
+      "experimental_mode": "adaptive",
+      "current_level": "M2",
+      "versions": {
+        "contract": "t18.v1",
+        "app": "T18:1.0.0",
+        "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+        "model": "offline-t18",
+        "prompt": "T13:0.1.0"
+      },
+      "occurred_at": "2026-11-11T08:15:15.599Z"
+    }
+  ]
+}

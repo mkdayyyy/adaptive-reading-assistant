@@ -1,0 +1,35 @@
+{
+  "session_id": "t22-demo",
+  "revision": 20,
+  "current_level": "M1",
+  "effective_level": "M1",
+  "experimental_mode": "adaptive",
+  "keep_level": false,
+  "pending_proposal": {
+    "proposal_id": "b06ac2e0-844f-4f0d-99e4-d1840ac31fd3",
+    "session_id": "t22-demo",
+    "event_id": "ffa40b36-a60f-4ffc-aba6-2b9428f332f0",
+    "from_level": "M1",
+    "to_level": "M2",
+    "status": "pending",
+    "context_version": 17,
+    "reason": "Quiz đạt 0% (0/1). Đề nghị M2 cho câu hỏi tiếp theo. Bạn quyết định có đổi mức hay không.",
+    "created_at": "2026-11-17T12:47:30.047Z",
+    "decided_at": null,
+    "evidence": {
+      "feedback_id": null,
+      "quiz_attempt_id": "t22-quiz-low"
+    },
+    "policy": {
+      "quiz_decrease_at_least": 80.0,
+      "quiz_increase_below": 60.0,
+      "version": "t22.rules.v1"
+    }
+  },
+  "evaluation": null,
+  "policy": {
+    "version": "t22.rules.v1",
+    "quiz_increase_below": 60.0,
+    "quiz_decrease_at_least": 80.0
+  }
+}

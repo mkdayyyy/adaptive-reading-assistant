@@ -1,0 +1,660 @@
+[
+  {
+    "request": {
+      "document_id": "t18-pdf",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1"
+    },
+    "status": 201,
+    "response": {
+      "id": "9f2ca288-7754-4023-aceb-291259a91409",
+      "document_id": "t18-pdf",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1",
+      "mode": "rag",
+      "scope": "document",
+      "status": "answered",
+      "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+      "citations": [
+        {
+          "id": "src-bd12f67a1fe91569b527cdc2-p0001-c0002-8c0acc4d493f",
+          "document_id": "t18-pdf",
+          "file_name": "hci-reading-sample.pdf",
+          "pdf_url": "/files/t18-pdf.pdf",
+          "page_number": 1,
+          "original_page_number": 1,
+          "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+          "section": "HCI Reading Notes",
+          "bbox": {
+            "x": 47.99999799999999,
+            "y": 205.51899799999998,
+            "width": 389.2520050000001,
+            "height": 111.86150400000007
+          },
+          "bounding_boxes": [
+            {
+              "x": 47.999998999999995,
+              "y": 205.51899899999998,
+              "width": 238.79400200000006,
+              "height": 17.000002000000055
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 245.88049799999996,
+              "width": 336.2140030000001,
+              "height": 11.50000300000008
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 265.88049799999993,
+              "width": 389.2520030000001,
+              "height": 11.500003000000108
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 285.88049899999993,
+              "width": 359.8580030000001,
+              "height": 11.50000200000011
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 305.88049899999993,
+              "width": 350.8995030000001,
+              "height": 11.50000200000011
+            }
+          ],
+          "coordinate_system": "pdf_points_top_left",
+          "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+          "quote_start": 0,
+          "quote_end": 315
+        }
+      ],
+      "generation_id": "3adf1437b8fd4f43b52b5550285fa36e",
+      "created_at": "2026-11-11T08:15:15.166Z"
+    },
+    "event": {
+      "expected_revision": 1,
+      "event": {
+        "event_id": "8db40d7f-98dd-4147-b2be-81ae9222ddb7",
+        "occurred_at": "2026-11-11T08:15:15.173Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+          "model": "offline-t18",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.completed",
+        "payload": {
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "t18-pdf",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1"
+          },
+          "response": {
+            "id": "9f2ca288-7754-4023-aceb-291259a91409",
+            "document_id": "t18-pdf",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1",
+            "mode": "rag",
+            "scope": "document",
+            "status": "answered",
+            "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+            "citations": [
+              {
+                "id": "src-bd12f67a1fe91569b527cdc2-p0001-c0002-8c0acc4d493f",
+                "document_id": "t18-pdf",
+                "file_name": "hci-reading-sample.pdf",
+                "pdf_url": "/files/t18-pdf.pdf",
+                "page_number": 1,
+                "original_page_number": 1,
+                "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+                "section": "HCI Reading Notes",
+                "bbox": {
+                  "x": 47.99999799999999,
+                  "y": 205.51899799999998,
+                  "width": 389.2520050000001,
+                  "height": 111.86150400000007
+                },
+                "bounding_boxes": [
+                  {
+                    "x": 47.999998999999995,
+                    "y": 205.51899899999998,
+                    "width": 238.79400200000006,
+                    "height": 17.000002000000055
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 245.88049799999996,
+                    "width": 336.2140030000001,
+                    "height": 11.50000300000008
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 265.88049799999993,
+                    "width": 389.2520030000001,
+                    "height": 11.500003000000108
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 285.88049899999993,
+                    "width": 359.8580030000001,
+                    "height": 11.50000200000011
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 305.88049899999993,
+                    "width": 350.8995030000001,
+                    "height": 11.50000200000011
+                  }
+                ],
+                "coordinate_system": "pdf_points_top_left",
+                "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+                "quote_start": 0,
+                "quote_end": 315
+              }
+            ],
+            "generation_id": "3adf1437b8fd4f43b52b5550285fa36e",
+            "created_at": "2026-11-11T08:15:15.166Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "document_id": "t18-pdf",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1"
+    },
+    "status": 201,
+    "response": {
+      "id": "2e807e2a-bbf0-416d-9a4d-47bcc30ef148",
+      "document_id": "t18-pdf",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1",
+      "mode": "rag",
+      "scope": "document",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ căn cứ trong tài liệu.",
+      "citations": [],
+      "generation_id": "9a294a8e88a6440796ea80330d8a0129",
+      "created_at": "2026-11-11T08:15:15.248Z"
+    },
+    "event": {
+      "expected_revision": 4,
+      "event": {
+        "event_id": "907908e3-1185-411f-9362-3455d541dbca",
+        "occurred_at": "2026-11-11T08:15:15.250Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+          "model": "offline-t18",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.completed",
+        "payload": {
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "t18-pdf",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1"
+          },
+          "response": {
+            "id": "2e807e2a-bbf0-416d-9a4d-47bcc30ef148",
+            "document_id": "t18-pdf",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1",
+            "mode": "rag",
+            "scope": "document",
+            "status": "insufficient_evidence",
+            "answer": "Chưa đủ căn cứ trong tài liệu.",
+            "citations": [],
+            "generation_id": "9a294a8e88a6440796ea80330d8a0129",
+            "created_at": "2026-11-11T08:15:15.248Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "scope": "collection",
+      "document_ids": [
+        "t18-pdf"
+      ],
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1"
+    },
+    "status": 201,
+    "response": {
+      "id": "0e03c754-fe65-4794-85e1-7b0a7185ce8b",
+      "document_id": null,
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1",
+      "mode": "rag",
+      "scope": "collection",
+      "status": "answered",
+      "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+      "citations": [
+        {
+          "id": "src-bd12f67a1fe91569b527cdc2-p0001-c0002-8c0acc4d493f",
+          "document_id": "t18-pdf",
+          "file_name": "hci-reading-sample.pdf",
+          "pdf_url": "/files/t18-pdf.pdf",
+          "page_number": 1,
+          "original_page_number": 1,
+          "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+          "section": "HCI Reading Notes",
+          "bbox": {
+            "x": 47.99999799999999,
+            "y": 205.51899799999998,
+            "width": 389.2520050000001,
+            "height": 111.86150400000007
+          },
+          "bounding_boxes": [
+            {
+              "x": 47.999998999999995,
+              "y": 205.51899899999998,
+              "width": 238.79400200000006,
+              "height": 17.000002000000055
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 245.88049799999996,
+              "width": 336.2140030000001,
+              "height": 11.50000300000008
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 265.88049799999993,
+              "width": 389.2520030000001,
+              "height": 11.500003000000108
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 285.88049899999993,
+              "width": 359.8580030000001,
+              "height": 11.50000200000011
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 305.88049899999993,
+              "width": 350.8995030000001,
+              "height": 11.50000200000011
+            }
+          ],
+          "coordinate_system": "pdf_points_top_left",
+          "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+          "quote_start": 0,
+          "quote_end": 315
+        }
+      ],
+      "generation_id": "3b0be592fe234a7196b00ed2a535ad15",
+      "created_at": "2026-11-11T08:15:15.279Z"
+    },
+    "event": {
+      "expected_revision": 5,
+      "event": {
+        "event_id": "7830e338-ea7c-4524-8f08-17a2d3bbc570",
+        "occurred_at": "2026-11-11T08:15:15.285Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+          "model": "offline-t18",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.completed",
+        "payload": {
+          "experimental_mode": "adaptive",
+          "request": {
+            "scope": "collection",
+            "document_ids": [
+              "t18-pdf"
+            ],
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1"
+          },
+          "response": {
+            "id": "0e03c754-fe65-4794-85e1-7b0a7185ce8b",
+            "document_id": null,
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1",
+            "mode": "rag",
+            "scope": "collection",
+            "status": "answered",
+            "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+            "citations": [
+              {
+                "id": "src-bd12f67a1fe91569b527cdc2-p0001-c0002-8c0acc4d493f",
+                "document_id": "t18-pdf",
+                "file_name": "hci-reading-sample.pdf",
+                "pdf_url": "/files/t18-pdf.pdf",
+                "page_number": 1,
+                "original_page_number": 1,
+                "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+                "section": "HCI Reading Notes",
+                "bbox": {
+                  "x": 47.99999799999999,
+                  "y": 205.51899799999998,
+                  "width": 389.2520050000001,
+                  "height": 111.86150400000007
+                },
+                "bounding_boxes": [
+                  {
+                    "x": 47.999998999999995,
+                    "y": 205.51899899999998,
+                    "width": 238.79400200000006,
+                    "height": 17.000002000000055
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 245.88049799999996,
+                    "width": 336.2140030000001,
+                    "height": 11.50000300000008
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 265.88049799999993,
+                    "width": 389.2520030000001,
+                    "height": 11.500003000000108
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 285.88049899999993,
+                    "width": 359.8580030000001,
+                    "height": 11.50000200000011
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 305.88049899999993,
+                    "width": 350.8995030000001,
+                    "height": 11.50000200000011
+                  }
+                ],
+                "coordinate_system": "pdf_points_top_left",
+                "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+                "quote_start": 0,
+                "quote_end": 315
+              }
+            ],
+            "generation_id": "3b0be592fe234a7196b00ed2a535ad15",
+            "created_at": "2026-11-11T08:15:15.279Z"
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "document_id": "t18-pdf",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1"
+    },
+    "status": 503,
+    "response": {
+      "error": {
+        "code": "PROVIDER_ERROR",
+        "message": "Chưa tạo được câu trả lời hợp lệ. Xem logs theo mã câu hỏi.",
+        "details": [
+          {
+            "query_id": "bd59a7c7-8071-458e-9b50-c451c187ef62"
+          }
+        ]
+      }
+    },
+    "event": {
+      "expected_revision": 6,
+      "event": {
+        "event_id": "4157a20b-fb7e-4e7f-ab86-523622a3590f",
+        "occurred_at": "2026-11-11T08:15:15.320Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+          "model": "offline-t18",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.failed",
+        "payload": {
+          "query_id": "bd59a7c7-8071-458e-9b50-c451c187ef62",
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "t18-pdf",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1"
+          },
+          "http_status": 503,
+          "error": {
+            "code": "PROVIDER_ERROR",
+            "message": "Chưa tạo được câu trả lời hợp lệ. Xem logs theo mã câu hỏi.",
+            "details": [
+              {
+                "query_id": "bd59a7c7-8071-458e-9b50-c451c187ef62"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "document_id": "t18-pdf",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M2"
+    },
+    "status": 422,
+    "response": {
+      "error": {
+        "code": "LEVEL_NOT_SUPPORTED",
+        "message": "Pipeline hiện hỗ trợ M1; M2/M3 thuộc đợt T17.",
+        "details": [
+          {
+            "query_id": "e734cf6f-c6a6-4f6e-afbd-b34b0409a900"
+          }
+        ]
+      }
+    },
+    "event": {
+      "expected_revision": 7,
+      "event": {
+        "event_id": "73ee20f3-fc21-414e-bd5d-5a437628bdde",
+        "occurred_at": "2026-11-11T08:15:15.350Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+          "model": "offline-t18",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.failed",
+        "payload": {
+          "query_id": "e734cf6f-c6a6-4f6e-afbd-b34b0409a900",
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "t18-pdf",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M2"
+          },
+          "http_status": 422,
+          "error": {
+            "code": "LEVEL_NOT_SUPPORTED",
+            "message": "Pipeline hiện hỗ trợ M1; M2/M3 thuộc đợt T17.",
+            "details": [
+              {
+                "query_id": "e734cf6f-c6a6-4f6e-afbd-b34b0409a900"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1"
+    },
+    "status": 201,
+    "response": {
+      "id": "7e7dc073-f25e-4407-9ccf-5c24ad3e56c6",
+      "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+      "question": "Phản hồi của hệ thống giúp ích gì?",
+      "level": "M1",
+      "mode": "rag",
+      "scope": "document",
+      "status": "answered",
+      "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+      "citations": [
+        {
+          "id": "src-b7947b6cd27ab2015653020f-p0001-c0002-8c0acc4d493f",
+          "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+          "file_name": "notes.pdf",
+          "pdf_url": "/files/7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3.pdf",
+          "page_number": 1,
+          "original_page_number": 1,
+          "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+          "section": "HCI Reading Notes",
+          "bbox": {
+            "x": 47.99999799999999,
+            "y": 205.51899799999998,
+            "width": 389.2520050000001,
+            "height": 111.86150400000007
+          },
+          "bounding_boxes": [
+            {
+              "x": 47.999998999999995,
+              "y": 205.51899899999998,
+              "width": 238.79400200000006,
+              "height": 17.000002000000055
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 245.88049799999996,
+              "width": 336.2140030000001,
+              "height": 11.50000300000008
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 265.88049799999993,
+              "width": 389.2520030000001,
+              "height": 11.500003000000108
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 285.88049899999993,
+              "width": 359.8580030000001,
+              "height": 11.50000200000011
+            },
+            {
+              "x": 47.999998999999995,
+              "y": 305.88049899999993,
+              "width": 350.8995030000001,
+              "height": 11.50000200000011
+            }
+          ],
+          "coordinate_system": "pdf_points_top_left",
+          "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+          "quote_start": 0,
+          "quote_end": 315
+        }
+      ],
+      "generation_id": "45a288e1abef49e7ad371ea9b889bcde",
+      "created_at": "2026-11-11T08:15:15.515Z"
+    },
+    "event": {
+      "expected_revision": 8,
+      "event": {
+        "event_id": "6cb2cd07-1045-4916-9270-48ffc2ae2df2",
+        "occurred_at": "2026-11-11T08:15:15.515Z",
+        "versions": {
+          "contract": "t18.v1",
+          "app": "T18:1.0.0",
+          "pipeline": "T16:6dc879014a4e0014884eccd53251cc4a131d08c0",
+          "model": "offline-t18",
+          "prompt": "T13:0.1.0"
+        },
+        "event_type": "query.completed",
+        "payload": {
+          "experimental_mode": "adaptive",
+          "request": {
+            "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1"
+          },
+          "response": {
+            "id": "7e7dc073-f25e-4407-9ccf-5c24ad3e56c6",
+            "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+            "question": "Phản hồi của hệ thống giúp ích gì?",
+            "level": "M1",
+            "mode": "rag",
+            "scope": "document",
+            "status": "answered",
+            "answer": "Đây là nội dung kiểm thử lưu phiên. Đoạn trích được đối chiếu với PDF.",
+            "citations": [
+              {
+                "id": "src-b7947b6cd27ab2015653020f-p0001-c0002-8c0acc4d493f",
+                "document_id": "7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3",
+                "file_name": "notes.pdf",
+                "pdf_url": "/files/7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3.pdf",
+                "page_number": 1,
+                "original_page_number": 1,
+                "text": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+                "section": "HCI Reading Notes",
+                "bbox": {
+                  "x": 47.99999799999999,
+                  "y": 205.51899799999998,
+                  "width": 389.2520050000001,
+                  "height": 111.86150400000007
+                },
+                "bounding_boxes": [
+                  {
+                    "x": 47.999998999999995,
+                    "y": 205.51899899999998,
+                    "width": 238.79400200000006,
+                    "height": 17.000002000000055
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 245.88049799999996,
+                    "width": 336.2140030000001,
+                    "height": 11.50000300000008
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 265.88049799999993,
+                    "width": 389.2520030000001,
+                    "height": 11.500003000000108
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 285.88049899999993,
+                    "width": 359.8580030000001,
+                    "height": 11.50000200000011
+                  },
+                  {
+                    "x": 47.999998999999995,
+                    "y": 305.88049899999993,
+                    "width": 350.8995030000001,
+                    "height": 11.50000200000011
+                  }
+                ],
+                "coordinate_system": "pdf_points_top_left",
+                "quote": "01 Visibility of system status\nA system should keep learners informed about what is happening.\nWhen a document loads, show a visible progress indicator and current state.\nAfter the operation finishes, confirm success or explain the next action.\nVisible status reduces uncertainty while students wait for a response.",
+                "quote_start": 0,
+                "quote_end": 315
+              }
+            ],
+            "generation_id": "45a288e1abef49e7ad371ea9b889bcde",
+            "created_at": "2026-11-11T08:15:15.515Z"
+          }
+        }
+      }
+    }
+  }
+]

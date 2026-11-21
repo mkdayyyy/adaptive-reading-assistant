@@ -1,0 +1,2128 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "T18 Reading Sessions",
+    "version": "1.1.0"
+  },
+  "paths": {
+    "/api/v1/sessions": {
+      "post": {
+        "summary": "Create Session",
+        "operationId": "create_session_api_v1_sessions_post",
+        "parameters": [
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "x-request-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Request-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List Sessions",
+        "operationId": "list_sessions_api_v1_sessions_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}": {
+      "get": {
+        "summary": "Get Session",
+        "operationId": "get_session_api_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionSnapshot"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/events": {
+      "post": {
+        "summary": "Append Event",
+        "operationId": "append_event_api_v1_sessions__session_id__events_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "x-request-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Request-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/restore": {
+      "post": {
+        "summary": "Restore Session",
+        "operationId": "restore_session_api_v1_sessions__session_id__restore_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "x-request-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Request-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestoreResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions/{session_id}/adaptation": {
+      "get": {
+        "summary": "Get Adaptation",
+        "operationId": "get_adaptation_api_v1_sessions__session_id__adaptation_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdaptationState"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Update Adaptation",
+        "operationId": "update_adaptation_api_v1_sessions__session_id__adaptation_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          },
+          {
+            "name": "x-request-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Request-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdaptationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdaptationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/session-logs": {
+      "get": {
+        "summary": "Export Logs",
+        "operationId": "export_logs_api_v1_session_logs_get",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "csv",
+                "jsonl"
+              ],
+              "type": "string",
+              "default": "jsonl",
+              "title": "Format"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "x-user-id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "X-User-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdaptationDecision": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Proposal Id"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "reject"
+            ],
+            "title": "Decision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "decision"
+        ],
+        "title": "AdaptationDecision"
+      },
+      "AdaptationDecisionEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "adaptation.decided",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/AdaptationDecision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "AdaptationDecisionEvent"
+      },
+      "AdaptationEvaluationEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "adaptation.evaluated",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/AdaptationEvidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "AdaptationEvaluationEvent"
+      },
+      "AdaptationEvidence": {
+        "properties": {
+          "feedback_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback Id"
+          },
+          "quiz_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiz Attempt Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AdaptationEvidence"
+      },
+      "AdaptationRequest": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Revision"
+          },
+          "event": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AdaptationEvaluationEvent"
+              },
+              {
+                "$ref": "#/components/schemas/AdaptationDecisionEvent"
+              },
+              {
+                "$ref": "#/components/schemas/AdaptationSettingsEvent"
+              }
+            ],
+            "title": "Event",
+            "discriminator": {
+              "propertyName": "event_type",
+              "mapping": {
+                "adaptation.decided": "#/components/schemas/AdaptationDecisionEvent",
+                "adaptation.evaluated": "#/components/schemas/AdaptationEvaluationEvent",
+                "adaptation.settings_changed": "#/components/schemas/AdaptationSettingsEvent"
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "event"
+        ],
+        "title": "AdaptationRequest"
+      },
+      "AdaptationResponse": {
+        "properties": {
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "adaptation": {
+            "$ref": "#/components/schemas/AdaptationState"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "receipt",
+          "adaptation"
+        ],
+        "title": "AdaptationResponse"
+      },
+      "AdaptationSettings": {
+        "properties": {
+          "keep_level": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keep Level"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "adaptive",
+                  "baseline_m1"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AdaptationSettings"
+      },
+      "AdaptationSettingsEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "adaptation.settings_changed",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/AdaptationSettings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "AdaptationSettingsEvent"
+      },
+      "AdaptationState": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "current_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Current Level"
+          },
+          "effective_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Effective Level"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "title": "Experimental Mode"
+          },
+          "keep_level": {
+            "type": "boolean",
+            "title": "Keep Level"
+          },
+          "pending_proposal": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Proposal"
+          },
+          "evaluation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluation"
+          },
+          "policy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Policy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "revision",
+          "current_level",
+          "effective_level",
+          "experimental_mode",
+          "keep_level",
+          "pending_proposal",
+          "evaluation",
+          "policy"
+        ],
+        "title": "AdaptationState"
+      },
+      "EventRequest": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Revision"
+          },
+          "event": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProgressEvent"
+              },
+              {
+                "$ref": "#/components/schemas/LevelEvent"
+              },
+              {
+                "$ref": "#/components/schemas/ExperimentEvent"
+              },
+              {
+                "$ref": "#/components/schemas/QueryEvent"
+              },
+              {
+                "$ref": "#/components/schemas/QueryErrorEvent"
+              },
+              {
+                "$ref": "#/components/schemas/FeedbackEvent"
+              },
+              {
+                "$ref": "#/components/schemas/QuizEvent"
+              },
+              {
+                "$ref": "#/components/schemas/AdaptationEvaluationEvent"
+              },
+              {
+                "$ref": "#/components/schemas/AdaptationDecisionEvent"
+              },
+              {
+                "$ref": "#/components/schemas/AdaptationSettingsEvent"
+              }
+            ],
+            "title": "Event",
+            "discriminator": {
+              "propertyName": "event_type",
+              "mapping": {
+                "adaptation.decided": "#/components/schemas/AdaptationDecisionEvent",
+                "adaptation.evaluated": "#/components/schemas/AdaptationEvaluationEvent",
+                "adaptation.settings_changed": "#/components/schemas/AdaptationSettingsEvent",
+                "experiment.changed": "#/components/schemas/ExperimentEvent",
+                "feedback.submitted": "#/components/schemas/FeedbackEvent",
+                "level.changed": "#/components/schemas/LevelEvent",
+                "query.completed": "#/components/schemas/QueryEvent",
+                "query.failed": "#/components/schemas/QueryErrorEvent",
+                "quiz.completed": "#/components/schemas/QuizEvent",
+                "reading.progress": "#/components/schemas/ProgressEvent"
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "event"
+        ],
+        "title": "EventRequest"
+      },
+      "ExperimentChange": {
+        "properties": {
+          "experimental_mode": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Experimental Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "experimental_mode"
+        ],
+        "title": "ExperimentChange"
+      },
+      "ExperimentEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "experiment.changed",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ExperimentChange"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "ExperimentEvent"
+      },
+      "Feedback": {
+        "properties": {
+          "feedback_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Feedback Id"
+          },
+          "query_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Query Id"
+          },
+          "understood": {
+            "type": "boolean",
+            "title": "Understood"
+          },
+          "suggested_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "M1",
+                  "M2",
+                  "M3"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Level"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "feedback_id",
+          "query_id",
+          "understood"
+        ],
+        "title": "Feedback"
+      },
+      "FeedbackEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "feedback.submitted",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Feedback"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "FeedbackEvent"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LevelChange": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Level"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "level"
+        ],
+        "title": "LevelChange"
+      },
+      "LevelEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "level.changed",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/LevelChange"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "LevelEvent"
+      },
+      "Progress": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Document Id"
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Number"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_id",
+          "page_number"
+        ],
+        "title": "Progress"
+      },
+      "ProgressEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "reading.progress",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/Progress"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "ProgressEvent"
+      },
+      "QueryCompleted": {
+        "properties": {
+          "experimental_mode": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Experimental Mode"
+          },
+          "request": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Request"
+          },
+          "response": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Response"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "experimental_mode",
+          "request",
+          "response"
+        ],
+        "title": "QueryCompleted"
+      },
+      "QueryErrorEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "query.failed",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/QueryFailed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "QueryErrorEvent"
+      },
+      "QueryEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "query.completed",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/QueryCompleted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "QueryEvent"
+      },
+      "QueryFailed": {
+        "properties": {
+          "query_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Query Id"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Experimental Mode"
+          },
+          "request": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Request"
+          },
+          "http_status": {
+            "type": "integer",
+            "maximum": 599.0,
+            "minimum": 400.0,
+            "title": "Http Status"
+          },
+          "error": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query_id",
+          "experimental_mode",
+          "request",
+          "http_status",
+          "error"
+        ],
+        "title": "QueryFailed"
+      },
+      "QuizCompleted": {
+        "properties": {
+          "result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Result"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "result"
+        ],
+        "title": "QuizCompleted"
+      },
+      "QuizEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "event_type": {
+            "type": "string",
+            "const": "quiz.completed",
+            "title": "Event Type"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/QuizCompleted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "event_type",
+          "payload"
+        ],
+        "title": "QuizEvent"
+      },
+      "Receipt": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "replayed": {
+            "type": "boolean",
+            "title": "Replayed"
+          },
+          "attempt_id": {
+            "type": "string",
+            "title": "Attempt Id"
+          },
+          "attempt_number": {
+            "type": "integer",
+            "title": "Attempt Number"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "event_id",
+          "revision",
+          "replayed",
+          "attempt_id",
+          "attempt_number",
+          "request_id"
+        ],
+        "title": "Receipt"
+      },
+      "RestoreRequest": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions"
+        ],
+        "title": "RestoreRequest"
+      },
+      "RestoreResponse": {
+        "properties": {
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionSnapshot"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "receipt",
+          "session"
+        ],
+        "title": "RestoreResponse"
+      },
+      "SavedFeedback": {
+        "properties": {
+          "feedback_id": {
+            "type": "string",
+            "title": "Feedback Id"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "query_id": {
+            "type": "string",
+            "title": "Query Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "understood": {
+            "type": "boolean",
+            "title": "Understood"
+          },
+          "suggested_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "M1",
+                  "M2",
+                  "M3"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Level"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "answer_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Answer Level"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "title": "Experimental Mode"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "feedback_id",
+          "session_id",
+          "query_id",
+          "event_id",
+          "understood",
+          "suggested_level",
+          "created_at",
+          "answer_level",
+          "experimental_mode",
+          "versions",
+          "occurred_at"
+        ],
+        "title": "SavedFeedback"
+      },
+      "SavedQuery": {
+        "properties": {
+          "query_id": {
+            "type": "string",
+            "title": "Query Id"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "insufficient_evidence",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "requested_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Requested Level"
+          },
+          "answer_level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "M1",
+                  "M2",
+                  "M3"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer Level"
+          },
+          "request": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Request"
+          },
+          "response": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "http_status": {
+            "type": "integer",
+            "title": "Http Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "title": "Experimental Mode"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query_id",
+          "session_id",
+          "event_id",
+          "status",
+          "requested_level",
+          "answer_level",
+          "request",
+          "response",
+          "error",
+          "http_status",
+          "created_at",
+          "experimental_mode",
+          "versions",
+          "occurred_at"
+        ],
+        "title": "SavedQuery"
+      },
+      "SavedQuiz": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "title": "Attempt Id"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Result"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "title": "Experimental Mode"
+          },
+          "current_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Current Level"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "session_id",
+          "event_id",
+          "result",
+          "created_at",
+          "experimental_mode",
+          "current_level",
+          "versions",
+          "occurred_at"
+        ],
+        "title": "SavedQuiz"
+      },
+      "SessionCreate": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Event Id"
+          },
+          "occurred_at": {
+            "type": "string",
+            "title": "Occurred At"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "session_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Session Id"
+          },
+          "document_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Document Id"
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page Number",
+            "default": 1
+          },
+          "current_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Current Level",
+            "default": "M1"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Experimental Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_id",
+          "occurred_at",
+          "versions",
+          "session_id",
+          "document_id",
+          "experimental_mode"
+        ],
+        "title": "SessionCreate"
+      },
+      "SessionList": {
+        "properties": {
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/SessionSummary"
+            },
+            "type": "array",
+            "title": "Sessions"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sessions",
+          "limit",
+          "offset"
+        ],
+        "title": "SessionList"
+      },
+      "SessionSnapshot": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "page_number": {
+            "type": "integer",
+            "title": "Page Number"
+          },
+          "current_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Current Level"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "title": "Experimental Mode"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "document": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Document"
+          },
+          "document_status": {
+            "type": "string",
+            "title": "Document Status"
+          },
+          "page": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Page"
+          },
+          "queries": {
+            "items": {
+              "$ref": "#/components/schemas/SavedQuery"
+            },
+            "type": "array",
+            "title": "Queries"
+          },
+          "feedback": {
+            "items": {
+              "$ref": "#/components/schemas/SavedFeedback"
+            },
+            "type": "array",
+            "title": "Feedback"
+          },
+          "quizzes": {
+            "items": {
+              "$ref": "#/components/schemas/SavedQuiz"
+            },
+            "type": "array",
+            "title": "Quizzes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "document_id",
+          "page_number",
+          "current_level",
+          "experimental_mode",
+          "revision",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "versions",
+          "document",
+          "document_status",
+          "page",
+          "queries",
+          "feedback",
+          "quizzes"
+        ],
+        "title": "SessionSnapshot"
+      },
+      "SessionSummary": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "page_number": {
+            "type": "integer",
+            "title": "Page Number"
+          },
+          "current_level": {
+            "type": "string",
+            "enum": [
+              "M1",
+              "M2",
+              "M3"
+            ],
+            "title": "Current Level"
+          },
+          "experimental_mode": {
+            "type": "string",
+            "title": "Experimental Mode"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "document_id",
+          "page_number",
+          "current_level",
+          "experimental_mode",
+          "revision",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SessionSummary"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Versions": {
+        "properties": {
+          "contract": {
+            "type": "string",
+            "const": "t18.v1",
+            "title": "Contract",
+            "default": "t18.v1"
+          },
+          "app": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "App"
+          },
+          "pipeline": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pipeline"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "app"
+        ],
+        "title": "Versions"
+      }
+    }
+  }
+}
