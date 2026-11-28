@@ -1,7 +1,7 @@
-import { mkdtempSync, rmdirSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { removeDatabase, startServer } from './server-control.mjs';
+import { removeDatabase, removeTestDirectory, startServer } from './server-control.mjs';
 
 // Launch the real FastAPI server against a temporary DB, never the user's DB.
 export default async function setup() {
@@ -11,6 +11,6 @@ export default async function setup() {
   return async () => {
     await server.stop();
     removeDatabase(databasePath);
-    rmdirSync(directory);
+    removeTestDirectory(directory);
   };
 }

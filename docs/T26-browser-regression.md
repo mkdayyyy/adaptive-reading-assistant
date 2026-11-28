@@ -1,5 +1,7 @@
 # T26 – Bộ kiểm tra hồi quy trên trình duyệt
 
+Trên nhánh T30, các bước chạy và kết quả dưới đây được giữ làm lịch sử T26. Ca R6-1 đã đối chiếu với T25: reload khôi phục đề nghị chưa xác nhận, mức chưa đổi; ca R7-1 chặn phản hồi operation thay vì API cũ. Kết quả mới xem [T30](T30.md) và [checklist](t30/CHECKLIST.md).
+
 Chạy lại sau mỗi lần tích hợp hoặc sửa lỗi. Bộ kiểm tra dùng Playwright, server FastAPI thật ở chế độ `API_MODE=mock`, và cơ sở dữ liệu SQLite tạm (không đụng DB của người dùng).
 
 ## Cách chạy

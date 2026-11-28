@@ -23,12 +23,14 @@ def main():
     parser.add_argument("--mode", choices=("mock", "rag"), default="mock")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
+    parser.add_argument("--runtime", type=Path, help="Separate raw rehearsal logs and upload indexes from the app/research runtime")
     args = parser.parse_args()
     load_dotenv(args.env_file)
     if args.mode == "rag" and os.getenv("GEMINI_API_KEY", "") in ("", "YOUR_KEY_HERE"):
         raise SystemExit("Set GEMINI_API_KEY locally first. This runner never falls back to mock.")
     output = args.output or ROOT / "docs/t25/evidence" / args.mode
     output.mkdir(parents=True, exist_ok=True)
+    runtime = (args.runtime or output / "runtime").resolve()
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
@@ -59,6 +61,8 @@ def main():
         @contextmanager
         def server():
             env = {**os.environ, "API_MODE": args.mode, "DATABASE_PATH": str(Path(temporary) / "app.sqlite"),
+                   "UPLOAD_DIRECTORY": str(Path(temporary) / "uploads"), "RAG_RUNTIME_DIR": str(runtime),
+                   "RESEARCH_DATASET": "rehearsal", "RESEARCH_RUN_ID": "t30-http-" + args.mode,
                    "PYTHONIOENCODING": "utf-8"}
             with (output / "server.txt").open("a", encoding="utf-8") as log:
                 process = subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.app:app", "--port", str(port),

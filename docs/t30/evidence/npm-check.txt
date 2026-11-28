@@ -1,0 +1,70 @@
+
+> nhom4-course-reading-assistant@0.1.0 check
+> npm run contract:check && npm run verify:sources && npm run verify:library && npm run syntax:check && npm test
+
+
+> nhom4-course-reading-assistant@0.1.0 contract:check
+> node scripts/python.mjs scripts/build-pilot-contracts.py --check && node scripts/generate-openapi.mjs --check
+
+OpenAPI matches shared JSON schemas.
+
+> nhom4-course-reading-assistant@0.1.0 verify:sources
+> node scripts/verify-fixture.mjs
+
+Fixture verified: 2 pages, 4 exact PDF quotations and bounding boxes.
+SHA-256: 7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3
+
+> nhom4-course-reading-assistant@0.1.0 verify:library
+> node scripts/python.mjs scripts/build-library-metadata.py --check
+
+Library metadata is current.
+
+> nhom4-course-reading-assistant@0.1.0 syntax:check
+> node scripts/check-syntax.mjs
+
+Syntax OK: 26 JS modules, 43 Python files.
+
+> nhom4-course-reading-assistant@0.1.0 test
+> npm run test:api && npm run test:frontend
+
+
+> nhom4-course-reading-assistant@0.1.0 test:api
+> node scripts/python.mjs -m unittest discover -s tests -p test_*.py
+
+.............................................................................B\u1ecf qua l\u01b0\u1ee3t quiz None: kh�ng \u0111�ng contract hi\u1ec7n t\u1ea1i.
+..B\u1ecf qua l\u01b0\u1ee3t quiz legacy: kh�ng \u0111�ng contract hi\u1ec7n t\u1ea1i.
+....................................................
+----------------------------------------------------------------------
+Ran 131 tests in 31.674s
+
+OK
+
+> nhom4-course-reading-assistant@0.1.0 test:frontend
+> node --test tests/*.test.mjs
+
+✔ not understood proposes a higher level and never changes the selected level itself (1.3203ms)
+✔ understood proposes a shorter level with a reason (0.8671ms)
+✔ lock suppresses the proposal but still explains it (0.1434ms)
+✔ edge levels and already-selected targets produce no proposal (0.1897ms)
+✔ levels the backend cannot serve (RAG supports only M1) are not proposed (0.1362ms)
+✔ reason mentions the missing quiz only for documents without one (0.1285ms)
+✔ the reference level is the answer level, not the current selection (late answer) (0.1186ms)
+✔ level mismatch note appears only when the answer level differs from the selection (0.1593ms)
+✔ a recommendation is active only for its own answer and while the selection differs (0.1798ms)
+✔ stored preferences are validated (0.8192ms)
+✔ PDF source rectangles survive zoom, rotation and inverse viewport mapping (55.3469ms)
+✔ invalid geometry fails instead of silently placing highlights (0.6132ms)
+✔ a quiz source opens only the same document, passage ID and physical page (1.5145ms)
+✔ page labels keep the physical page first and show a different original page (0.1715ms)
+✔ answers are built only for a complete set (0.7064ms)
+✔ attempt requests carry the document and omit unselected scope (0.1776ms)
+✔ source choices follow the chosen topic (0.2136ms)
+✔ labels and messages are readable (0.2484ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.1597

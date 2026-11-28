@@ -42,6 +42,9 @@ def stable_id(operation_id, suffix):
 class PilotService:
     def __init__(self, app, store, mode, root):
         self.app, self.store, self.mode = app, store, mode
+        self.run_context = {"dataset": os.getenv("RESEARCH_DATASET", "development"),
+                            "run_id": os.getenv("RESEARCH_RUN_ID", "local"),
+                            "release_id": os.getenv("RESEARCH_RELEASE_ID", "unfrozen")}
         self.tasks = set()
         self.timeout = float(os.getenv("PILOT_OPERATION_TIMEOUT_SECONDS", "240"))
         if not 0 < self.timeout <= 600:
@@ -49,7 +52,7 @@ class PilotService:
         prompt_files = sorted((root / "generation/rag_generation/prompts").glob("*.txt"))
         prompt_hash = hashlib.sha256(b"".join(path.read_bytes() for path in prompt_files)).hexdigest()
         model = getattr(getattr(app.state.pipeline, "config", None), "model", "adapter-unspecified") if mode == "rag" else "mock"
-        self.versions = {"app": "T25:1.0.0", "contract": "t18.v1",
+        self.versions = {"app": "T30:1.0.0-rc1", "contract": "t18.v1",
                          "pipeline": hashlib.sha256((root / "backend/pipeline.py").read_bytes()).hexdigest(),
                          "model": "configured:" + model, "prompt": prompt_hash}
 
@@ -98,6 +101,16 @@ class PilotService:
                 created = False
             else:
                 payload = dict(value.payload)
+                from .contracts import ContractError, validate
+                try:
+                    if value.kind == "feedback":
+                        from pydantic import TypeAdapter
+                        TypeAdapter(Identifier).validate_python(payload.get("query_id"), strict=True)
+                        validate("FeedbackRequest", {k: v for k, v in payload.items() if k != "query_id"})
+                    elif value.kind == "quiz":
+                        validate("QuizAttemptRequest", payload)
+                except (ValueError, ContractError) as exc:
+                    raise SessionError(422, "VALIDATION_ERROR", "Nội dung thao tác không khớp contract.") from exc
                 if value.kind == "question":
                     payload.update(document_id=state["document_id"], level="M1" if state["experimental_mode"] == "baseline_m1" else state["current_level"])
                     from .pipeline import QuestionInput
@@ -151,7 +164,7 @@ class PilotService:
         if row["kind"] == "question":
             event = t16_event(**envelope, experimental_mode=context["mode"], request=context["payload"],
                               status_code=row["http_status"], response=result,
-                              fallback_query_id="client:" + operation_id)
+                              fallback_query_id="client:" + stable_id(operation_key, "query"))
         elif (row["kind"] == "quiz" and row["http_status"] != 201) or (row["kind"] == "feedback" and row["http_status"] != 200):
             # The delivery ledger retains unsuccessful quiz/feedback requests.
             event = None
@@ -233,6 +246,7 @@ def install_pilot(app, session_app, root):
     def config():
         pilot = service()
         return {"api_mode": pilot.mode, "versions": pilot.versions, "levels": ["M1", "M2", "M3"],
+                "run_context": pilot.run_context,
                 "policy": pilot.store.adaptation_policy.model_dump(), "operation_timeout_seconds": pilot.timeout}
 
     @router.post("/sessions/{session_id}/operations", status_code=202, response_model=OperationResponse,
@@ -256,7 +270,7 @@ def install_pilot(app, session_app, root):
         pilot = service()
         pilot.store.snapshot(user, session_id)
         # Operation deliveries use the common T18 export columns for CSV/JSONL.
-        def rows():
+        def records():
             yield from pilot.store.export_rows(user, session_id)
             with pilot.store.connection() as db:
                 for row in db.execute("SELECT * FROM pilot_operations WHERE user_id=? AND session_id=? ORDER BY created_at,operation_id", (user, session_id)):
@@ -277,6 +291,9 @@ def install_pilot(app, session_app, root):
                     attempts[operation_id] = attempts.get(operation_id, 0) + 1
                     value.update(record_type="operation_request", event_id=operation_id, request_id=operation_id, attempt_number=attempts[operation_id])
                     yield value
+        def rows():
+            for row in records():
+                yield {**row, **pilot.run_context}
         return StreamingResponse(export_lines(rows(), format), media_type="text/csv" if format == "csv" else "application/x-ndjson",
                                  headers={"Cache-Control": "no-store", "Content-Disposition": f'attachment; filename="pilot-logs.{format}"'})
 

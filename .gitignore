@@ -22,5 +22,7 @@ coverage/
 .DS_Store
 
 data/rag-runtime/
+data/rehearsal/
+data/research/
 output/
 *.egg-info/

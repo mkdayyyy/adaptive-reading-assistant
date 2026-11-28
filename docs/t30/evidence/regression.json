@@ -1,0 +1,21 @@
+{
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "passed": true,
+  "backend": {
+    "passed": 131,
+    "skipped": 0
+  },
+  "frontend_unit": {
+    "passed": 18
+  },
+  "browser_mock": {
+    "passed": 33
+  },
+  "checks": [
+    "contract",
+    "PDF fixture",
+    "PDF library",
+    "syntax",
+    "research snapshot integrity"
+  ]
+}

@@ -3,7 +3,7 @@
   "task_id": "T19",
   "title": "HCI and DSA Practice Quiz Bank",
   "language": "vi",
-  "status": "draft_pending_bao_answer_key_review",
+  "status": "approved_for_practice",
   "usage": "practice_only_not_technical_evaluation",
   "derived_from": "t03.quiz.v1 (T11 quiz bank); T19 adds document SHA-256, page offsets and evidence quotes",
   "documents": [
@@ -494,5 +494,10 @@
         "tradeoff"
       ]
     }
-  ]
+  ],
+  "approval": {
+    "confirmed_by": "project user",
+    "confirmed_on": "2026-11-28",
+    "source": "T30 conversation confirmation; no answer text changed"
+  }
 }

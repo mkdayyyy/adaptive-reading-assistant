@@ -1,0 +1,96 @@
+INFO:     Started server process [19888]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53226 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53228 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/718f9042-1e9e-477a-ba52-95134bb6e6cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/718f9042-1e9e-477a-ba52-95134bb6e6cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/718f9042-1e9e-477a-ba52-95134bb6e6cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/718f9042-1e9e-477a-ba52-95134bb6e6cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/718f9042-1e9e-477a-ba52-95134bb6e6cd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/documents/hci-the-human/sources HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/d4b3b48e-9144-4a44-bd8f-fbbad5fe67df HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/57d3ca07-1a36-4e96-a524-05ba8f31b145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/events HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/quizzes?document_id=hci-the-human&topic_id=hci.recall-recognition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/b955f1db-4c93-44d7-90f6-61c36a2c3b16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/0143d730-1438-4bdc-af9b-42a1902fb362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/420b3645-94c4-4821-b740-4e66fe594f1c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/operations HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/pilot/operations/fe4cc77e-9013-46b0-8598-0085201ee4c7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /api/v1/documents/upload HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53228 - "GET /api/v1/quizzes/catalog?document_id=7e4b5f3b3819b0b16d87b9a5fc5e094c05103de32c5eec1eb1505d02549bc8b3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d HTTP/1.1" 200 OK
+INFO:     Started server process [8224]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:53226 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60168 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60168 - "POST /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/restore HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60168 - "GET /api/v1/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/adaptation HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60168 - "GET /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/logs?format=csv HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60168 - "GET /api/v1/pilot/sessions/retest-39fc9a16-fe34-47bc-a231-73da167a7c2d/logs?format=jsonl HTTP/1.1" 200 OK

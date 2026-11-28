@@ -169,7 +169,12 @@ test('R6-1 [BLOCKING] the level never changes without confirmation, even after f
   await page.reload();
   await expect(page.locator('#ask-button')).toBeEnabled();
   await expect(page.locator('#level')).toHaveValue('M1');
+  // T25 persists a pending proposal with the session; restoring it must not apply it.
+  await expect(page.getByTestId('adaptation-prompt')).toBeVisible();
+  await expect(page.getByTestId('answer-level')).toHaveText('M1');
+  await page.getByTestId('dismiss-level').click();
   await expect(page.getByTestId('adaptation-prompt')).toBeHidden();
+  await expect(page.locator('#level')).toHaveValue('M1');
   await page.evaluate((key) => localStorage.removeItem(key), PREFS_KEY);
 });
 
@@ -178,14 +183,18 @@ test('R7-1 [MOCK] while an answer is pending the ask button is locked and the la
   await expect(page.locator('#ask-button')).toBeEnabled();
   let release;
   const gate = new Promise((resolve) => { release = resolve; });
-  await page.route('**/api/v1/questions', async (route) => {
-    if (route.request().method() !== 'POST') return route.continue();
-    await gate;
-    return route.continue();
+  let arrived;
+  const held = new Promise((resolve) => { arrived = resolve; });
+  await page.route('**/api/v1/pilot/**/operations**', async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    if (body.kind === 'question' && body.status === 'completed') { arrived(); await gate; }
+    return route.fulfill({ response });
   });
   await page.locator('#level').selectOption('M1');
   await page.locator('#question').fill('Khả năng quan sát trạng thái hệ thống là gì?');
   await page.locator('#ask-button').click();
+  await held;
   await expect(page.locator('#ask-button')).toBeDisabled(); // a second overlapping question cannot be sent
   await page.locator('#level').selectOption('M3');
   release();

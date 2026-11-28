@@ -1,5 +1,7 @@
 import { spawn } from 'node:child_process';
-import { existsSync, unlinkSync } from 'node:fs';
+import { existsSync, unlinkSync, rmSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { pythonCommand, projectRoot } from '../../scripts/python.mjs';
 
 // Run the real FastAPI app against a database path chosen by the caller, never the user's DB.
@@ -8,7 +10,10 @@ export async function startServer({ port, databasePath, mode = process.env.T25_E
   const { command, prefix } = pythonCommand();
   const child = spawn(command, [...prefix, 'scripts/e2e-server.py'], {
     cwd: projectRoot,
-    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATABASE_PATH: databasePath, API_MODE: mode, PYTHONIOENCODING: 'utf-8' },
+    env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DATABASE_PATH: databasePath, API_MODE: mode, PYTHONIOENCODING: 'utf-8',
+      UPLOAD_DIRECTORY: join(dirname(databasePath), 'uploads'),
+      RAG_RUNTIME_DIR: process.env.T30_E2E_RUNTIME || join(dirname(databasePath), 'rag-runtime'),
+      RESEARCH_DATASET: 'rehearsal', RESEARCH_RUN_ID: 'browser-retest', RESEARCH_RELEASE_ID: process.env.RESEARCH_RELEASE_ID || 'candidate' },
     stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true,
   });
   let output = '';
@@ -50,4 +55,12 @@ export function removeDatabase(databasePath) {
   for (const suffix of ['', '-wal', '-shm']) {
     if (existsSync(databasePath + suffix)) unlinkSync(databasePath + suffix);
   }
+}
+
+export function removeTestDirectory(directory) {
+  const target = resolve(directory);
+  if (dirname(target) !== resolve(tmpdir()) || !/^nhom4-(e2e|restart)-/.test(basename(target))) {
+    throw new Error('Refusing to remove a directory outside the named test temp directories.');
+  }
+  rmSync(target, { recursive: true });
 }

@@ -75,7 +75,6 @@ async function rawApi(path, options = {}) {
 }
 
 const pilot = createPilotClient({ request: rawApi, onState: applySessionState });
-let progressTimer;
 
 async function api(path, options = {}) {
   if (pilot.ready && options.method === 'POST') {
@@ -126,9 +125,9 @@ function applySessionState({ session, adaptation }) {
 
 function scheduleProgress() {
   if (!state.ready || !pilot.ready) return;
-  clearTimeout(progressTimer);
-  progressTimer = setTimeout(() => pilot.progress(state.document.id, state.page)
-    .catch((error) => setStatus(error.message, true, () => pilot.progress(state.document.id, state.page))), 200);
+  // progress() persists the event before its first await, including on an immediate reload.
+  pilot.progress(state.document.id, state.page)
+    .catch((error) => setStatus(error.message, true, () => pilot.progress(state.document.id, state.page)));
 }
 
 function setStatus(message = '', isError = false, retry = null) {

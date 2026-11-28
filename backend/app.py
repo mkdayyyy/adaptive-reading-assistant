@@ -138,7 +138,7 @@ def create_app(
         raise ValueError("API_MODE cần là mock hoặc rag.")
     database_path = database_path if database_path is not None else os.getenv("DATABASE_PATH", str(PROJECT_ROOT / "data/app.sqlite"))
     metadata_path = Path(metadata_path) if metadata_path is not None else PROJECT_ROOT / "data/source-metadata.json"
-    upload_directory = Path(upload_directory) if upload_directory is not None else PROJECT_ROOT / "data/uploads"
+    upload_directory = Path(upload_directory if upload_directory is not None else os.getenv("UPLOAD_DIRECTORY", PROJECT_ROOT / "data/uploads"))
     # The mock-mode library: preloaded course PDFs whose T04 metadata is committed, so
     # reader, Q&A and quiz run without the T09 index. RAG mode uses the published index.
     library_directory = Path(library_directory if library_directory is not None else os.getenv("LIBRARY_DIR", PROJECT_ROOT / "data/library"))

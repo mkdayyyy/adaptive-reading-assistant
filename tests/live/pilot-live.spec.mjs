@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-const evidence = fileURLToPath(new URL('../../docs/t25/evidence/live-browser/', import.meta.url));
+const evidence = resolve(process.env.T30_LIVE_EVIDENCE || fileURLToPath(new URL('../../docs/t25/evidence/live-browser/', import.meta.url))) + '/';
 const bank = JSON.parse(readFileSync(new URL('../../data/quiz-bank.json', import.meta.url), 'utf8'));
 const question = 'Theo slide The Human, tri giác thị giác gồm hai giai đoạn nào?';
 

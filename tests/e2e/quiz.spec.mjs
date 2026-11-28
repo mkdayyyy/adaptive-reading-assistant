@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { mkdtempSync, readFileSync, rmdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { removeDatabase, startServer } from './server-control.mjs';
+import { removeDatabase, removeTestDirectory, startServer } from './server-control.mjs';
 
 const bank = JSON.parse(readFileSync(new URL('../../data/quiz-bank.json', import.meta.url), 'utf8'));
 const answerKey = new Map(bank.questions.map((question) => [question.id, question.answer]));
@@ -162,6 +162,6 @@ test('quiz scores stay after the server restarts', async ({ browser }) => {
   } finally {
     await server?.stop();
     removeDatabase(databasePath);
-    rmdirSync(directory);
+    removeTestDirectory(directory);
   }
 });

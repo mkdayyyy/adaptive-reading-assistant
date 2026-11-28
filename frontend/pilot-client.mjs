@@ -14,6 +14,7 @@ export function createPilotClient({ request, onState }) {
   let adaptation = null;
   let config = null;
   let chain = Promise.resolve();
+  let flushing = null;
 
   function persist() {
     try { localStorage.setItem(PREFIX + user, JSON.stringify(saved)); }
@@ -21,7 +22,7 @@ export function createPilotClient({ request, onState }) {
   }
 
   function envelope() {
-    return { event_id: crypto.randomUUID(), occurred_at: new Date().toISOString(), versions: { contract: 't18.v1', app: 'T25:1.0.0' } };
+    return { event_id: crypto.randomUUID(), occurred_at: new Date().toISOString(), versions: { contract: 't18.v1', app: 'T30:1.0.0-rc1' } };
   }
 
   function call(path, options = {}) {
@@ -35,7 +36,7 @@ export function createPilotClient({ request, onState }) {
     return { session, adaptation };
   }
 
-  async function flush() {
+  async function flushPending() {
     if (!saved.session_id) return;
     while (saved.events.length) {
       const pending = saved.events[0];
@@ -59,6 +60,11 @@ export function createPilotClient({ request, onState }) {
       persist();
       await refresh();
     }
+  }
+
+  function flush() {
+    if (!flushing) flushing = flushPending().finally(() => { flushing = null; });
+    return flushing;
   }
 
   function event(eventType, payload) {

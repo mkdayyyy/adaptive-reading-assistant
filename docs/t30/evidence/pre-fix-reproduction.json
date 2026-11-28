@@ -1,0 +1,22 @@
+{
+  "source": "T25 + unadapted T26, then dedicated T30 repro tests, before fixes",
+  "T26": {
+    "passed": 10,
+    "failed": 1,
+    "failure": "R6-1 expected hidden pending proposal after reload; T25 correctly persists it"
+  },
+  "reproduced_defects": [
+    {
+      "test": "test_timeout_with_maximum_operation_id_is_persisted_and_replayable",
+      "failure": "QueryErrorEvent payload.query_id exceeds 128 characters"
+    },
+    {
+      "test": "test_malformed_feedback_is_rejected_before_claiming_operation",
+      "failure": "sqlite3.ProgrammingError binding dict query_id"
+    },
+    {
+      "test": "T30 page navigation survives immediate reload before any debounce fires",
+      "failure": "expected page 2, received page 1"
+    }
+  ]
+}

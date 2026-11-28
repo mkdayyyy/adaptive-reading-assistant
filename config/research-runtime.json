@@ -1,0 +1,11 @@
+{
+  "api_mode": "rag",
+  "workers": 1,
+  "operation_timeout_seconds": 240,
+  "generation_config": "config/generation-m1.json",
+  "adaptation_config": "config/adaptation.json",
+  "index_directory": "retrieval/index/hci-dsa-v1",
+  "bundle_directory": "retrieval/data",
+  "quiz_bank": "data/quiz-bank.json",
+  "datasets": ["rehearsal", "research"]
+}

@@ -1,0 +1,115 @@
+{
+  "mode": "rag",
+  "provider": "real Gemini",
+  "checks": [
+    {
+      "passed": true,
+      "description": "requested API mode; no fallback"
+    },
+    {
+      "passed": true,
+      "description": "PDF is available"
+    },
+    {
+      "passed": true,
+      "description": "question operation completed"
+    },
+    {
+      "passed": true,
+      "description": "answered with evidence"
+    },
+    {
+      "passed": true,
+      "description": "citation belongs to exact PDF page/source"
+    },
+    {
+      "passed": true,
+      "description": "question operation completed"
+    },
+    {
+      "passed": true,
+      "description": "same operation does not generate another answer"
+    },
+    {
+      "passed": true,
+      "description": "feedback operation completed"
+    },
+    {
+      "passed": true,
+      "description": "proposal waits for consent"
+    },
+    {
+      "passed": true,
+      "description": "accept changes level"
+    },
+    {
+      "passed": true,
+      "description": "question operation completed"
+    },
+    {
+      "passed": true,
+      "description": "baseline overrides requested M3 with M1"
+    },
+    {
+      "passed": true,
+      "description": "quiz operation completed"
+    },
+    {
+      "passed": true,
+      "description": "quiz grades and persists"
+    },
+    {
+      "passed": true,
+      "description": "quiz creates a proposal"
+    },
+    {
+      "passed": true,
+      "description": "question operation completed"
+    },
+    {
+      "passed": true,
+      "description": "selected text uses a real PDF source"
+    },
+    {
+      "passed": true,
+      "description": "question operation completed"
+    },
+    {
+      "passed": true,
+      "description": "collection retrieves the other PDF"
+    },
+    {
+      "passed": true,
+      "description": "question operation completed"
+    },
+    {
+      "passed": true,
+      "description": "real model declines unsupported EEG details"
+    },
+    {
+      "passed": true,
+      "description": "a PDF uploads and is indexed with real embeddings"
+    },
+    {
+      "passed": true,
+      "description": "uploaded PDF without quiz stays available without a borrowed quiz"
+    },
+    {
+      "passed": true,
+      "description": "process restart restores document/page/level/history/feedback/quiz"
+    },
+    {
+      "passed": true,
+      "description": "keep-level setting survives restart"
+    },
+    {
+      "passed": true,
+      "description": "csv logs export"
+    },
+    {
+      "passed": true,
+      "description": "jsonl logs export"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,40 @@
+{
+  "status": "candidate_pending_T24_T28_and_team_rehearsal",
+  "base_commits": {
+    "T25": "262bfb121c778026a5ef437cffd62c2adbb396c7",
+    "T26": "f57176750b52bf8afe599f4908cdc4c92c066c70"
+  },
+  "approvals": {
+    "quiz_answer_key": {
+      "confirmed_by": "project user",
+      "confirmed_on": "2026-11-28",
+      "evidence": "User confirmed quiz answer-key approval in the T30 conversation: rồi duyệt rồi"
+    },
+    "adaptation_policy": {
+      "confirmed_by": "project user",
+      "confirmed_on": "2026-11-28",
+      "evidence": "User confirmed the existing quiz 60%/80% thresholds in the T30 conversation"
+    }
+  },
+  "inputs": {
+    "T24": null,
+    "T28": null
+  },
+  "team_rehearsal": {
+    "confirmed_by": null,
+    "form_and_metrics_reconciled": false,
+    "evidence": null
+  },
+  "verification": {
+    "regression": {
+      "path": "docs/t30/evidence/regression.json",
+      "sha256": "099e417fda52e9069346512df269d2054b7bfbfe3a8a013f8a10978ac5741c63"
+    },
+    "live_http": {
+      "path": "docs/t30/evidence/live-http.json",
+      "sha256": "233fa8cc83b43c017b6c009e70dd0916c16b2c0e62b74a7527e71949d12f71eb"
+    },
+    "live_browser": null
+  },
+  "unresolved_blockers": null
+}

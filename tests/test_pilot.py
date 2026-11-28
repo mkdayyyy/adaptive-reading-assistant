@@ -174,6 +174,29 @@ class PilotTests(unittest.TestCase):
         result = self.submit({"operation_id": "invalid", "kind": "question", "payload": {"question": "x"}})
         self.assertEqual(result.status_code, 422)
 
+    def test_timeout_with_maximum_operation_id_is_persisted_and_replayable(self):
+        self.app.state.pilot.timeout = 0.000001
+        body = {"operation_id": "a" * 128, "kind": "question", "payload": {"question": "Phản hồi là gì?", "level": "M1"}}
+        result = self.finish(body)
+        self.assertEqual(result["http_status"], 504)
+        self.assertEqual(len(result["session"]["queries"]), 1)
+        self.assertEqual(self.finish(body)["result"], result["result"])
+
+    def test_malformed_feedback_is_rejected_before_claiming_operation(self):
+        response = self.submit({"operation_id": "bad-feedback", "kind": "feedback",
+                                "payload": {"query_id": {"invalid": "type"}, "understood": False}})
+        self.assertEqual(response.status_code, 422)
+
+    def test_export_identifies_rehearsal_run_and_release_in_jsonl_and_csv(self):
+        self.app.state.pilot.run_context = {"dataset": "rehearsal", "run_id": "t30-check", "release_id": "frozen-fixture"}
+        self.operation()
+        for format in ("csv", "jsonl"):
+            response = self.client.get(f"{BASE}/pilot/sessions/{self.sid}/logs?format={format}", headers=self.headers)
+            rows = list(csv.DictReader(io.StringIO(response.text))) if format == "csv" else [json.loads(line) for line in response.text.splitlines()]
+            self.assertTrue(rows)
+            for row in rows:
+                self.assertEqual((row["dataset"], row["run_id"], row["release_id"]), ("rehearsal", "t30-check", "frozen-fixture"))
+
 
 class TestEmbedder:
     model, dimensions = "gemini-embedding-2", 3072

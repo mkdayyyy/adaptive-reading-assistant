@@ -1,0 +1,27 @@
+PASS requested API mode; no fallback
+PASS PDF is available
+PASS question operation completed
+PASS answered with evidence
+PASS citation belongs to exact PDF page/source
+PASS question operation completed
+PASS same operation does not generate another answer
+PASS feedback operation completed
+PASS proposal waits for consent
+PASS accept changes level
+PASS question operation completed
+PASS baseline overrides requested M3 with M1
+PASS quiz operation completed
+PASS quiz grades and persists
+PASS quiz creates a proposal
+PASS question operation completed
+PASS selected text uses a real PDF source
+PASS question operation completed
+PASS collection retrieves the other PDF
+PASS question operation completed
+PASS real model declines unsupported EEG details
+PASS a PDF uploads and is indexed with real embeddings
+PASS uploaded PDF without quiz stays available without a borrowed quiz
+PASS process restart restores document/page/level/history/feedback/quiz
+PASS keep-level setting survives restart
+PASS csv logs export
+PASS jsonl logs export

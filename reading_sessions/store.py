@@ -378,7 +378,7 @@ class SessionStore:
 EXPORT_FIELDS = ["record_type", "sequence", "user_id", "session_id", "event_id", "query_id", "request_id",
                  "attempt_id", "attempt_number", "event_type", "revision", "occurred_at", "recorded_at",
                  "experimental_mode", "current_level", "answer_level", "versions_json", "payload_json",
-                 "outcome", "http_status", "detail", "adaptation_result_json"]
+                 "outcome", "http_status", "detail", "adaptation_result_json", "dataset", "run_id", "release_id"]
 
 
 def export_lines(rows, format):
