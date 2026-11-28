@@ -1,0 +1,13 @@
+{
+  "id": "38ad516b-fb5b-4678-90d5-b084535f5f07",
+  "document_id": "hci-the-human",
+  "question": "Chỉ dựa vào tài liệu này, hãy đưa kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG.",
+  "level": "M1",
+  "mode": "rag",
+  "scope": "document",
+  "status": "insufficient_evidence",
+  "answer": "Tài liệu hiện tại không đề cập đến kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG. Xin vui lòng bổ sung đoạn, trang hoặc tài liệu có chứa thông tin về vấn đề này.",
+  "citations": [],
+  "generation_id": "f9c65fc44f8f436e9e0daa61219fb429",
+  "created_at": "2026-11-28T06:08:10.657Z"
+}

@@ -1,0 +1,50 @@
+
+Running 1 test using 1 worker
+
+(node:15656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\live\pilot-live.spec.mjs:10:1 › T25 real Gemini: source, quiz, consent M2/M3, reject, hold, baseline and restore (4.5m)
+
+
+  1) tests\live\pilot-live.spec.mjs:10:1 › T25 real Gemini: source, quiz, consent M2/M3, reject, hold, baseline and restore 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('answer-level')
+    Expected: "M2"
+    Received: "M1"
+    Timeout:  240000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('answer-level') with timeout 240000ms
+      - waiting for getByTestId('answer-level')
+        477 × locator resolved to <span id="answer-level" class="answer-level" data-testid="answer-level">M1</span>
+            - unexpected value "M1"
+
+
+      22 |     await page.locator('#ask-button').click();
+      23 |     await expect(page.locator('#ask-button')).toBeEnabled();
+    > 24 |     await expect(page.getByTestId('answer-level')).toHaveText(level);
+         |                                                    ^
+      25 |     await expect(page.locator('#global-status.error')).toBeHidden();
+      26 |   }
+      27 |
+        at ask (F:\Hoc_Tap_UET\Tuong_tac_nguoi_may\tmp\t30-research\tests\live\pilot-live.spec.mjs:24:52)
+        at F:\Hoc_Tap_UET\Tuong_tac_nguoi_may\tmp\t30-research\tests\live\pilot-live.spec.mjs:46:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\playwright-live-results\pilot-live-T25-real-Gemini-6748f-t-hold-baseline-and-restore\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp\playwright-live-results\pilot-live-T25-real-Gemini-6748f-t-hold-baseline-and-restore\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp\playwright-live-results\pilot-live-T25-real-Gemini-6748f-t-hold-baseline-and-restore\trace.zip
+    Usage:
+
+        npx playwright show-trace tmp\playwright-live-results\pilot-live-T25-real-Gemini-6748f-t-hold-baseline-and-restore\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\live\pilot-live.spec.mjs:10:1 › T25 real Gemini: source, quiz, consent M2/M3, reject, hold, baseline and restore 

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "source_commit": "bd48217",
+  "checks": [
+    "Fresh detached git checkout",
+    "Runtime archive installed all 17 files without calling embeddings",
+    "Source/runtime/environment manifest verification passed after checkout"
+  ]
+}

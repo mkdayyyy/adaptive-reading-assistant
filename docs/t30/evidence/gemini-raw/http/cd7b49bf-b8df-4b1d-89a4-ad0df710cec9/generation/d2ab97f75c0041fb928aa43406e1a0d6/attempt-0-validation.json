@@ -1,0 +1,7 @@
+{
+  "valid": false,
+  "issues": [
+    "answer: String should have at least 1 character"
+  ],
+  "candidate_text": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"\",\n  \"citations\": []\n}"
+}

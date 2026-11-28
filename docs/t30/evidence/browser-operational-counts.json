@@ -1,0 +1,29 @@
+{
+  "schema": "t30.operational-counts.v1",
+  "note": "Counts of immutable events, not T24 research metrics. Quiz totals include retakes; deliveries are never counted as new answers.",
+  "sessions": [
+    {
+      "user_id": "participant-9497371d-6e98-47c1-9a40-921de61d6bad",
+      "session_id": "aa4da93d-669d-420e-b61d-606146247013",
+      "completed_queries": 5,
+      "failed_queries": 0,
+      "insufficient_evidence": 1,
+      "feedback": 4,
+      "understood_feedback": 1,
+      "quiz_attempts": 1,
+      "quiz_correct": 0,
+      "quiz_total": 1,
+      "operation_deliveries": 10,
+      "repeat_deliveries": 0,
+      "levels": {
+        "M1": 3,
+        "M2": 1,
+        "M3": 1
+      },
+      "modes": {
+        "adaptive": 3,
+        "baseline_m1": 2
+      }
+    }
+  ]
+}

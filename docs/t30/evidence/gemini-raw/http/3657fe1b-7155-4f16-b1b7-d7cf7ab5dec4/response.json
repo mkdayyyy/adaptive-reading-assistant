@@ -1,0 +1,54 @@
+{
+  "id": "3657fe1b-7155-4f16-b1b7-d7cf7ab5dec4",
+  "document_id": "hci-the-human",
+  "question": "Theo tài liệu Elementary Sorts, selection sort chọn phần tử tiếp theo như thế nào?",
+  "level": "M1",
+  "mode": "rag",
+  "scope": "collection",
+  "status": "answered",
+  "answer": "Thuật toán selection sort duyệt qua từng chỉ số i để tìm chỉ số min của phần tử nhỏ nhất còn lại trong mảng. Sau đó, thuật toán tiến hành đổi chỗ các phần tử tại vị trí i và min cho nhau.",
+  "citations": [
+    {
+      "id": "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894",
+      "document_id": "dsa-elementary-sorts",
+      "file_name": "dsa-elementary-sorts.pdf",
+      "pdf_url": "/files/dsa-elementary-sorts.pdf",
+      "page_number": 1,
+      "original_page_number": 19,
+      "text": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.",
+      "section": "Selection sort demo",
+      "bbox": {
+        "x": 72.49999799999999,
+        "y": 158.99999799999998,
+        "width": 772.7735040000002,
+        "height": 154.4274370000001
+      },
+      "bounding_boxes": [
+        {
+          "x": 72.49999899999999,
+          "y": 158.99999899999997,
+          "width": 682.0925020000002,
+          "height": 34.00000200000006
+        },
+        {
+          "x": 75.99999899999999,
+          "y": 205.25040099999998,
+          "width": 769.2735020000002,
+          "height": 53.333333000000074
+        },
+        {
+          "x": 75.99999899999999,
+          "y": 260.09410099999997,
+          "width": 601.4385020000002,
+          "height": 53.3333330000001
+        }
+      ],
+      "coordinate_system": "pdf_points_top_left",
+      "quote": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.",
+      "quote_start": 0,
+      "quote_end": 131
+    }
+  ],
+  "generation_id": "0fd4e942968c437c9c2cb0181666ba64",
+  "created_at": "2026-11-28T06:00:19.637Z"
+}

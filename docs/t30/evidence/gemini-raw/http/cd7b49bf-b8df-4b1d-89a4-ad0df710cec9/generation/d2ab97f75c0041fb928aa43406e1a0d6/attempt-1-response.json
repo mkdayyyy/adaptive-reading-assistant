@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-28T06:00:29.363883+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"insufficient_evidence\\\",\\n  \\\"answer\\\": \\\"Tài liệu hiện tại không đề cập đến kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG. Vui lòng bổ sung đoạn tài liệu chứa thông tin về mô hình mạng neural và siêu tham số này.\\\",\\n  \\\"citations\\\": []\\n}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3vrrG2s+qtmm/LeyhU1aEvOAoMGTJdO+0uCgi8KGwydYYZ73zC1DVV5L9LjqLEU7k0tteXDkwPPd7iLNwkEwyLdqlXkORbE8XAr5P3cNO/fZ0wepsNSPeyM+j0rQ6dxBg2vj4w80BtL0p1D0bO0YmPfQpuRVZIHKzRf+EXZGeQN+T98iUuJGMVLH+G43gKe\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1570,\n    \"candidatesTokenCount\": 74,\n    \"totalTokenCount\": 1644,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1570\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"_W0Ka5DsDuLT2roPqpC5sA4\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"Tài liệu hiện tại không đề cập đến kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG. Vui lòng bổ sung đoạn tài liệu chứa thông tin về mô hình mạng neural và siêu tham số này.\",\n  \"citations\": []\n}",
+              "thoughtSignature": "EpYBCpMBAVjVB3vrrG2s+qtmm/LeyhU1aEvOAoMGTJdO+0uCgi8KGwydYYZ73zC1DVV5L9LjqLEU7k0tteXDkwPPd7iLNwkEwyLdqlXkORbE8XAr5P3cNO/fZ0wepsNSPeyM+j0rQ6dxBg2vj4w80BtL0p1D0bO0YmPfQpuRVZIHKzRf+EXZGeQN+T98iUuJGMVLH+G43gKe"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1570,
+      "candidatesTokenCount": 74,
+      "totalTokenCount": 1644,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1570
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "_W0Ka5DsDuLT2roPqpC5sA4"
+  },
+  "latency_ms": 1223.077
+}

@@ -1,0 +1,338 @@
+{
+  "generation_id": "f9c65fc44f8f436e9e0daa61219fb429",
+  "created_at": "2026-11-28T06:08:09.512479+00:00",
+  "input": {
+    "question": "Chỉ dựa vào tài liệu này, hãy đưa kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG.",
+    "document_id": "hci-the-human",
+    "selected_source_id": null,
+    "selected_text": null,
+    "level": "M1",
+    "sources": [
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0036-c0002-ba658789cfc5",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 36,
+        "original_page_number": 36,
+        "text": "“Negative affect can make it harder to do even easy tasks; positive\naffect can make it easier to do difficult tasks”",
+        "section": "Emotion (cont.)",
+        "bbox": {
+          "x": 111.23624799999999,
+          "y": 437.4727209999999,
+          "width": 646.9271330000003,
+          "height": 61.55844300000013
+        },
+        "bounding_boxes": [
+          {
+            "x": 111.23624899999999,
+            "y": 437.4727219999999,
+            "width": 646.9271310000003,
+            "height": 21.959888000000152
+          },
+          {
+            "x": 135.96256999999997,
+            "y": 477.07127599999995,
+            "width": 432.2364060000002,
+            "height": 21.959887000000098
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0036-c0003-f9c9bb8866aa",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 36,
+        "original_page_number": 36,
+        "text": "(Donald Norman)",
+        "section": "Emotion (cont.)",
+        "bbox": {
+          "x": 633.4768829999999,
+          "y": 514.0823379999999,
+          "width": 134.99827600000017,
+          "height": 17.639920000000192
+        },
+        "bounding_boxes": [
+          {
+            "x": 633.4768839999999,
+            "y": 514.0823389999999,
+            "width": 134.99827400000018,
+            "height": 17.639918000000197
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0037-c0001-649a16e06dfc",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 37,
+        "original_page_number": 37,
+        "text": " Implications for interface design\n stress will increase the difficulty of problem solving\n relaxed users will be more forgiving of shortcomings\nin design\n aesthetically pleasing and rewarding interfaces will\nincrease positive affect",
+        "section": "Emotion (cont.)",
+        "bbox": {
+          "x": 71.63356699999999,
+          "y": 159.47135599999996,
+          "width": 671.7912820000003,
+          "height": 361.1445580000002
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63356799999998,
+            "y": 159.47135699999998,
+            "width": 463.5652290000002,
+            "height": 30.870773000000046
+          },
+          {
+            "x": 111.24158599999998,
+            "y": 247.12810199999998,
+            "width": 614.9150710000002,
+            "height": 26.400033000000096
+          },
+          {
+            "x": 111.24158599999998,
+            "y": 329.4477499999999,
+            "width": 632.1832620000002,
+            "height": 26.400033000000125
+          },
+          {
+            "x": 135.95757999999998,
+            "y": 370.73646799999995,
+            "width": 105.75852400000007,
+            "height": 26.400033000000125
+          },
+          {
+            "x": 111.24158599999998,
+            "y": 453.05607599999996,
+            "width": 616.8322650000002,
+            "height": 26.40003200000007
+          },
+          {
+            "x": 135.95757999999998,
+            "y": 494.21587999999997,
+            "width": 268.7777790000002,
+            "height": 26.400033000000125
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0036-c0001-670ec26e5864",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 36,
+        "original_page_number": 36,
+        "text": " The biological response to physical stimuli is called\naffect\n Affect influences how we respond to situations\n positive  creative problem solving\n negative  narrow thinking",
+        "section": "Emotion (cont.)",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 162.62933899999996,
+          "width": 625.8288180000003,
+          "height": 217.78184300000012
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 162.62933999999998,
+            "width": 625.8288160000003,
+            "height": 26.426433000000035
+          },
+          {
+            "x": 101.39777699999999,
+            "y": 210.17063999999996,
+            "width": 64.33687700000006,
+            "height": 26.400033000000068
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 273.50174699999997,
+            "width": 571.2162210000002,
+            "height": 26.42643300000009
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 318.67702799999995,
+            "width": 370.2065440000001,
+            "height": 22.1355660000001
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 358.27561399999996,
+            "width": 290.89148700000015,
+            "height": 22.135567000000098
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0005-c0001-d7c8bcfc18cc",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 5,
+        "original_page_number": 5,
+        "text": " Eye: is a mechanism for receiving light and transforming it into electrical energy\n Light is reflected from objects in the visual field and their image is focused on the\nback of the eye, where it is transformed into an electrical signal and passed to\nthe brain\n The most important components are the cornea (giác mạc) and lens (thủy tinh\nthể/đồng tử) and the retina (võng mạc) with the blind spot and\nphotoreceptors(các tế bào nhận kích thích ánh sáng): rods, cones located on the\nfovea (hố võng mạc)\n Rods are highly sensitive to light\nand are usable under low\nillumination\n Cones are less sensitive to light\nand can distinguish color",
+        "section": "Input-output channels / Vision",
+        "bbox": {
+          "x": 71.63928299999999,
+          "y": 158.96071799999999,
+          "width": 693.1162340000003,
+          "height": 397.9320620000002
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.63928399999999,
+            "y": 158.96071899999998,
+            "width": 652.3376480000003,
+            "height": 19.81970200000004
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 193.32527399999998,
+            "width": 652.9342910000001,
+            "height": 17.639918000000055
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 225.00478199999998,
+            "width": 605.8684260000003,
+            "height": 17.639919000000052
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 256.68427799999995,
+            "width": 68.72511300000009,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 111.23701299999999,
+            "y": 288.3637739999999,
+            "width": 631.9884900000003,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 320.04326899999995,
+            "width": 482.0772090000002,
+            "height": 17.63991900000008
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 351.7227649999999,
+            "width": 628.7955190000002,
+            "height": 17.63991800000014
+          },
+          {
+            "x": 135.95999699999996,
+            "y": 383.40226099999995,
+            "width": 160.6712450000001,
+            "height": 17.639918000000083
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 403.99413499999997,
+            "width": 313.68704000000014,
+            "height": 19.81970100000007
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 437.25224699999995,
+            "width": 222.1944780000001,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 470.50023799999997,
+            "width": 99.31630000000004,
+            "height": 19.79990300000009
+          },
+          {
+            "x": 71.63928399999999,
+            "y": 503.83476199999996,
+            "width": 308.2830490000001,
+            "height": 19.81970300000012
+          },
+          {
+            "x": 101.39714099999999,
+            "y": 537.0928759999999,
+            "width": 218.0675190000001,
+            "height": 19.799903000000203
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-a4f58a351225ae6d9dfd5d79-p0003-c0001-393af95b7efb",
+        "document_id": "hci-the-human",
+        "file_name": "the-human.pdf",
+        "pdf_url": "/files/hci-the-human.pdf",
+        "page_number": 3,
+        "original_page_number": 3,
+        "text": " Information i/o …\n visual, auditory, haptic, movement\n Information stored in memory\n sensory, short-term, long-term\n Information processed and applied\n reasoning, problem solving, skill, error\n Emotion influences human capabilities\n Each person is different",
+        "section": "Introduction",
+        "bbox": {
+          "x": 71.64617699999998,
+          "y": 162.62933899999996,
+          "width": 478.81611700000025,
+          "height": 335.2990800000002
+        },
+        "bounding_boxes": [
+          {
+            "x": 71.64617799999999,
+            "y": 162.62933999999998,
+            "width": 230.6558320000001,
+            "height": 26.426433000000035
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 207.79463299999998,
+            "width": 356.90975500000013,
+            "height": 21.959888000000067
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 249.74428699999999,
+            "width": 372.95199500000007,
+            "height": 26.42643300000009
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 294.91577499999994,
+            "width": 318.83131600000013,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 336.85923499999996,
+            "width": 434.8864650000001,
+            "height": 26.42643300000009
+          },
+          {
+            "x": 111.23998799999998,
+            "y": 382.03689999999995,
+            "width": 395.2517130000001,
+            "height": 21.959887000000098
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 423.98706599999997,
+            "width": 478.81611500000025,
+            "height": 26.42643300000009
+          },
+          {
+            "x": 71.64617799999999,
+            "y": 471.50198499999993,
+            "width": 306.87271900000013,
+            "height": 26.42643300000015
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      }
+    ]
+  },
+  "input_sha256": "e0164890cac63dfdd26aed9d4c72c261684fa6a2e1fe1f65f1077b1dcbdf8166"
+}

@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-28T06:07:45.698276+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"answered\\\",\\n  \\\"answer\\\": \\\"Theo tài liệu, tri giác thị giác (visual perception) được chia thành hai giai đoạn là tiếp nhận vật lý kích thích từ thế giới bên ngoài và xử lý, giải thích kích thích đó. Hai giai đoạn này đóng vai trò quan trọng trong việc con người tương tác với máy tính.\\\",\\n  \\\"citations\\\": [\\n    {\\n      \\\"source_id\\\": \\\"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\\\",\\n      \\\"quote\\\": \\\" Visual perception can be divided into 2 stages\\\\n Physical reception of the stimulus from the outside world\\\\n The processing and interpretation of that stimulus\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3sBZh42OXefyJH8JCA/UAyrKLYxJQBUEm2oltijuZVgZPbZlP09PrhwxjQL8TEVPizk5D0dpZej+of2+tTABwe88Pex/NurpXdemNsSEOTo/iV2DLUgvjo/j9jqCNSQzPI61PneLQ0azKmTbBdzq8xTSPkE7EGlwNblzFwbyrv1K26eS3+SR1DdpsXP0n+g\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1752,\n    \"candidatesTokenCount\": 187,\n    \"totalTokenCount\": 1939,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1752\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"sW8Ka6urDcvQosUP2O6KgA8\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"answered\",\n  \"answer\": \"Theo tài liệu, tri giác thị giác (visual perception) được chia thành hai giai đoạn là tiếp nhận vật lý kích thích từ thế giới bên ngoài và xử lý, giải thích kích thích đó. Hai giai đoạn này đóng vai trò quan trọng trong việc con người tương tác với máy tính.\",\n  \"citations\": [\n    {\n      \"source_id\": \"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\",\n      \"quote\": \" Visual perception can be divided into 2 stages\\n Physical reception of the stimulus from the outside world\\n The processing and interpretation of that stimulus\"\n    }\n  ]\n}",
+              "thoughtSignature": "EpYBCpMBAVjVB3sBZh42OXefyJH8JCA/UAyrKLYxJQBUEm2oltijuZVgZPbZlP09PrhwxjQL8TEVPizk5D0dpZej+of2+tTABwe88Pex/NurpXdemNsSEOTo/iV2DLUgvjo/j9jqCNSQzPI61PneLQ0azKmTbBdzq8xTSPkE7EGlwNblzFwbyrv1K26eS3+SR1DdpsXP0n+g"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1752,
+      "candidatesTokenCount": 187,
+      "totalTokenCount": 1939,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1752
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "sW8Ka6urDcvQosUP2O6KgA8"
+  },
+  "latency_ms": 1596.861
+}

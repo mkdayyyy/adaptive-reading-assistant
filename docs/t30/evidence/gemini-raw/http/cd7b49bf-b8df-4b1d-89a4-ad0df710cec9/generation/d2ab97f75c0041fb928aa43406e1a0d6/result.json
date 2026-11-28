@@ -1,0 +1,12 @@
+{
+  "schema_version": "t17.generation.v1",
+  "generation_id": "d2ab97f75c0041fb928aa43406e1a0d6",
+  "document_id": "hci-the-human",
+  "level": "M1",
+  "status": "insufficient_evidence",
+  "answer": "Tài liệu hiện tại không đề cập đến kiến trúc và siêu tham số huấn luyện mạng neural phân loại cảm xúc từ EEG. Vui lòng bổ sung đoạn tài liệu chứa thông tin về mô hình mạng neural và siêu tham số này.",
+  "citations": [],
+  "repair_count": 1,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_returned": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "scenario_count": 1,
+  "observed_model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "answer_levels": [
+    "M1",
+    "M2",
+    "M3",
+    "M1",
+    "M1"
+  ],
+  "previous_attempt": {
+    "passed": false,
+    "cause": "Gemini 503 high demand, including the configured retry",
+    "evidence": "provider-503-first-run/verification.json"
+  },
+  "model_or_prompt_changed_for_retry": false,
+  "research_data_created": false
+}

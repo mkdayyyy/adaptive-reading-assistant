@@ -1,0 +1,821 @@
+{
+  "generation_id": "0fd4e942968c437c9c2cb0181666ba64",
+  "created_at": "2026-11-28T06:00:16.410025+00:00",
+  "input": {
+    "question": "Theo tài liệu Elementary Sorts, selection sort chọn phần tử tiếp theo như thế nào?",
+    "document_id": null,
+    "selected_source_id": null,
+    "selected_text": null,
+    "level": "M1",
+    "sources": [
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 1,
+        "original_page_number": 19,
+        "text": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.",
+        "section": "Selection sort demo",
+        "bbox": {
+          "x": 72.49999799999999,
+          "y": 158.99999799999998,
+          "width": 772.7735040000002,
+          "height": 154.4274370000001
+        },
+        "bounding_boxes": [
+          {
+            "x": 72.49999899999999,
+            "y": 158.99999899999997,
+            "width": 682.0925020000002,
+            "height": 34.00000200000006
+          },
+          {
+            "x": 75.99999899999999,
+            "y": 205.25040099999998,
+            "width": 769.2735020000002,
+            "height": 53.333333000000074
+          },
+          {
+            "x": 75.99999899999999,
+            "y": 260.09410099999997,
+            "width": 601.4385020000002,
+            "height": 53.3333330000001
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0001-c0002-03bba0133e6e",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 1,
+        "original_page_number": 19,
+        "text": "initial array",
+        "section": "Selection sort demo",
+        "bbox": {
+          "x": 638.5311979999999,
+          "y": 705.7201979999999,
+          "width": 142.7376040000003,
+          "height": 24.00000400000022
+        },
+        "bounding_boxes": [
+          {
+            "x": 638.5311989999999,
+            "y": 705.7201989999999,
+            "width": 142.7376020000003,
+            "height": 24.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0001-4def1a290b2f",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "Algorithm. For each index i from 0 to n − 1 :\n・ Find index min of smallest remaining element.\n・ Swap elements at indices i and min.\nInvariants.\nbefore iteration i",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 72.49999799999999,
+          "y": 158.99999799999998,
+          "width": 772.7735040000002,
+          "height": 381.1773020000001
+        },
+        "bounding_boxes": [
+          {
+            "x": 72.49999899999999,
+            "y": 158.99999899999997,
+            "width": 682.0925020000002,
+            "height": 34.00000200000006
+          },
+          {
+            "x": 75.99999899999999,
+            "y": 205.25040099999998,
+            "width": 769.2735020000002,
+            "height": 53.333333000000074
+          },
+          {
+            "x": 75.99999899999999,
+            "y": 260.09410099999997,
+            "width": 601.4385020000002,
+            "height": 53.3333330000001
+          },
+          {
+            "x": 72.49999899999999,
+            "y": 433.72679899999997,
+            "width": 161.5808020000001,
+            "height": 32.000002000000116
+          },
+          {
+            "x": 147.66879899999998,
+            "y": 518.1772989999998,
+            "width": 191.6464020000001,
+            "height": 22.00000100000023
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0002-cf02304c3416",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "sorted\nsmallest i elements",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 304.48169799999994,
+          "y": 571.5431979999998,
+          "width": 211.50640500000023,
+          "height": 84.50000500000023
+        },
+        "bounding_boxes": [
+          {
+            "x": 377.74049899999994,
+            "y": 571.5431989999998,
+            "width": 65.00000200000012,
+            "height": 26.000003000000223
+          },
+          {
+            "x": 304.48169899999994,
+            "y": 628.0431989999998,
+            "width": 211.50640300000023,
+            "height": 28.000003000000223
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0003-de7d1b721a1e",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "i",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 660.8188979999999,
+          "y": 571.5431979999998,
+          "width": 7.228004000000284,
+          "height": 26.00000500000022
+        },
+        "bounding_boxes": [
+          {
+            "x": 660.8188989999999,
+            "y": 571.5431989999998,
+            "width": 7.228002000000289,
+            "height": 26.000003000000223
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0004-1f6fa6f69d18",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "min",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 899.1208979999999,
+          "y": 571.5431979999998,
+          "width": 39.01040400000023,
+          "height": 26.00000500000022
+        },
+        "bounding_boxes": [
+          {
+            "x": 899.1208989999999,
+            "y": 571.5431989999998,
+            "width": 39.010402000000234,
+            "height": 26.000003000000223
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0005-b4935894c8ce",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "…",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 777.5257979999999,
+          "y": 628.0501979999999,
+          "width": 28.00000400000022,
+          "height": 28.00000400000022
+        },
+        "bounding_boxes": [
+          {
+            "x": 777.5257989999999,
+            "y": 628.0501989999999,
+            "width": 28.000002000000226,
+            "height": 28.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0006-9cd5546b525c",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "after iteration i",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 147.66879799999998,
+          "y": 808.1772979999998,
+          "width": 171.98280500000013,
+          "height": 22.000002000000226
+        },
+        "bounding_boxes": [
+          {
+            "x": 147.66879899999998,
+            "y": 808.1772989999998,
+            "width": 171.98280300000013,
+            "height": 22.00000100000023
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0007-997ba5fa8e34",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "sorted\nsmallest i + 1 elements",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 305.24179799999996,
+          "y": 861.5431979999998,
+          "width": 273.5349040000002,
+          "height": 86.50000500000023
+        },
+        "bounding_boxes": [
+          {
+            "x": 377.74049899999994,
+            "y": 861.5431989999998,
+            "width": 65.00000200000012,
+            "height": 26.000003000000223
+          },
+          {
+            "x": 305.24179899999996,
+            "y": 918.0431989999998,
+            "width": 273.5349020000002,
+            "height": 30.000003000000223
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0003-c0008-b4935894c8ce",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 3,
+        "original_page_number": 21,
+        "text": "…",
+        "section": "Selection sort invariants",
+        "bbox": {
+          "x": 777.5257979999999,
+          "y": 918.0501979999999,
+          "width": 28.00000400000022,
+          "height": 28.00000400000022
+        },
+        "bounding_boxes": [
+          {
+            "x": 777.5257989999999,
+            "y": 918.0501989999999,
+            "width": 28.000002000000226,
+            "height": 28.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0007-c0003-2db720b3e8b4",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 7,
+        "original_page_number": 25,
+        "text": "a[]\ni min 0 1 2 3 4 5 6 7 8 9 10\nS O R T E X A M P L E\n0 6 S O R T E X A M P L E\n1 4 A O R T E X S M P L E\n2 10 A E R T O X S M P L E\n3 9 A E E T O X S M P L R\n4 7 A E E L O X S M P T R\n5 7 A E E L M X S O P T R\n6 8 A E E L M O S X P T R\n7 10 A E E L M O P X S T R\n8 8 A E E L M O P R S T X\n9 9 A E E L M O P R S T X\n10 10 A E E L M O P R S T X\nA E E L M O P R S T X\nTrace of selection sort (array contents just after each exchange)\nRunning time insensitive to input. Θ( n2 ) compares.\nData movement is minimal. Θ( n ) exchanges.\nIn place. Θ(1) extra space.",
+        "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i.",
+        "bbox": {
+          "x": 72.49999799999999,
+          "y": 308.86553699999996,
+          "width": 794.7104040000003,
+          "height": 713.3150650000003
+        },
+        "bounding_boxes": [
+          {
+            "x": 485.55995699999994,
+            "y": 308.86553799999996,
+            "width": 38.03288900000019,
+            "height": 21.123459000000086
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 340.55072199999995,
+            "width": 494.42752500000023,
+            "height": 21.123459000000086
+          },
+          {
+            "x": 308.07315399999993,
+            "y": 377.51676999999995,
+            "width": 393.00649500000026,
+            "height": 21.123459000000086
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 414.48281799999995,
+            "width": 494.42752500000023,
+            "height": 21.123459000000086
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 446.16800199999994,
+            "width": 494.42752500000023,
+            "height": 21.123458000000088
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 477.85318599999994,
+            "width": 494.42752500000023,
+            "height": 21.123459000000143
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 509.53836999999993,
+            "width": 494.42752500000023,
+            "height": 21.1234590000002
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 541.2235539999999,
+            "width": 494.42752500000023,
+            "height": 21.123459000000143
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 572.9087379999999,
+            "width": 494.42752500000023,
+            "height": 21.123459000000256
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 604.5939219999999,
+            "width": 494.42752500000023,
+            "height": 21.123459000000256
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 636.2791059999998,
+            "width": 494.42752500000023,
+            "height": 21.123459000000256
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 667.9642899999999,
+            "width": 494.42752500000023,
+            "height": 21.123459000000256
+          },
+          {
+            "x": 206.65212399999996,
+            "y": 699.6494739999999,
+            "width": 494.42752500000023,
+            "height": 21.123459000000143
+          },
+          {
+            "x": 193.97449699999999,
+            "y": 731.3346579999999,
+            "width": 507.1051520000002,
+            "height": 21.123459000000256
+          },
+          {
+            "x": 308.07315399999993,
+            "y": 768.3007059999999,
+            "width": 393.00649500000026,
+            "height": 21.123459000000256
+          },
+          {
+            "x": 190.02589899999998,
+            "y": 824.7399399999999,
+            "width": 535.3507840000002,
+            "height": 19.803243000000183
+          },
+          {
+            "x": 72.49999899999999,
+            "y": 871.5077779999999,
+            "width": 794.7104020000003,
+            "height": 40.985373000000216
+          },
+          {
+            "x": 72.49999899999999,
+            "y": 927.3204989999999,
+            "width": 705.7485020000003,
+            "height": 40.01639200000023
+          },
+          {
+            "x": 72.49999899999999,
+            "y": 982.1642489999999,
+            "width": 413.78070300000013,
+            "height": 40.01635200000022
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0007-c0001-d4735e3a265e",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 7,
+        "original_page_number": 25,
+        "text": "2",
+        "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i.",
+        "bbox": {
+          "x": 645.8086579999999,
+          "y": 186.61935699999998,
+          "width": 12.039835000000155,
+          "height": 24.079665000000066
+        },
+        "bounding_boxes": [
+          {
+            "x": 645.8086589999999,
+            "y": 186.61935799999998,
+            "width": 12.03983300000016,
+            "height": 24.079663000000043
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0007-c0002-b266f70420d3",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 7,
+        "original_page_number": 25,
+        "text": "( n − 1) + ( n − 2) + … + 1 + 0 ∼ 1 n2\n2",
+        "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i.",
+        "bbox": {
+          "x": 1093.7509979999998,
+          "y": 270.06387399999994,
+          "width": 414.08859700000045,
+          "height": 40.649516000000126
+        },
+        "bounding_boxes": [
+          {
+            "x": 1093.7509989999999,
+            "y": 270.06387499999994,
+            "width": 414.08859500000045,
+            "height": 32.6195810000001
+          },
+          {
+            "x": 1468.8148809999998,
+            "y": 293.41012299999994,
+            "width": 8.651634000000515,
+            "height": 17.303266000000125
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0007-c0004-acfe91333e1c",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 7,
+        "original_page_number": 25,
+        "text": "entries in black\nare examined to find\nthe minimum\nentries in red\nare a[min]",
+        "section": "Selection sort: mathematical analysis / Proposition. Selection sort makes ∼ 1 n2 compares and n exchanges to sort any array of n items. / Pf. Exactly ( n − i − 1) compares and 1 exchange in iteration i.",
+        "bbox": {
+          "x": 745.6482489999999,
+          "y": 324.7070719999999,
+          "width": 168.11547100000033,
+          "height": 153.14506100000014
+        },
+        "bounding_boxes": [
+          {
+            "x": 768.3500509999999,
+            "y": 324.7070729999999,
+            "width": 122.71186800000022,
+            "height": 21.123459000000143
+          },
+          {
+            "x": 745.6482499999998,
+            "y": 345.83052899999996,
+            "width": 168.11546900000033,
+            "height": 21.123459000000086
+          },
+          {
+            "x": 773.5095509999999,
+            "y": 366.95398499999993,
+            "width": 112.37180900000023,
+            "height": 21.123459000000143
+          },
+          {
+            "x": 768.6027609999999,
+            "y": 435.6052169999999,
+            "width": 106.3910000000002,
+            "height": 21.123459000000143
+          },
+          {
+            "x": 778.1846899999999,
+            "y": 456.72867299999996,
+            "width": 87.23293400000024,
+            "height": 21.123459000000086
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0008-c0001-c5807c14d74f",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 8,
+        "original_page_number": 26,
+        "text": "2 . 1 E L E M E N T A R Y S O R T S\n‣ rules of the game\n‣ selection sort\n‣ insertion sort\n‣ binary search",
+        "section": "DSA · Elementary Sorts - page 8",
+        "bbox": {
+          "x": 696.4999979999999,
+          "y": 370.9316979999999,
+          "width": 536.8812040000005,
+          "height": 351.8181040000003
+        },
+        "bounding_boxes": [
+          {
+            "x": 704.2499989999999,
+            "y": 370.9316989999999,
+            "width": 529.1312020000004,
+            "height": 52.000002000000116
+          },
+          {
+            "x": 696.4999989999999,
+            "y": 477.84999899999997,
+            "width": 339.75200200000046,
+            "height": 42.3998020000002
+          },
+          {
+            "x": 696.4999989999999,
+            "y": 545.3499989999999,
+            "width": 261.1280020000003,
+            "height": 42.39980200000026
+          },
+          {
+            "x": 696.4999989999999,
+            "y": 612.8499989999999,
+            "width": 260.1620020000003,
+            "height": 42.39980200000026
+          },
+          {
+            "x": 696.4999989999999,
+            "y": 680.3499989999999,
+            "width": 276.75200300000023,
+            "height": 42.39980200000026
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0008-c0002-278e0c29ca22",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 8,
+        "original_page_number": 26,
+        "text": "A l g o r i t h m s\nR OBERT S EDGEWICK | K EVIN W AYNE\nhttps://algs4.cs.princeton.edu",
+        "section": "DSA · Elementary Sorts - page 8",
+        "bbox": {
+          "x": 164.75989799999996,
+          "y": 606.9099409999999,
+          "width": 310.97340400000013,
+          "height": 218.4349610000003
+        },
+        "bounding_boxes": [
+          {
+            "x": 169.06909999999996,
+            "y": 606.9099419999999,
+            "width": 296.54908600000016,
+            "height": 61.04346300000021
+          },
+          {
+            "x": 172.47171899999998,
+            "y": 755.6461129999999,
+            "width": 292.84290200000015,
+            "height": 19.249131000000265
+          },
+          {
+            "x": 164.75989899999996,
+            "y": 807.3448989999999,
+            "width": 310.97340200000014,
+            "height": 18.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0005-c0001-0a76a6942cf8",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 5,
+        "original_page_number": 23,
+        "text": "public class Selection {\npublic static void sort(Comparable[] a) {\nint n = a.length;\nfor (int i = 0; i < n; i++)\nint min = i;\nfor (int j = i+1; j < n; j++)\nif (less(a[j], a[min]))\nmin = j;\nexch(a, i, min);",
+        "section": "Selection sort: Java implementation",
+        "bbox": {
+          "x": 148.71589799999998,
+          "y": 211.59849799999998,
+          "width": 635.7120040000003,
+          "height": 352.5360040000002
+        },
+        "bounding_boxes": [
+          {
+            "x": 148.71589899999998,
+            "y": 211.59849899999998,
+            "width": 346.7520020000001,
+            "height": 24.000003000000053
+          },
+          {
+            "x": 192.05989899999997,
+            "y": 284.6064989999999,
+            "width": 592.3680020000003,
+            "height": 24.000002000000112
+          },
+          {
+            "x": 235.40389899999997,
+            "y": 321.11049899999995,
+            "width": 245.61600200000012,
+            "height": 24.000002000000112
+          },
+          {
+            "x": 235.40389899999997,
+            "y": 357.61449899999997,
+            "width": 390.0960020000002,
+            "height": 24.000002000000112
+          },
+          {
+            "x": 278.74789899999996,
+            "y": 394.11849899999993,
+            "width": 173.3760020000001,
+            "height": 24.00000300000011
+          },
+          {
+            "x": 278.74789899999996,
+            "y": 430.62249899999995,
+            "width": 418.99200200000024,
+            "height": 24.00000300000011
+          },
+          {
+            "x": 322.09189899999996,
+            "y": 467.12649899999997,
+            "width": 332.3040020000002,
+            "height": 24.00000300000011
+          },
+          {
+            "x": 365.43589899999995,
+            "y": 503.63049899999993,
+            "width": 115.58400200000013,
+            "height": 24.00000200000017
+          },
+          {
+            "x": 278.74789899999996,
+            "y": 540.1344989999999,
+            "width": 231.16800200000014,
+            "height": 24.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0005-c0003-3e071800b95c",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 5,
+        "original_page_number": 23,
+        "text": "}\nprivate static void exch(Object[] a, int i, int j) {\n/* see previous slide */",
+        "section": "Selection sort: Java implementation",
+        "bbox": {
+          "x": 192.05989799999998,
+          "y": 722.6544979999999,
+          "width": 751.2960040000003,
+          "height": 133.5360040000003
+        },
+        "bounding_boxes": [
+          {
+            "x": 192.05989899999997,
+            "y": 722.6544989999999,
+            "width": 14.448002000000061,
+            "height": 24.000003000000223
+          },
+          {
+            "x": 192.05989899999997,
+            "y": 795.6624989999999,
+            "width": 751.2960020000003,
+            "height": 24.000002000000226
+          },
+          {
+            "x": 235.40389899999997,
+            "y": 832.1904989999999,
+            "width": 346.7520030000002,
+            "height": 24.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0005-c0004-d10b36aa74a5",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 5,
+        "original_page_number": 23,
+        "text": "}",
+        "section": "Selection sort: Java implementation",
+        "bbox": {
+          "x": 192.05989799999998,
+          "y": 868.6704979999998,
+          "width": 14.448004000000056,
+          "height": 24.000003000000223
+        },
+        "bounding_boxes": [
+          {
+            "x": 192.05989899999997,
+            "y": 868.6704989999998,
+            "width": 14.448002000000061,
+            "height": 24.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0005-c0005-d10b36aa74a5",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 5,
+        "original_page_number": 23,
+        "text": "}",
+        "section": "Selection sort: Java implementation",
+        "bbox": {
+          "x": 148.71589799999998,
+          "y": 941.6783979999999,
+          "width": 14.448004000000056,
+          "height": 24.00000400000022
+        },
+        "bounding_boxes": [
+          {
+            "x": 148.71589899999998,
+            "y": 941.6783989999999,
+            "width": 14.448002000000061,
+            "height": 24.000002000000226
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      },
+      {
+        "source_id": "src-f1ebf3ebdf22a4322705d513-p0005-c0006-30f310a41f90",
+        "document_id": "dsa-elementary-sorts",
+        "file_name": "dsa-elementary-sorts.pdf",
+        "pdf_url": "/files/dsa-elementary-sorts.pdf",
+        "page_number": 5,
+        "original_page_number": 23,
+        "text": "https://algs4.cs.princeton.edu/21elementary/Selection.java.html",
+        "section": "Selection sort: Java implementation",
+        "bbox": {
+          "x": 289.27969799999994,
+          "y": 1024.8136169999998,
+          "width": 599.4504040000003,
+          "height": 18.000005000000332
+        },
+        "bounding_boxes": [
+          {
+            "x": 289.27969899999994,
+            "y": 1024.8136179999997,
+            "width": 599.4504020000003,
+            "height": 18.000003000000564
+          }
+        ],
+        "coordinate_system": "pdf_points_top_left"
+      }
+    ]
+  },
+  "input_sha256": "f7d65b0bae800c0ea6a10aea8a95823e2a787317039fd7c9add43f129a61e254"
+}

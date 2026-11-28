@@ -1,0 +1,11 @@
+{
+  "exit_code": 1,
+  "passed": false,
+  "problems": [
+    "Missing T24 file/reference",
+    "Missing T28 file/reference",
+    "Team rehearsal with Quan and T24/log reconciliation is not confirmed",
+    "Missing team rehearsal file/reference",
+    "Pilot blocker triage is incomplete"
+  ]
+}

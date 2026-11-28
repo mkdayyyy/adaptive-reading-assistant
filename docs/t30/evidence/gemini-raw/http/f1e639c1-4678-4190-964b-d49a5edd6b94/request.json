@@ -1,0 +1,13 @@
+{
+  "query_id": "f1e639c1-4678-4190-964b-d49a5edd6b94",
+  "created_at": "2026-11-28T06:00:10.856158+00:00",
+  "input": {
+    "document_id": "hci-the-human",
+    "document_ids": null,
+    "scope": "document",
+    "question": "Giải thích đoạn đã chọn",
+    "level": "M1",
+    "source_id": "src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a",
+    "selected_text": " Visual perception can be divided into 2 stages\n Physical reception of the stimulus from the outside world\n The processing and interpretation of that stimulus"
+  }
+}

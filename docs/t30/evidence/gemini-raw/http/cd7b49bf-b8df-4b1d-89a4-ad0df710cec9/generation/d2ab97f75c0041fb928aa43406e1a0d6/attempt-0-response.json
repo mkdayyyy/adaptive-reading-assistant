@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-28T06:00:24.838059+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"insufficient_evidence\\\",\\n  \\\"answer\\\": \\\"\\\",\\n  \\\"citations\\\": []\\n}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3ulxvnwVnql5YCHf+W+q6ISXCLlQW4pdikHbvJB3jdkrO/41h4XAJOR39P1udg1UHKG4OEi2ndLK7emac3DVQCTt/PWbM46CyRs85hFB5C18R/lyncin9HoH/zO7nGnaeTeDE6YNF2be9gXJHkMCGRNIK3Z0FSXenjwt/v/TAMksvgciHq2BH11PTYvaJmC\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1490,\n    \"candidatesTokenCount\": 26,\n    \"totalTokenCount\": 1516,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1490\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"-G0Ka-u9D8q81e8Potqi6QY\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"\",\n  \"citations\": []\n}",
+              "thoughtSignature": "EpYBCpMBAVjVB3ulxvnwVnql5YCHf+W+q6ISXCLlQW4pdikHbvJB3jdkrO/41h4XAJOR39P1udg1UHKG4OEi2ndLK7emac3DVQCTt/PWbM46CyRs85hFB5C18R/lyncin9HoH/zO7nGnaeTeDE6YNF2be9gXJHkMCGRNIK3Z0FSXenjwt/v/TAMksvgciHq2BH11PTYvaJmC"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1490,
+      "candidatesTokenCount": 26,
+      "totalTokenCount": 1516,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1490
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "-G0Ka-u9D8q81e8Potqi6QY"
+  },
+  "latency_ms": 1702.825
+}

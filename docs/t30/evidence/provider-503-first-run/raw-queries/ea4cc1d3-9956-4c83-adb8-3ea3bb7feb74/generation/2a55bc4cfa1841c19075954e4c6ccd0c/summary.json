@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-28T06:02:43.276088+00:00",
+  "completed_at": "2026-11-28T06:03:00.017244+00:00",
+  "network_calls": 2,
+  "unavailable_retries": 1,
+  "repair_count": 0,
+  "status": "error",
+  "code": "PROVIDER_ERROR"
+}

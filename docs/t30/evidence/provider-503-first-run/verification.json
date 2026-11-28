@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "cause": "Gemini HTTP 503 UNAVAILABLE: high demand on M2, including the configured one retry",
+  "model_changed": false,
+  "scope": "The initial M1 answer succeeded; the full browser scenario did not complete."
+}

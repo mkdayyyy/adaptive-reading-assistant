@@ -1,0 +1,22 @@
+{
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "technical_verification_passed": true,
+  "research_handoff_ready": false,
+  "backend_passed": 131,
+  "frontend_unit_passed": 18,
+  "browser_mock_passed": 33,
+  "http_live_checks_passed": 27,
+  "browser_live_scenarios_passed": 1,
+  "observed_model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "valid_generation_count": 10,
+  "provider_503_responses_during_passing_final_runs": 1,
+  "open_handoff_items": [
+    "Missing T24 file/reference",
+    "Missing T28 file/reference",
+    "Team rehearsal with Quan and T24/log reconciliation is not confirmed",
+    "Missing team rehearsal file/reference",
+    "Pilot blocker triage is incomplete"
+  ]
+}

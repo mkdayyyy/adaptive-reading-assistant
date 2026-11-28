@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "checks": [
+    "schema",
+    "status_citations",
+    "M3_format",
+    "context_source_id",
+    "exact_quote",
+    "catalog_metadata"
+  ],
+  "semantic_review": "not_measured_by_structural_validation"
+}

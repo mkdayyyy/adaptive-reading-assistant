@@ -1,0 +1,14 @@
+{
+  "received_at": "2026-11-28T06:07:50.547569+00:00",
+  "http_status": 503,
+  "transport_error": "HTTP_503",
+  "raw_response_text": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+  "response_json": {
+    "error": {
+      "code": 503,
+      "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "status": "UNAVAILABLE"
+    }
+  },
+  "latency_ms": 1444.571
+}

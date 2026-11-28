@@ -34,7 +34,10 @@
       "path": "docs/t30/evidence/live-http.json",
       "sha256": "233fa8cc83b43c017b6c009e70dd0916c16b2c0e62b74a7527e71949d12f71eb"
     },
-    "live_browser": null
+    "live_browser": {
+      "path": "docs/t30/evidence/live-browser.json",
+      "sha256": "baa7d5ff7b1bda8eeafe2b376e79a063a0a262c6b5103b5b7bea0abb864d8413"
+    }
   },
   "unresolved_blockers": null
 }

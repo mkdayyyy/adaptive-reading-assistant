@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-28T06:00:09.925806+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"answered\\\",\\n  \\\"answer\\\": \\\"Nhận thức thị giác (visual perception) được chia thành hai giai đoạn chính trong quá trình tương tác. Giai đoạn thứ nhất là sự tiếp nhận vật lý (physical reception) của kích thích từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và giải mã (processing and interpretation) kích thích đó.\\\",\\n  \\\"citations\\\": [\\n    {\\n      \\\"source_id\\\": \\\"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\\\",\\n      \\\"quote\\\": \\\" Visual perception can be divided into 2 stages\\\\n Physical reception of the stimulus from the outside world\\\\n The processing and interpretation of that stimulus\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3uYqjNOoy5ab6mquLhy6fxWmS/uHvN9xgnLwcC+trm0cuVSs8y1RF9pKPIcMWuYbaEsCzj/4RvOtKXqsSFphPOuz5zi2Iq7LHK63psJpnf1BFfmP7M7rPLYjnGAvKDLltTs1VbpONCs2nnl/uiNhEo7nuJGMnW9UJnprsjjWVIVo9kLJklAclAZNp3C3ez2\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1746,\n    \"candidatesTokenCount\": 196,\n    \"totalTokenCount\": 1942,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1746\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"6W0Ka922G-fv2roPrZ_d8QM\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"answered\",\n  \"answer\": \"Nhận thức thị giác (visual perception) được chia thành hai giai đoạn chính trong quá trình tương tác. Giai đoạn thứ nhất là sự tiếp nhận vật lý (physical reception) của kích thích từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và giải mã (processing and interpretation) kích thích đó.\",\n  \"citations\": [\n    {\n      \"source_id\": \"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\",\n      \"quote\": \" Visual perception can be divided into 2 stages\\n Physical reception of the stimulus from the outside world\\n The processing and interpretation of that stimulus\"\n    }\n  ]\n}",
+              "thoughtSignature": "EpYBCpMBAVjVB3uYqjNOoy5ab6mquLhy6fxWmS/uHvN9xgnLwcC+trm0cuVSs8y1RF9pKPIcMWuYbaEsCzj/4RvOtKXqsSFphPOuz5zi2Iq7LHK63psJpnf1BFfmP7M7rPLYjnGAvKDLltTs1VbpONCs2nnl/uiNhEo7nuJGMnW9UJnprsjjWVIVo9kLJklAclAZNp3C3ez2"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1746,
+      "candidatesTokenCount": 196,
+      "totalTokenCount": 1942,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1746
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "6W0Ka922G-fv2roPrZ_d8QM"
+  },
+  "latency_ms": 1792.606
+}

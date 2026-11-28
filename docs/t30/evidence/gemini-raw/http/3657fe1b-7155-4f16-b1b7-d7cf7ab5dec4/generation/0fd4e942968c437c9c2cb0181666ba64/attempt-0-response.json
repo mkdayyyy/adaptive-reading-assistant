@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-28T06:00:19.625996+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"answered\\\",\\n  \\\"answer\\\": \\\"Thuật toán selection sort duyệt qua từng chỉ số i để tìm chỉ số min của phần tử nhỏ nhất còn lại trong mảng. Sau đó, thuật toán tiến hành đổi chỗ các phần tử tại vị trí i và min cho nhau.\\\",\\n  \\\"citations\\\": [\\n    {\\n      \\\"source_id\\\": \\\"src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894\\\",\\n      \\\"quote\\\": \\\"Algorithm. For each index i from 0 to n − 1 :\\\\n・ Find index min of smallest remaining element.\\\\n・ Swap elements at indices i and min.\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3sV95/bqGkTlMu4EffhSx63YPyM9qgL8ZukxrHllSvFdGtxQutr9opb0rkJ6e1MDHT9+hBjwkxKETM1NhZz3l4koOuPdYi8c5UVRoqq6XBbwVCAHqBS+5vtZ2hWeBTXl8i3qLbv4GDLrt4dB6phkuWxKcEzQYVEPFH5ao9VCliPNrJb1omiEl97vYDtooYE\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 3322,\n    \"candidatesTokenCount\": 177,\n    \"totalTokenCount\": 3499,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 3322\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"820Ka4e4Da7K2roPzpq9cA\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"answered\",\n  \"answer\": \"Thuật toán selection sort duyệt qua từng chỉ số i để tìm chỉ số min của phần tử nhỏ nhất còn lại trong mảng. Sau đó, thuật toán tiến hành đổi chỗ các phần tử tại vị trí i và min cho nhau.\",\n  \"citations\": [\n    {\n      \"source_id\": \"src-f1ebf3ebdf22a4322705d513-p0001-c0001-cbf706e8d894\",\n      \"quote\": \"Algorithm. For each index i from 0 to n − 1 :\\n・ Find index min of smallest remaining element.\\n・ Swap elements at indices i and min.\"\n    }\n  ]\n}",
+              "thoughtSignature": "EpYBCpMBAVjVB3sV95/bqGkTlMu4EffhSx63YPyM9qgL8ZukxrHllSvFdGtxQutr9opb0rkJ6e1MDHT9+hBjwkxKETM1NhZz3l4koOuPdYi8c5UVRoqq6XBbwVCAHqBS+5vtZ2hWeBTXl8i3qLbv4GDLrt4dB6phkuWxKcEzQYVEPFH5ao9VCliPNrJb1omiEl97vYDtooYE"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 3322,
+      "candidatesTokenCount": 177,
+      "totalTokenCount": 3499,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 3322
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "820Ka4e4Da7K2roPzpq9cA"
+  },
+  "latency_ms": 1491.068
+}

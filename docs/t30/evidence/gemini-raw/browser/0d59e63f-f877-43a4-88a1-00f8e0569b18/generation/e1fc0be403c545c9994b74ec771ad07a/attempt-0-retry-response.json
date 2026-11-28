@@ -1,0 +1,38 @@
+{
+  "received_at": "2026-11-28T06:07:55.655254+00:00",
+  "http_status": 200,
+  "transport_error": null,
+  "raw_response_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"status\\\": \\\"answered\\\",\\n  \\\"answer\\\": \\\"Theo tài liệu, tri giác thị giác được chia thành hai giai đoạn chính. Giai đoạn đầu tiên là sự tiếp nhận vật lý các kích thích đến từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và giải thích các kích thích đó. Nhờ có hai giai đoạn này mà hệ thống thị giác có thể nhận thức thông tin. Ví dụ giả định: Một người nhìn thấy đèn giao thông chuyển sang màu đỏ trên đường phố và bộ não của họ xử lý tín hiệu đó để dừng xe lại.\\\",\\n  \\\"citations\\\": [\\n    {\\n      \\\"source_id\\\": \\\"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\\\",\\n      \\\"quote\\\": \\\" Visual perception can be divided into 2 stages\\\\n Physical reception of the stimulus from the outside world\\\\n The processing and interpretation of that stimulus\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3tlWt72AJ+nDPQGaKzDbR2tuojw/ZyTFpVj27z6HY7Vi1Z3eys9ARCUZlQ/gsy36pfI8PsuzAg0zrUnQXkw2yFE6CYCCmbXn5kWQXOxKmDVrVNNBmskW9P/kA2kF2MN7ZjpyWyGe159eRvFBfg+ZpSfrNS49dQVprxIrwayRrn2KyoLGYcRpfzxkG9MTyu2\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1903,\n    \"candidatesTokenCount\": 236,\n    \"totalTokenCount\": 2139,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1903\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"u28Ka4jlC5Wl0-kP2Zm--QM\"\n}\n",
+  "response_json": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"status\": \"answered\",\n  \"answer\": \"Theo tài liệu, tri giác thị giác được chia thành hai giai đoạn chính. Giai đoạn đầu tiên là sự tiếp nhận vật lý các kích thích đến từ thế giới bên ngoài. Giai đoạn thứ hai là quá trình xử lý và giải thích các kích thích đó. Nhờ có hai giai đoạn này mà hệ thống thị giác có thể nhận thức thông tin. Ví dụ giả định: Một người nhìn thấy đèn giao thông chuyển sang màu đỏ trên đường phố và bộ não của họ xử lý tín hiệu đó để dừng xe lại.\",\n  \"citations\": [\n    {\n      \"source_id\": \"src-a4f58a351225ae6d9dfd5d79-p0004-c0001-77e5ff65118a\",\n      \"quote\": \" Visual perception can be divided into 2 stages\\n Physical reception of the stimulus from the outside world\\n The processing and interpretation of that stimulus\"\n    }\n  ]\n}",
+              "thoughtSignature": "EpYBCpMBAVjVB3tlWt72AJ+nDPQGaKzDbR2tuojw/ZyTFpVj27z6HY7Vi1Z3eys9ARCUZlQ/gsy36pfI8PsuzAg0zrUnQXkw2yFE6CYCCmbXn5kWQXOxKmDVrVNNBmskW9P/kA2kF2MN7ZjpyWyGe159eRvFBfg+ZpSfrNS49dQVprxIrwayRrn2KyoLGYcRpfzxkG9MTyu2"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1903,
+      "candidatesTokenCount": 236,
+      "totalTokenCount": 2139,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1903
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "u28Ka4jlC5Wl0-kP2Zm--QM"
+  },
+  "latency_ms": 1543.95
+}

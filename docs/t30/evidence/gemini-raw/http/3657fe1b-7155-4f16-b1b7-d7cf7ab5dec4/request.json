@@ -1,0 +1,15 @@
+{
+  "query_id": "3657fe1b-7155-4f16-b1b7-d7cf7ab5dec4",
+  "created_at": "2026-11-28T06:00:14.949558+00:00",
+  "input": {
+    "document_id": "hci-the-human",
+    "document_ids": [
+      "dsa-elementary-sorts"
+    ],
+    "scope": "collection",
+    "question": "Theo tài liệu Elementary Sorts, selection sort chọn phần tử tiếp theo như thế nào?",
+    "level": "M1",
+    "source_id": null,
+    "selected_text": null
+  }
+}
