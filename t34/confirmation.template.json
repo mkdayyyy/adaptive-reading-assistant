@@ -1,0 +1,26 @@
+{
+  "status": "pending_external_confirmation",
+  "reviewer_assigned": "Hiếu",
+  "reviewer_confirmed_by": null,
+  "confirmed_on": null,
+  "machine": {"different_machine_from_author": false, "os": null, "python": null, "node": null},
+  "application_commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+  "application_tag": "t30-research-rc.1",
+  "package_sha256": null,
+  "checks": {
+    "fresh_clone_or_unzip": "not_run",
+    "install_from_readme": "not_run",
+    "frozen_integrity_check": "not_run",
+    "pdf_and_source_highlight": "not_run",
+    "quiz_and_history": "not_run",
+    "adaptive_M1_M2_M3": "not_run",
+    "accept_reject_keep_level": "not_run",
+    "baseline_always_M1": "not_run",
+    "session_restore": "not_run",
+    "rehearsal_reset": "not_run",
+    "real_AI_with_local_key": "not_run"
+  },
+  "issues": [],
+  "evidence_paths": [],
+  "note": "Hiếu fills this after running on another machine. No API key, student ID, date of birth or participant data belongs in this confirmation."
+}

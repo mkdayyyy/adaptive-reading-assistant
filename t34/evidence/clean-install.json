@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "package_sha256": "663bede44ce250ec0f6aab32e899c44d058d2e40889390fdbae92f896e36124f",
+  "application_commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "python": "3.12.10",
+  "node": "v24.19.0",
+  "fresh_venv": true,
+  "system_site_packages_enabled": false,
+  "pinned_distributions_matched": 37,
+  "internal_packages_loaded_from_extraction": true,
+  "all_packaged_files_unchanged": true,
+  "physical_machine_changed": false,
+  "reviewer_confirmation": "Hiếu: pending"
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "reset_command": "t34/manage.py reset --run-id t34-cli-reset",
+  "old_session_404_after_restart": true,
+  "archived_question_count": 1,
+  "research_directory_created": false,
+  "new_run_directory_exists": true
+}

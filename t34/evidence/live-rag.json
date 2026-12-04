@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "source": "Browser against the exact t34/manage.py run --mode rag launcher in the final fresh extraction",
+  "application_commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+  "release_id": "84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983",
+  "scenario_count": 1,
+  "answer_levels": [
+    "M1",
+    "M2",
+    "M3",
+    "M1",
+    "M1"
+  ],
+  "query_modes": [
+    "adaptive",
+    "adaptive",
+    "adaptive",
+    "baseline_m1",
+    "baseline_m1"
+  ],
+  "model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "scope": [
+    "real Gemini M1/M2/M3",
+    "source/highlight",
+    "quiz",
+    "accept/reject/hold",
+    "baseline M1",
+    "restore",
+    "insufficient evidence"
+  ],
+  "credentials_copied_to_package": false,
+  "dataset": "rehearsal",
+  "new_machine_confirmation": false
+}

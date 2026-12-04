@@ -1,0 +1,7 @@
+{
+  "source": "Clean extraction of the first T34 ZIP, fresh .venv, no system-site-packages",
+  "failure": "pip editable installation could not find retrieval/pyproject.toml; generation/pyproject.toml was also absent",
+  "cause": "The T30 integrity manifest lists package source modules but does not cover their subproject build descriptors. Packaging originally used that manifest alone.",
+  "fix": "Include the exact two pyproject.toml files from aad1715, hash them in t34/source-supplement.json, and assert all three build descriptors exist in ZIP. No T30 application code changed.",
+  "status": "fixed; final ZIP installed successfully in a new extraction and new .venv"
+}

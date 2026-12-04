@@ -1,0 +1,31 @@
+{
+  "status": "ready_for_Hieu_independent_installation",
+  "task_T34_complete": false,
+  "application_commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+  "application_tag": "t30-research-rc.1",
+  "application_changed": false,
+  "package_tag": "t34-repro-v0.1-rc.1",
+  "package_sha256": "663bede44ce250ec0f6aab32e899c44d058d2e40889390fdbae92f896e36124f",
+  "size_bytes": 4282072,
+  "clean_install_passed": true,
+  "locked_external_python_distributions": 37,
+  "internal_python_packages": 3,
+  "runtime_files_installed": 17,
+  "backend_tests_passed": 131,
+  "frontend_tests_passed": 18,
+  "packaging_tests_passed": 4,
+  "browser_tests_final_passed": 33,
+  "browser_initial_run": {
+    "passed": 32,
+    "failed": 1,
+    "failure": "APP-01 REVISION_CONFLICT while toggling hold during feedback persistence"
+  },
+  "isolated_lock_retests_passed": 3,
+  "real_gemini_browser_scenario_passed": true,
+  "reset_archives_rehearsal_passed": true,
+  "physical_machine_changed": false,
+  "independent_reviewer": "Hiếu",
+  "independent_confirmation_received": false,
+  "research_handoff_T30": "candidate; T24/T28/team rehearsal still pending",
+  "known_issues": "t34/KNOWN-ISSUES.md"
+}

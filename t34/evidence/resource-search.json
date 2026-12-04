@@ -1,0 +1,36 @@
+{
+  "checked_on": "2026-12-04",
+  "github": {
+    "fetch_succeeded": true,
+    "repository": "mkdayyyy/adaptive-reading-assistant",
+    "latest_accessible_T30_tag": "t30-research-rc.1",
+    "commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+    "new_T24_T28_T30_handoff_refs_found": false
+  },
+  "local": {
+    "runtime_archive": "vendor/t30-runtime.zip",
+    "frozen_runtime_files": 17,
+    "sample_pdf_license": "CC0-1.0",
+    "course_pdfs": "internal course-team use; redistribution license not established",
+    "real_key_packaged": false
+  },
+  "connected_drive": {
+    "searched": true,
+    "project_name_queries": [
+      "adaptive-reading-assistant",
+      "T24",
+      "T28",
+      "T30",
+      "T34",
+      "reading",
+      "Tương tác người máy"
+    ],
+    "exact_name_filter_project_artifacts_found": 0,
+    "class_rosters_or_unrelated_surveys_copied": false
+  },
+  "independent_reviewer": {
+    "assigned": "Hiếu",
+    "confirmation_received": false
+  },
+  "scope": "Only accessible resources searched; no new final research handoff was found."
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "sha256": "663bede44ce250ec0f6aab32e899c44d058d2e40889390fdbae92f896e36124f",
+  "known_local_key_findings": [],
+  "session_or_private_files": [],
+  "nested_runtime_archive_inspected": true,
+  "drive_rosters_included": false,
+  "scope": "Internal course-team ZIP; no database or historical raw session evidence."
+}

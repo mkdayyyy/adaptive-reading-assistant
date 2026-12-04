@@ -1,0 +1,16 @@
+{
+  "app_commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+  "observed_http_status": 409,
+  "observed_error_code": "REVISION_CONFLICT",
+  "trigger": "Click unlock while the feedback operation is still being persisted",
+  "initial_suite": {
+    "passed": 32,
+    "failed": 1
+  },
+  "same_test_separate_repeats": {
+    "passed": 3,
+    "failed": 0
+  },
+  "application_patched": false,
+  "evidence": "First-run Playwright network trace inspected before temporary outputs were refreshed; original suite log and independent repeats saved."
+}

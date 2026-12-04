@@ -1,0 +1,8 @@
+{
+  "application_commit": "aad17152bd9d10924e9fa4fdfee23c7bc5d07870",
+  "reason": "T30 manifest covers source modules but omits these editable-package build descriptors; retain their exact original content for installation.",
+  "files": {
+    "generation/pyproject.toml": "a77bef30c53b22ba96a529975bc22aee07d5c116b43850a38b7a7a0ba51e79af",
+    "retrieval/pyproject.toml": "804457a9b01e4527e4d55389d0d83fc85a446e5b914c2c1eee700a4721b55b62"
+  }
+}
