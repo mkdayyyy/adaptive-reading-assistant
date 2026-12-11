@@ -1,16 +1,18 @@
-/* T23: level lock, recommendation with reason, late-answer note. */
-.level-lock{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
-.lock-button{font-size:10px;padding:5px 9px;background:#fff;border:1px solid #dce5d7;border-radius:5px;color:#6a8366;cursor:pointer}
-.lock-button:hover{background:#f4f8ef}
-.lock-button[aria-pressed="true"]{background:#e4edda;border-color:#9fbd8c;color:#2f5f3c;font-weight:600}
-.lock-button[aria-pressed="true"]::before{content:"🔒 "}
-.lock-hint{font-size:9px;color:#8a9a80;line-height:1.5;flex:1 1 140px}
-.answer-level-note{font-size:10px;line-height:1.6;color:#8a6d2f;background:#fbf8ed;border:1px solid #efe3c4;border-radius:5px;padding:7px 9px;margin:10px 0 0}
-.answer-level-note[hidden]{display:none}
-.adaptation-prompt h4{font-size:10px;margin:0 0 6px;color:#4f6e3f}
-.adaptation-prompt .adaptation-reason{background:#fff;border-left:2px solid #9fbd8c;padding:6px 8px;color:#5e7350;font-size:10px}
-.adaptation-prompt>div{flex-wrap:wrap}
-.adaptation-prompt button:first-child{padding:7px 10px;font-size:10px;font-weight:600;cursor:pointer}
-.adaptation-prompt button.text-button{font-size:10px}
-.adaptation-prompt button:focus-visible,.lock-button:focus-visible{outline:2px solid #2f9680;outline-offset:2px}
-.feedback-status.note{color:#8a6d2f}
+/* Khóa mức, đề nghị đổi mức có lý do, ghi chú khi trả lời muộn. Cùng hệ Ink: không thêm màu. */
+.level-lock { display: flex; align-items: center; gap: var(--space-xs) var(--space-sm); margin-top: var(--space-xs); flex-wrap: wrap; }
+.lock-button { min-height: 34px; padding: 4px 14px; background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-control); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
+.lock-button:hover { border-color: var(--color-ink); }
+.lock-button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.lock-hint { flex: 1 1 160px; font-size: var(--text-xs); line-height: 1.5; color: var(--color-muted); }
+
+.answer-level-note { margin: var(--space-sm) 0 0; padding: 10px 12px; border: 1px solid var(--color-rule); border-left: 3px solid var(--color-ink); border-radius: var(--radius-control); background: var(--color-paper-2); font-size: var(--text-sm); line-height: 1.55; color: var(--color-ink); }
+.answer-level-note[hidden] { display: none; }
+
+.adaptation-prompt h4 { margin: 0 0 6px; font-size: var(--text-md); letter-spacing: -0.02em; }
+.adaptation-prompt .adaptation-reason { margin-bottom: var(--space-sm); padding: 8px 12px; background: var(--color-paper); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius-control) var(--radius-control) 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.adaptation-prompt > div { flex-wrap: wrap; }
+.adaptation-prompt button:first-of-type:not(.text-button) { min-height: 40px; padding: 4px 16px; background: var(--color-ink); border: 1px solid var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: 600; }
+.adaptation-prompt button:first-of-type:not(.text-button):hover { background: var(--color-ink-2); }
+.adaptation-prompt button.text-button { font-size: var(--text-sm); }
+
+.feedback-status.note { color: var(--color-ink); font-weight: 600; }

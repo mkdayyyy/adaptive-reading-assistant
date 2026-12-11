@@ -189,7 +189,18 @@ export function createQuiz({ $, makeElement, api, openSource }) {
     }
     const retry = makeElement('button', 'quiz-secondary-button', 'Làm lại quiz này');
     retry.type = 'button';
-    retry.addEventListener('click', () => loadQuestions());
+    // Re-render the questions already in hand: a retake is the same set, and it
+    // stays synchronous so the form is never empty between a click and a reload.
+    retry.addEventListener('click', () => {
+      if (!quiz.questions.length) return loadQuestions();
+      const repeated = quiz.questions;
+      $('quiz-result').hidden = true;
+      $('quiz-result').replaceChildren();
+      $('quiz-list').replaceChildren();
+      renderQuestions(repeated);
+      $('quiz-form').hidden = false;
+      setStatus(`${repeated.length} câu hỏi đúng tài liệu “${quiz.document.title}”. Bấm “Mở nguồn” để xem đoạn được tô sáng trong PDF.`);
+    });
     result.append(retry);
   }
 
