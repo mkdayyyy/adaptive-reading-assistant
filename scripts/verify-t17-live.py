@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+from time import perf_counter
 
 from dotenv import load_dotenv
 from fastapi.testclient import TestClient
@@ -78,19 +79,31 @@ def main():
     results = []
     blocked = None
     consecutive_provider_errors = 0
-    with TestClient(app) as client:
+    with TestClient(app, raise_server_exceptions=False) as client:
         for case in cases:
             for level in levels:
                 request = {**case["request"], "level": level}
+                started = perf_counter()
                 response = client.post("/api/v1/questions", json=request)
-                body = response.json()
-                error_body = body.get("error", {})
+                latency_ms = round((perf_counter() - started) * 1000, 3)
+                try:
+                    body = response.json()
+                except ValueError:
+                    body = None
+                if not isinstance(body, dict):
+                    body = {"error": {"code": "INVALID_API_RESPONSE", "message": "Expected a JSON object."}}
+                error_body = body.get("error")
+                if not isinstance(error_body, dict):
+                    error_body = {}
                 error = error_body.get("code")
-                query_id = body.get("id") or next(
-                    (detail["query_id"] for detail in error_body.get("details", [])
-                     if isinstance(detail, dict) and "query_id" in detail),
-                    None,
-                )
+                details = error_body.get("details")
+                query_id = body.get("id")
+                if not query_id and isinstance(details, list):
+                    query_id = next(
+                        (detail["query_id"] for detail in details
+                         if isinstance(detail, dict) and "query_id" in detail),
+                        None,
+                    )
                 check = None
                 try:
                     validate("QuestionResponse" if response.status_code == 201 else "ErrorResponse", body)
@@ -102,6 +115,7 @@ def main():
                 except ValueError:
                     check = "api_contract_invalid"
                 record = {"case_id": case["case_id"], "level": level, "http_status": response.status_code,
+                          "latency_ms": latency_ms,
                           "expected_status": case["expected_status"], "status": body.get("status"),
                           "query_id": query_id, "generation_id": body.get("generation_id"),
                           "error": check or error, "pass": response.status_code == 201 and check is None}
