@@ -39,8 +39,8 @@
           <span class="brand-name">HexPrism</span>
         </a>
         <div class="page-title">
-          <h1>Đọc hiểu, có căn cứ.</h1>
-          <p>Hỏi một câu, rồi xem đúng đoạn trong tài liệu làm bằng chứng.</p>
+          <h1>Đọc và hỏi ngay trong tài liệu.</h1>
+          <p>Câu trả lời kèm đúng đoạn PDF để bạn kiểm chứng.</p>
         </div>
         <div class="connection" id="connection"><span class="connection-dot" aria-hidden="true"></span><span id="connection-text">Đang kết nối</span></div>
       </header>
@@ -80,8 +80,8 @@
 
           <details class="provenance">
             <summary>Xuất xứ tài liệu</summary>
-            <p id="provenance-text">Thông tin xuất xứ và mã kiểm tra được cung cấp cùng tài liệu.</p>
-            <p class="hash-label">SHA-256</p><code id="document-hash">—</code>
+            <p id="provenance-text">Thông tin do người cung cấp tài liệu.</p>
+            <p class="hash-label" title="Mã nhận diện file, dùng để kiểm tra PDF không bị thay đổi.">Mã kiểm tra tệp (SHA-256)</p><code id="document-hash" title="Mã nhận diện file, dùng để kiểm tra PDF không bị thay đổi.">—</code>
           </details>
         </aside>
 
@@ -126,27 +126,27 @@
                 <div id="suggested-questions" class="suggested-questions"><span>Thử một câu hỏi</span><div><button type="button" data-question="Khả năng quan sát trạng thái hệ thống là gì?" data-concept="visibility">Khả năng quan sát</button><button type="button" data-question="Tại sao người dùng cần quyền kiểm soát?" data-concept="control">Quyền kiểm soát</button><button type="button" data-question="Giải thích thích ứng hỗ trợ người học như thế nào?" data-concept="adaptation">Giải thích thích ứng</button></div></div>
                 <div class="answer-region" id="answer-region" aria-live="polite" aria-atomic="false">
                   <div class="answer-empty" id="answer-empty">
-                    <h3>Ba bước để hiểu có căn cứ</h3>
+                    <h3>Bắt đầu trong ba bước</h3>
                     <ol class="steps">
-                      <li><span class="step-num" aria-hidden="true">1</span><span><strong>Hỏi</strong> Gõ câu hỏi hoặc bấm một đoạn được tô màu trong PDF.</span></li>
-                      <li><span class="step-num" aria-hidden="true">2</span><span><strong>Đọc</strong> Nhận lời giải thích theo mức bạn chọn.</span></li>
-                      <li><span class="step-num" aria-hidden="true">3</span><span><strong>Kiểm chứng</strong> Bấm trích dẫn để xem đoạn gốc được sáng lên.</span></li>
+                      <li><span class="step-num" aria-hidden="true">1</span><span><strong>Hỏi</strong> Gõ câu hỏi, hoặc bấm vào một đoạn nguồn trong PDF.</span></li>
+                      <li><span class="step-num" aria-hidden="true">2</span><span><strong>Đọc</strong> Đọc câu trả lời theo mức bạn chọn.</span></li>
+                      <li><span class="step-num" aria-hidden="true">3</span><span><strong>Kiểm chứng</strong> Bấm trích dẫn để mở đúng đoạn trong PDF.</span></li>
                     </ol>
                   </div>
                   <article id="answer-card" class="answer-card" hidden><div class="answer-heading"><h3>Lời giải thích</h3><span id="answer-level" class="tag tag--on answer-level" data-testid="answer-level">M1</span></div><p id="answer-level-note" class="answer-level-note" data-testid="answer-level-note" hidden></p><p id="answer-question" class="answer-question"></p><div id="answer-text" class="answer-text" data-testid="answer"></div><div id="citations" class="citations"></div><div id="feedback-area" class="feedback-area"><p>Phần giải thích này đã giúp bạn hiểu chưa?</p><div class="feedback-buttons"><button id="understood" type="button">✓ Đã hiểu</button><button id="not-understood" type="button">Chưa hiểu</button></div><p id="feedback-status" class="feedback-status" role="status"></p></div><div id="adaptation-prompt" class="adaptation-prompt" data-testid="adaptation-prompt" role="group" aria-labelledby="adaptation-title" hidden><h4 id="adaptation-title">Đề nghị đổi mức giải thích</h4><p id="adaptation-text"></p><p id="adaptation-reason" class="adaptation-reason" data-testid="adaptation-reason"></p><div><button id="confirm-level" type="button" data-testid="confirm-level">Đồng ý đổi mức</button><button id="dismiss-level" class="text-button" type="button" data-testid="dismiss-level">Từ chối, giữ mức hiện tại</button></div></div></article>
                 </div>
                 <section class="history-section" id="history-section" hidden><div class="history-heading"><h3>Câu hỏi gần đây</h3><span id="history-count"></span></div><div id="history-list"></div></section>
               </div>
-              <footer class="assistant-footer"><span>Luôn đối chiếu nguồn trước khi tin một câu trả lời.</span></footer>
+              <footer class="assistant-footer"><span>Bấm vào trích dẫn để mở đúng đoạn trong PDF.</span></footer>
             </aside>
           </div>
 
           <section class="quiz-card" id="quiz-card" data-testid="quiz-card" aria-labelledby="quiz-title">
             <header class="quiz-header">
-              <div><h2 id="quiz-title">Tự kiểm tra theo tài liệu đang đọc</h2><p id="quiz-document-label"></p></div>
+              <div><h2 id="quiz-title">Quiz cho tài liệu này</h2><p id="quiz-document-label"></p></div>
               <span class="tag quiz-badge">Luyện tập</span>
             </header>
-            <p id="quiz-status" class="quiz-status" data-testid="quiz-status" role="status" aria-live="polite">Đang kiểm tra quiz của tài liệu…</p>
+            <p id="quiz-status" class="quiz-status" data-testid="quiz-status" role="status" aria-live="polite">Đang tìm quiz…</p>
             <div id="quiz-controls" class="quiz-controls" hidden>
               <div><label for="quiz-topic">Chủ đề</label><select id="quiz-topic"></select></div>
               <div><label for="quiz-source">Đoạn nguồn (không bắt buộc)</label><select id="quiz-source"></select></div>

@@ -2,10 +2,10 @@
 // document, page and passage that are open in the reader, so they can be tested without a DOM.
 
 export const UNAVAILABLE_MESSAGES = {
-  no_quiz_for_document: 'PDF này chưa có quiz. Bạn vẫn có thể đọc và hỏi đáp; quiz của tài liệu khác không được dùng thay.',
-  document_version_mismatch: 'Quiz hiện có dành cho một bản PDF khác (SHA-256 hoặc số trang không khớp), nên không dùng cho tệp này.',
-  sources_unavailable: 'PDF này chưa có metadata đoạn nguồn để đối chiếu quiz. Hãy chạy chế độ rag hoặc dùng tài liệu đã lập chỉ mục.',
-  evidence_unresolved: 'Không đối chiếu được câu quiz nào với đúng tài liệu, trang và đoạn của PDF này.',
+  no_quiz_for_document: 'PDF này chưa có quiz. Bạn vẫn đọc và hỏi đáp được.',
+  document_version_mismatch: 'Quiz này thuộc một bản PDF khác, nên không dùng cho tệp này.',
+  sources_unavailable: 'PDF này chưa có dữ liệu đoạn nguồn để đối chiếu quiz. Hãy dùng chế độ RAG hoặc tài liệu đã lập chỉ mục.',
+  evidence_unresolved: 'Chưa khớp được câu quiz nào với đoạn tương ứng trong PDF.',
 };
 
 export function unavailableMessage(catalog) {

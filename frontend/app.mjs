@@ -154,6 +154,17 @@ function sourceQuote(source, maxLength = 90) {
   return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
 }
 
+// Provenance comes as structured data; show the fields people can read instead of
+// dumping the raw JSON into the rail.
+function formatProvenance(provenance) {
+  if (!provenance || typeof provenance !== 'object') return 'Chưa có thông tin xuất xứ.';
+  const parts = [];
+  if (provenance.author) parts.push(provenance.author);
+  if (provenance.license) parts.push(`Giấy phép: ${provenance.license}`);
+  if (provenance.description) parts.push(provenance.description);
+  return parts.join(' · ') || 'Chưa có thông tin xuất xứ.';
+}
+
 // A source may carry per-line boxes (bounding_boxes) extracted in T04, letting a
 // multi-line passage highlight each wrapped line precisely. Older/mock sources
 // provide only a single bbox; both shapes resolve to a non-empty box array here.
@@ -695,7 +706,7 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     $('document-title').textContent = sourceDocument.title;
     $('document-description').textContent = `${sourceDocument.file_name} · ${sourceDocument.page_count} trang`;
     $('document-hash').textContent = sourceDocument.sha256;
-    $('provenance-text').textContent = JSON.stringify(sourceDocument.provenance);
+    $('provenance-text').textContent = formatProvenance(sourceDocument.provenance);
     $('open-pdf').href = sourceDocument.pdf_url;
     refreshSelection();
     renderHistory();

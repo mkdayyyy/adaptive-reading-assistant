@@ -31,7 +31,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
     $('quiz-history').hidden = true;
     $('quiz-history-list').replaceChildren();
     $('quiz-document-label').textContent = '';
-    setStatus('Đang kiểm tra quiz của tài liệu…');
+    setStatus('Đang tìm quiz…');
   }
 
   function fillSources() {
@@ -68,7 +68,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
     } catch (error) {
       if (token !== quiz.token) return;
       $('quiz-history').hidden = true;
-      setStatus(`Chưa tải được kết quả quiz đã lưu: ${error.message}`, true);
+      setStatus(`Không tải được kết quả đã lưu: ${error.message}`, true);
     }
   }
 
@@ -93,11 +93,11 @@ export function createQuiz({ $, makeElement, api, openSource }) {
       fillSources();
       $('quiz-controls').hidden = false;
       const skipped = catalog.unresolved_count
-        ? ` ${catalog.unresolved_count} câu chưa đối chiếu được với đoạn nguồn nên đã được bỏ qua.` : '';
-      setStatus(`${catalog.question_count} câu hỏi ${catalog.subject} khớp đúng PDF này. Chọn chủ đề rồi bấm “Tải quiz”.${skipped}`);
+        ? ` ${catalog.unresolved_count} câu chưa khớp đoạn nguồn nên bỏ qua.` : '';
+      setStatus(`Có ${catalog.question_count} câu hỏi ${catalog.subject} cho PDF này. Chọn chủ đề rồi bấm “Tải quiz”.${skipped}`);
       await loadHistory(document.id, token);
     } catch (error) {
-      if (token === quiz.token) setStatus(`Chưa tải được quiz: ${error.message} Đọc và hỏi đáp vẫn hoạt động bình thường.`, true);
+      if (token === quiz.token) setStatus(`Không tải được quiz: ${error.message} Bạn vẫn đọc và hỏi đáp bình thường.`, true);
     }
   }
 
@@ -109,7 +109,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
     button.dataset.pageNumber = String(source.page_number);
     button.setAttribute('aria-label', `${prefix} trong PDF: ${pageLabel(source)}, ${source.section}`);
     button.addEventListener('click', () => {
-      if (!openSource(source)) setStatus('Không mở được nguồn: đoạn này không thuộc tài liệu đang mở.', true);
+      if (!openSource(source)) setStatus('Không mở được đoạn này vì nó không thuộc tài liệu đang mở.', true);
     });
     return button;
   }
@@ -145,7 +145,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
     const documentId = quiz.document.id;
     clearQuestions();
     $('quiz-load').disabled = true;
-    setStatus('Đang tải quiz theo chủ đề và đoạn nguồn đã chọn…');
+    setStatus('Đang tải quiz…');
     const scope = { topicId: $('quiz-topic').value, sourceId: $('quiz-source').value };
     const query = new URLSearchParams({ document_id: documentId });
     if (scope.topicId) query.set('topic_id', scope.topicId);
@@ -157,7 +157,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
       quiz.scope = scope;
       renderQuestions(response.questions);
       $('quiz-form').hidden = false;
-      setStatus(`${response.questions.length} câu hỏi đúng tài liệu “${quiz.document.title}”. Bấm “Mở nguồn” để xem đoạn được tô sáng trong PDF.`);
+      setStatus(`Đã tải ${response.questions.length} câu cho “${quiz.document.title}”. Bấm “Mở nguồn” để xem đoạn trong PDF.`);
     } catch (error) {
       if (token === quiz.token) setStatus(`Chưa tải được quiz: ${error.message}`, true);
     } finally {
@@ -199,7 +199,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
       $('quiz-list').replaceChildren();
       renderQuestions(repeated);
       $('quiz-form').hidden = false;
-      setStatus(`${repeated.length} câu hỏi đúng tài liệu “${quiz.document.title}”. Bấm “Mở nguồn” để xem đoạn được tô sáng trong PDF.`);
+      setStatus(`Đã tải ${repeated.length} câu cho “${quiz.document.title}”. Bấm “Mở nguồn” để xem đoạn trong PDF.`);
     });
     result.append(retry);
   }
@@ -211,7 +211,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
       .map((input) => [input.dataset.questionId, input.value]));
     const answers = buildAnswers(quiz.questions, selected);
     if (!answers) {
-      setStatus('Hãy chọn một đáp án cho mỗi câu trước khi nộp.', true);
+      setStatus('Hãy chọn một đáp án cho mỗi câu rồi nộp.', true);
       $('quiz-form').querySelector('input[type="radio"]:not(:checked)')?.focus();
       return;
     }
@@ -221,7 +221,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
     quiz.busy = true;
     $('quiz-submit').disabled = true;
     $('quiz-load').disabled = true;
-    setStatus('Đang chấm và lưu kết quả…');
+    setStatus('Đang chấm…');
     try {
       const attempt = await api('/quiz-attempts', {
         method: 'POST',
@@ -229,7 +229,7 @@ export function createQuiz({ $, makeElement, api, openSource }) {
       });
       if (token !== quiz.token) return;
       renderResult(attempt, submitted);
-      setStatus('Đã chấm điểm và lưu kết quả vào SQLite; kết quả vẫn còn sau khi khởi động lại server.');
+      setStatus('Đã chấm và lưu kết quả. Điểm vẫn còn sau khi khởi động lại.');
       await loadHistory(documentId, token);
     } catch (error) {
       if (token === quiz.token) setStatus(`Chưa nộp được quiz: ${error.message}`, true);
