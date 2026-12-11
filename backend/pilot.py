@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import json
 import os
+from contextvars import ContextVar
 from typing import Literal
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
@@ -16,6 +17,28 @@ from reading_sessions.adapters import t16_event, t11_event
 from reading_sessions.api import User
 from reading_sessions.models import AdaptationState, EventRequest, Identifier, SessionSnapshot
 from reading_sessions.store import EXPORT_FIELDS, SessionError, encode, export_lines, now
+
+
+pilot_previous_turn = ContextVar("pilot_previous_turn", default=None)
+
+
+def previous_turn(db, state, payload):
+    row = db.execute(
+        """SELECT q.request_json, q.response_json, e.experimental_mode
+           FROM reading_queries q JOIN reading_events e ON e.event_id = q.event_id
+           WHERE q.session_id = ? AND q.status != 'failed'
+           ORDER BY e.sequence DESC LIMIT 1""",
+        (state["session_id"],),
+    ).fetchone()
+    if row is None or row["experimental_mode"] != state["experimental_mode"]:
+        return None
+    prior = json.loads(row["request_json"])
+    if (prior.get("document_id") != payload.get("document_id")
+            or prior.get("scope", "document") != payload.get("scope", "document")
+            or sorted(prior.get("document_ids") or []) != sorted(payload.get("document_ids") or [])):
+        return None
+    response = json.loads(row["response_json"])
+    return {"question": prior["question"], "answer": response["answer"][:1000], "status": response["status"]}
 
 
 class OperationInput(BaseModel):
@@ -128,6 +151,8 @@ class PilotService:
                         raise SessionError(404, "QUERY_NOT_FOUND", "Câu trả lời không thuộc phiên này.")
                 context = {"payload": payload, "mode": state["experimental_mode"], "versions": self.versions,
                            "occurred_at": now()}
+                if value.kind == "question" and self.mode == "rag":
+                    context["previous_turn"] = previous_turn(db, state, payload)
                 db.execute("INSERT INTO pilot_operations VALUES (?,?,?,?,?,?,'running',NULL,NULL,?,?)",
                            (user, value.operation_id, session_id, value.kind, fingerprint, encode(context), now(), now()))
                 outcome, created = "started", True
@@ -197,6 +222,7 @@ class PilotService:
         path = {"question": "/api/v1/questions", "quiz": "/api/v1/quiz-attempts"}.get(row["kind"])
         if row["kind"] == "feedback":
             path = f"/api/v1/questions/{payload.pop('query_id')}/feedback"
+        token = pilot_previous_turn.set(context.get("previous_turn"))
         try:
             transport = httpx.ASGITransport(app=self.app, raise_app_exceptions=False)
             async with httpx.AsyncClient(transport=transport, base_url="http://pilot-internal") as client:
@@ -206,6 +232,8 @@ class PilotService:
             status, result = 504, {"error": {"code": "OPERATION_TIMEOUT", "message": "Lượt xử lý vượt thời gian chờ. Mã thao tác được giữ để kiểm tra kết quả."}}
         except Exception:
             status, result = 502, {"error": {"code": "OPERATION_FAILED", "message": "Chưa nhận được kết quả hợp lệ từ dịch vụ."}}
+        finally:
+            pilot_previous_turn.reset(token)
         self.save_result(user, operation_id, status, result)
         try:
             await asyncio.to_thread(self.finalize, user, operation_id)

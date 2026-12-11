@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import threading
 import time
@@ -18,6 +19,9 @@ from rag_generation.core import now, write_json
 from rag_generation.models import GenerationInput, Level
 from rag_retrieval import GeminiEmbedder, Retriever, build_index, open_retriever
 from rag_retrieval.core import QUERY_TEMPLATE, load_bundle
+
+
+FOLLOW_UP = re.compile(r"\b(đó|này|nó|vậy|kia|cụ thể hơn|giải thích thêm|cho ví dụ)\b", re.IGNORECASE)
 
 
 class PipelineError(RuntimeError):
@@ -149,25 +153,32 @@ class Pipeline:
             raise PipelineError(422, "INVALID_SELECTION", "Đoạn được chọn không khớp nguồn trong tài liệu.") from exc
         return indexes, catalog
 
-    def ask(self, request: QuestionInput, query_id):
+    def ask(self, request: QuestionInput, query_id, *, previous_turn=None):
         indexes, catalog = self.validate_request(request)
         audit = self.runtime / "queries" / query_id
         audit.mkdir(parents=True, exist_ok=False)
         write_json(audit / "request.json", {"query_id": query_id, "created_at": now(), "input": request.model_dump()})
         started = time.perf_counter()
         try:
+            retrieval_question = request.question.strip()
+            if previous_turn and not request.source_id and (
+                FOLLOW_UP.search(retrieval_question) or previous_turn["status"] == "needs_clarification"
+            ):
+                retrieval_question += "\nNgữ cảnh trước: " + previous_turn["question"]
             with self.embedding_lock:
-                vector = self.embedder.embed(QUERY_TEMPLATE.format(question=request.question.strip()))
+                vector = self.embedder.embed(QUERY_TEMPLATE.format(question=retrieval_question))
             hits = [hit for index in indexes.values() for hit in index.search_vector(vector, top_k=5)]
             hits.sort(key=lambda hit: (-hit["score"], hit["source_id"]))
             hits = hits[:5]
             for rank, hit in enumerate(hits, 1):
                 hit["rank"] = rank
-            write_json(audit / "retrieval.json", {"document_ids": list(indexes), "hits": hits})
+            write_json(audit / "retrieval.json", {"document_ids": list(indexes), "hits": hits,
+                                                  "retrieval_question": retrieval_question})
             generator = RAGGenerator(self.config, catalog, audit_root=audit / "generation", client=self.client)
             result = generator.generate(request.question, hits,
                       document_id=request.document_id if request.scope == "document" else None,
-                      selected_source_id=request.source_id, selected_text=request.selected_text, level=request.level)
+                      selected_source_id=request.source_id, selected_text=request.selected_text, level=request.level,
+                      previous_turn=previous_turn)
             citations = []
             for c in result.citations:
                 raw = c.model_dump()

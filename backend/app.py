@@ -148,7 +148,7 @@ def create_app(
     if min(max_pdf_bytes, max_pdf_pages, max_pdf_files) < 1:
         raise ValueError("PDF limits must be positive.")
     from reading_sessions.api import create_app as create_session_app, BodyLimit, user_context
-    from .pilot import PilotService, install_pilot
+    from .pilot import PilotService, install_pilot, pilot_previous_turn
     session_app = create_session_app(database_path if str(database_path) != ":memory:" else PROJECT_ROOT / "data/app.sqlite")
 
     def seed_library(db) -> dict[str, Path]:
@@ -455,7 +455,12 @@ def create_app(
                 payload = QuestionInput.model_validate(data)
                 if payload.document_id is not None:
                     get_metadata(payload.document_id)
-                response, storage_document_id = await run_in_threadpool(application.state.pipeline.ask, payload, query_id)
+                previous = pilot_previous_turn.get()
+                if previous is None:
+                    response, storage_document_id = await run_in_threadpool(application.state.pipeline.ask, payload, query_id)
+                else:
+                    response, storage_document_id = await run_in_threadpool(
+                        application.state.pipeline.ask, payload, query_id, previous_turn=previous)
                 validate("QuestionResponse", response)
             except ValidationError as error:
                 raise ApiError(422, "VALIDATION_ERROR", "Phạm vi câu hỏi hoặc đoạn chọn không hợp lệ.") from error

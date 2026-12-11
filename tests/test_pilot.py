@@ -227,6 +227,32 @@ class PilotRagTests(unittest.TestCase):
         result = self.client.post(BASE + "/sessions", json=creation(self.sid, "hci-the-human"), headers=self.headers)
         self.assertEqual(result.status_code, 201, result.text)
 
+    def test_followup_retrieves_with_context_only_for_the_same_document_scope_and_session(self):
+        first = "Hai giai đoạn thị giác là gì?"
+        followup = "Giai đoạn đó hoạt động thế nào?"
+        self.assertEqual(self.operation(payload={"question": first})["http_status"], 201)
+        self.assertNotIn("previous_turn", self.transport.inputs[-1])
+        response = self.operation(payload={"question": followup})["result"]
+        self.assertEqual(self.transport.inputs[-1]["previous_turn"]["question"], first)
+        audit = self.app.state.pipeline.runtime / "queries" / response["id"] / "retrieval.json"
+        self.assertIn(first, json.loads(audit.read_text(encoding="utf-8"))["retrieval_question"])
+        self.assertEqual(response["question"], followup)
+
+        self.event("reading.progress", {"document_id": "dsa-elementary-sorts", "page_number": 1})
+        dsa = "Thuật toán sắp xếp chọn hoạt động thế nào?"
+        self.assertEqual(self.operation(payload={"question": dsa})["http_status"], 201)
+        self.assertNotIn("previous_turn", self.transport.inputs[-1])
+        self.assertEqual(self.operation(payload={"question": "Nó chọn phần tử nào?"})["http_status"], 201)
+        self.assertEqual(self.transport.inputs[-1]["previous_turn"]["question"], dsa)
+        self.assertEqual(self.operation(payload={"question": followup, "scope": "collection"})["http_status"], 201)
+        self.assertNotIn("previous_turn", self.transport.inputs[-1])
+
+        self.sid = "separate-session"
+        self.assertEqual(self.client.post(BASE + "/sessions", json=creation(self.sid, "dsa-elementary-sorts"),
+                                          headers=self.headers).status_code, 201)
+        self.assertEqual(self.operation(payload={"question": followup, "scope": "collection"})["http_status"], 201)
+        self.assertNotIn("previous_turn", self.transport.inputs[-1])
+
     def test_t04_t09_t17_levels_sources_selection_collection_and_insufficient(self):
         for level in ("M1", "M2", "M3"):
             self.event("level.changed", {"level": level})

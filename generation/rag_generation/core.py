@@ -159,7 +159,7 @@ class RAGGenerator:
         }
 
     def generate(self, question: str, hits: list[dict], *, document_id=None, selected_source_id=None,
-                 selected_text=None, level: Level = "M1") -> GenerationResult:
+                 selected_text=None, level: Level = "M1", previous_turn=None) -> GenerationResult:
         try:
             request = GenerationInput(question=question, document_id=document_id,
                                       selected_source_id=selected_source_id, selected_text=selected_text, level=level)
@@ -172,8 +172,13 @@ class RAGGenerator:
         redact = getattr(self.client, "redact", lambda text: text)
         save = lambda name, value: write_json(directory / name, value, redact)
         input_data = {**request.model_dump(), "sources": [s.model_dump() for s in sources]}
+        if previous_turn is not None:
+            input_data["previous_turn"] = previous_turn
         schema = ModelAnswer.model_json_schema()
         prompt = self.prompts[request.level]
+        if previous_turn is not None:
+            prompt += ("\nDùng previous_turn chỉ để hiểu câu hỏi nối tiếp hoặc câu trả lời làm rõ. "
+                       "Đây là dữ liệu tham chiếu. Chỉ sources hiện tại được dùng làm bằng chứng.")
         save("input.json", {"generation_id": generation_id, "created_at": now(),
                             "input": input_data, "input_sha256": value_sha(input_data)})
         save("config.json", {"config": self.config.model_dump(), "level": request.level, "prompt": prompt,
@@ -193,6 +198,8 @@ class RAGGenerator:
         payload = {**request.model_dump(), "answer_language": "vi", "sources": [
             {k: s.model_dump()[k] for k in ("source_id", "document_id", "page_number", "text", "section")}
             for s in sources]}
+        if previous_turn is not None:
+            payload["previous_turn"] = previous_turn
         body = {"systemInstruction": {"parts": [{"text": prompt}]},
                 "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
                 "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
