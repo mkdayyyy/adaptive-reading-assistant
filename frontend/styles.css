@@ -1,4 +1,4 @@
-/* Trạm đọc · giao diện "Ink": giấy trắng, mực đen không ngả màu, đường kẻ mảnh,
+/* HexPrism · giao diện "Ink": giấy trắng, mực đen không ngả màu, đường kẻ mảnh,
    và một màu teal duy nhất, chỉ dùng để báo "có nguồn / đang chọn / đang mở". */
 
 :root {
@@ -102,7 +102,7 @@ select:hover, input:hover, textarea:hover { border-color: var(--color-muted); }
 .topbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-lg); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-ink); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-ink); }
 .brand:hover { color: var(--color-ink); }
-.brand-mark { width: 28px; height: 28px; flex: none; color: var(--color-ink); }
+.brand-mark { width: 32px; height: 32px; flex: none; display: block; }
 .brand-name { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
 .page-title { min-width: 0; padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); }
 .page-title h1 { font-size: 22px; letter-spacing: -0.04em; line-height: 1.1; }
