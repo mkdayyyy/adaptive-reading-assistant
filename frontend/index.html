@@ -59,7 +59,8 @@
             <div class="rail-head"><label class="rail-label" for="document-select">Tài liệu</label><span id="document-count" class="small-count">01</span></div>
             <select id="document-select" aria-label="Chọn tài liệu"></select>
             <form id="upload-form" class="upload-form" hidden>
-              <label for="upload-file">Thêm PDF</label><input id="upload-file" type="file" accept=".pdf" required />
+              <label for="upload-file">Thêm PDF</label><input id="upload-file" type="file" accept=".pdf" aria-describedby="upload-limits" required />
+              <p id="upload-limits" class="muted">Tối đa 5 PDF, 100 trang cho cả thư viện, 5 MB mỗi tệp.</p>
               <input id="upload-subject" aria-label="Tên môn học" placeholder="Tên môn học" maxlength="200" required />
               <button id="upload-button" type="submit">Tải lên và lập chỉ mục</button>
             </form>

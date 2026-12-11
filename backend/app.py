@@ -25,12 +25,13 @@ from .quiz import (
     NO_QUIZ, NO_SOURCES, UNRESOLVED, VERSION_MISMATCH, catalog as quiz_catalog,
     grade, load_quiz_bank, public_question, resolve_document_quiz,
 )
-from .uploads import UploadValidationError, inspect_pdf, stage_pdf
+from .uploads import UploadValidationError, inspect_pdf, reserve_upload_pages, stage_pdf
 
 SCHEMA_VERSION = "1.0.0"
 MAX_BODY_BYTES = 16 * 1024
-MAX_PDF_BYTES = 20 * 1024 * 1024
+MAX_PDF_BYTES = 5 * 1024 * 1024
 MAX_PDF_PAGES = 100
+MAX_PDF_FILES = 5
 LOGGER = logging.getLogger(__name__)
 QUIZ_UNAVAILABLE_MESSAGES = {
     NO_QUIZ: "PDF này chưa có quiz. Bạn vẫn có thể đọc và hỏi đáp; quiz của tài liệu khác không được dùng thay.",
@@ -132,6 +133,7 @@ def create_app(
     quiz_bank_path: str | Path | None = None,
     library_directory: str | Path | None = None,
     enable_library: bool = True,
+    max_pdf_files: int = MAX_PDF_FILES,
 ) -> FastAPI:
     mode = api_mode if api_mode is not None else os.getenv("API_MODE", "mock")
     if mode not in ("mock", "rag"):
@@ -143,7 +145,7 @@ def create_app(
     # reader, Q&A and quiz run without the T09 index. RAG mode uses the published index.
     library_directory = Path(library_directory if library_directory is not None else os.getenv("LIBRARY_DIR", PROJECT_ROOT / "data/library"))
     quiz_bank = load_quiz_bank(quiz_bank_path if quiz_bank_path is not None else os.getenv("QUIZ_BANK_PATH", PROJECT_ROOT / "data/quiz-bank.json"))
-    if max_pdf_bytes < 1 or max_pdf_pages < 1:
+    if min(max_pdf_bytes, max_pdf_pages, max_pdf_files) < 1:
         raise ValueError("PDF limits must be positive.")
     from reading_sessions.api import create_app as create_session_app, BodyLimit, user_context
     from .pilot import PilotService, install_pilot
@@ -188,6 +190,15 @@ def create_app(
                 )
                 for metadata in application.state.pipeline.metadata.values():
                     _seed_database(application.state.db, validate("SourceMetadata", metadata))
+            visible_seed_ids = (set(application.state.pipeline.indexes) if mode == "rag"
+                                else {seed["document"]["id"], *application.state.library_files})
+            application.state.seeded_pdf_pages = []
+            for row in application.state.db.execute(
+                "SELECT id, metadata_json FROM documents WHERE id NOT IN (SELECT document_id FROM document_uploads)"
+            ):
+                if row["id"] in visible_seed_ids:
+                    doc = json.loads(row["metadata_json"])
+                    application.state.seeded_pdf_pages.append(doc["page_count"])
             if str(database_path) != ":memory:":
                 session_app.state.store.initialize()
                 application.state.pilot = PilotService(application, session_app.state.store, mode, PROJECT_ROOT)
@@ -305,11 +316,14 @@ def create_app(
             db.execute(
                 "INSERT INTO document_uploads (document_id, subject, size_bytes, status, error, created_at, updated_at) "
                 "VALUES (?, ?, ?, 'processing', NULL, ?, ?) "
-                "ON CONFLICT(document_id) DO UPDATE SET status = 'processing', error = NULL, updated_at = excluded.updated_at",
+                "ON CONFLICT(document_id) DO UPDATE SET status = 'processing', error = NULL, page_count = NULL, "
+                "subject = excluded.subject, size_bytes = excluded.size_bytes, updated_at = excluded.updated_at",
                 (digest, subject, size, now, now),
             )
             try:
                 pages = await run_in_threadpool(inspect_pdf, staged, max_pdf_pages)
+                reserve_upload_pages(db, digest, len(pages), application.state.seeded_pdf_pages,
+                                     max_pdf_files, max_pdf_pages)
             except UploadValidationError as error:
                 db.execute(
                     "UPDATE document_uploads SET status = 'failed', error = ?, updated_at = ? WHERE document_id = ?",

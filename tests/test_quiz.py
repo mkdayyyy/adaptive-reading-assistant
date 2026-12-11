@@ -273,7 +273,7 @@ class UnifiedAppTests(unittest.TestCase):
         tables = {row[0] for row in sql(self.root / "app.sqlite", "SELECT name FROM sqlite_master WHERE type = 'table'")}
         self.assertTrue({"questions", "quiz_attempts", "document_uploads", "sources", "schema_migrations"} <= tables)
         versions = [row[0] for row in sql(self.root / "app.sqlite", "SELECT version FROM schema_migrations ORDER BY version")]
-        self.assertEqual(versions, ["001_initial.sql", "002_uploads.sql", "003_quiz_attempts.sql"])
+        self.assertEqual(versions, ["001_initial.sql", "002_uploads.sql", "003_quiz_attempts.sql", "004_upload_page_reservation.sql"])
 
     def test_every_documented_operation_is_routed_and_every_api_route_is_documented(self):
         spec = json.loads((PROJECT_ROOT / "contracts/openapi.json").read_text(encoding="utf-8"))

@@ -15,6 +15,28 @@ class UploadValidationError(ValueError):
         self.code, self.status = code, status
 
 
+def reserve_upload_pages(db, document_id, page_count, seeded_pages, max_files, max_total_pages):
+    # Concurrent uploads must see reservations even while the PDFs are being indexed.
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        count, pages = db.execute(
+            """SELECT count(*), coalesce(sum(coalesce(u.page_count, json_extract(d.metadata_json, '$.page_count'))), 0)
+               FROM document_uploads u LEFT JOIN documents d ON d.id = u.document_id
+               WHERE u.document_id != ? AND
+                 (u.status = 'ready' OR (u.status = 'processing' AND u.page_count IS NOT NULL))""",
+            (document_id,),
+        ).fetchone()
+        if len(seeded_pages) + count >= max_files:
+            raise UploadValidationError("TOO_MANY_FILES", f"Bộ tài liệu chỉ chứa tối đa {max_files} PDF.", 413)
+        if sum(seeded_pages) + pages + page_count > max_total_pages:
+            raise UploadValidationError("COLLECTION_TOO_MANY_PAGES", f"Bộ tài liệu chỉ chứa tối đa {max_total_pages} trang.", 413)
+        db.execute("UPDATE document_uploads SET page_count = ? WHERE document_id = ?", (page_count, document_id))
+        db.commit()
+    except BaseException:
+        db.rollback()
+        raise
+
+
 async def stage_pdf(file: UploadFile, directory: Path, max_bytes: int) -> tuple[Path, str, int]:
     directory.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256()

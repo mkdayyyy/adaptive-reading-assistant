@@ -257,7 +257,7 @@ class BackendTests(unittest.TestCase):
                     "HistoryResponse", client.get(f"{API_PREFIX}/questions?document_id={DOCUMENT_ID}")
                 )
                 self.assertEqual(history["questions"], [question])
-                for table, expected in (("feedback", 1), ("sources", 4), ("schema_migrations", 3)):
+                for table, expected in (("feedback", 1), ("sources", 4), ("schema_migrations", 4)):
                     with self.subTest(table=table):
                         count = app.state.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
                         self.assertEqual(count, expected)

@@ -1,11 +1,14 @@
 """Upload, storage, and processing state regression tests."""
 
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from fastapi.testclient import TestClient
+from pypdf import PdfWriter
 
 from backend.app import create_app
 from backend.contracts import PROJECT_ROOT, validate
@@ -13,6 +16,16 @@ from backend.contracts import PROJECT_ROOT, validate
 
 SAMPLE = (PROJECT_ROOT / "data/hci-reading-sample.pdf").read_bytes()
 BASE = "/api/v1"
+
+
+def blank_pdf(pages, title):
+    output = BytesIO()
+    writer = PdfWriter()
+    writer.add_metadata({"/Title": title})
+    for _ in range(pages):
+        writer.add_blank_page(612, 792)
+    writer.write(output)
+    return output.getvalue()
 
 
 class UploadTests(unittest.TestCase):
@@ -94,6 +107,26 @@ class UploadTests(unittest.TestCase):
                 self.assertEqual(pages.status_code, 413, pages.text)
                 self.assertEqual(pages.json()["error"]["code"], "TOO_MANY_PAGES")
                 self.assertEqual(client.get(f"{BASE}/documents/{sha256(SAMPLE).hexdigest()}/status").json()["status"], "failed")
+
+    def test_collection_limits_keep_duplicates_and_release_rejected_slots(self):
+        # One two-page bundled file plus four uploads adds up to five PDFs/100 pages.
+        for i, pages in enumerate((24, 24, 25, 25)):
+            content = blank_pdf(pages, f"part {i}")
+            self.assertEqual(self.upload(content).status_code, 201)
+        self.assertTrue(self.upload(content).json()["duplicate"])
+        extra = self.upload(blank_pdf(1, "sixth file"))
+        self.assertEqual((extra.status_code, extra.json()["error"]["code"]), (413, "TOO_MANY_FILES"))
+
+    def test_concurrent_uploads_share_the_collection_page_budget(self):
+        def upload(i):
+            return self.upload(blank_pdf(50, f"parallel {i}"))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            responses = list(pool.map(upload, range(2)))
+        self.assertEqual(sorted(r.status_code for r in responses), [201, 413])
+        self.assertEqual(next(r for r in responses if r.status_code == 413).json()["error"]["code"],
+                         "COLLECTION_TOO_MANY_PAGES")
+        self.assertEqual(self.upload(blank_pdf(48, "uses remaining budget")).status_code, 201)
+        self.assertEqual(self.upload(blank_pdf(1, "101st page")).status_code, 413)
 
     def test_restart_keeps_metadata_and_marks_interrupted_processing_failed(self):
         uploaded = self.upload(subject="Tên môn tự do")
