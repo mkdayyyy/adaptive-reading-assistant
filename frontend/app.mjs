@@ -146,7 +146,11 @@ function makeElement(tag, className, text) {
 }
 
 function sourceName(source) {
-  return source.section || `Đoạn nguồn ${source.id}`;
+  const section = (source.section || '').replace(/\s+/g, ' ').trim();
+  if (section && section.length <= 64) return section;
+  const text = (source.text || source.quote || '').replace(/\s+/g, ' ').trim();
+  if (text) return text.length > 72 ? `${text.slice(0, 71)}…` : text;
+  return section || `Đoạn nguồn ${source.id}`;
 }
 
 function sourceQuote(source, maxLength = 90) {
@@ -761,7 +765,8 @@ $('upload-form').addEventListener('submit', async (event) => {
   try {
     const response = await api('/documents/upload', { method: 'POST', body: form });
     await initialize(response.document_id);
-    setStatus(response.duplicate ? 'Tài liệu này đã có trong thư viện.' : 'PDF đã sẵn sàng để hỏi đáp.');
+    $('upload-form').reset();
+    setStatus(response.duplicate ? 'Tài liệu này đã có trong thư viện.' : `Đã thêm ${file.name}. PDF sẵn sàng để hỏi đáp.`);
   } catch (error) {
     setStatus(error.message, true);
   } finally {
