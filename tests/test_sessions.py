@@ -297,7 +297,7 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(self.snapshot()["queries"], [])
         with closing(sqlite3.connect(self.database)) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM questions").fetchone()[0], 1)
-            self.assertEqual(db.execute("SELECT COUNT(*) FROM t18_migrations").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM t18_migrations").fetchone()[0], 3)
 
     def test_generation_context_survives_a_mode_change_while_answer_is_in_flight(self):
         self.create()
@@ -330,7 +330,8 @@ class SessionTests(unittest.TestCase):
     def test_failed_upload_status_is_reported_without_losing_saved_progress(self):
         self.create()
         with self.app.state.store.connection(write=True) as db:
-            db.execute("INSERT INTO document_uploads VALUES (?,?,?,'failed',?,?,?)", (DOC, "HCI", 1, "missing file", TIME, TIME))
+            db.execute("INSERT INTO document_uploads (document_id, subject, size_bytes, status, error, created_at, updated_at) "
+                       "VALUES (?,?,?,'failed',?,?,?)", (DOC, "HCI", 1, "missing file", TIME, TIME))
         response = self.client.post(f"{BASE}/session-a/restore", headers=self.user, json=envelope())
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["session"]["document_status"], "failed")

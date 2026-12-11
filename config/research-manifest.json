@@ -135,7 +135,7 @@
     "tests/test_pipeline.py": "52d47a2e9ead75334c6d580669a9fd459471b6589fdeefbcd99d81f8f673e32d",
     "tests/test_quiz.py": "1cc8378d8f606a1463d69d5f140e5960d636a7e42234e40a73dec56e1ebc57de",
     "tests/test_research_release.py": "87c2bb5407c861428cf2796b904e6a076a68b79f644685d22e1641347bac9772",
-    "tests/test_sessions.py": "20fe578741d7d74ced147e7744f9726904943a017c9e497420e09f76d3da6696",
+    "tests/test_sessions.py": "e24a988e94575bbed6024c679459107345f0754ae80d04080d93760030e0eae3",
     "tests/test_t17_generation.py": "4a0746c327fa4b78d126fbf1235d4c7d9cf7ff41c78501cf77ae18c82ff00dd5",
     "tests/test_uploads.py": "b9463f679109b2e6601ca10d91c342c23224f1f3e74045e111b11611b573473f"
   },
@@ -177,5 +177,5 @@
       "anyio": "4.15.1"
     }
   },
-  "release_id": "7b4affd1cb0ad12662053863480ac76e65054a4dec0e44344d5dd130454e6320"
+  "release_id": "ad5d930eef784bda7e9a72d8c08fb6ebcbf72d274a6dc53424d9180c8df85f13"
 }
