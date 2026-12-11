@@ -63,8 +63,9 @@ def snapshot(root):
     return contents
 
 
-def verify(root, manifest):
-    actual = snapshot(root)
+def verify(root, manifest, *, actual=None, check_environment=True):
+    if actual is None:
+        actual = snapshot(root)
     problems = []
     for group in ("files", "runtime_files"):
         expected = manifest.get(group, {})
@@ -73,9 +74,11 @@ def verify(root, manifest):
                 problems.append(f"{group} changed: {name}")
     if not manifest.get("runtime_files"):
         problems.append("No frozen retrieval runtime")
-    if manifest.get("environment") != actual["environment"]:
+    if check_environment and manifest.get("environment") != actual["environment"]:
         problems.append("Python/runtime dependency versions differ from the snapshot")
-    if manifest.get("release_id") != actual["release_id"]:
+    expected_content = {**actual, "environment": manifest.get("environment")}
+    del expected_content["release_id"]
+    if manifest.get("release_id") != hashlib.sha256(encoded(expected_content)).hexdigest():
         problems.append("Release identity differs from the frozen content")
     return problems
 

@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
     parser.add_argument("--port", type=int, default=3030)
     parser.add_argument("--check-only", action="store_true")
+    parser.add_argument("--compatible", action="store_true", help="Check frozen files while allowing a different rehearsal environment")
     args = parser.parse_args()
     if args.action == "snapshot":
         value = snapshot(ROOT)
@@ -33,12 +34,20 @@ def main():
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     handoff = json.loads(args.handoff.read_text(encoding="utf-8"))
     need_handoff = args.ready or (args.action == "launch" and args.dataset == "research")
-    problems = readiness(ROOT, manifest, handoff) if need_handoff else verify(ROOT, manifest)
+    if args.compatible and need_handoff:
+        parser.error("--compatible is only available for technical checks and rehearsal")
+    if need_handoff:
+        release_id = manifest["release_id"]
+        problems = readiness(ROOT, manifest, handoff)
+    else:
+        actual = snapshot(ROOT)
+        release_id = actual["release_id"]
+        problems = verify(ROOT, manifest, actual=actual, check_environment=not args.compatible)
     if problems:
         print(json.dumps({"passed": False, "problems": problems}, ensure_ascii=False, indent=2))
         return 1
     if args.action == "check":
-        print(json.dumps({"passed": True, "release_id": manifest["release_id"], "handoff_verified": need_handoff}))
+        print(json.dumps({"passed": True, "release_id": release_id, "handoff_verified": need_handoff}))
         return 0
     load_dotenv(args.env_file)
     if os.getenv("GEMINI_API_KEY", "") in ("", "YOUR_KEY_HERE"):
@@ -46,7 +55,7 @@ def main():
     if not 1 <= args.port <= 65535:
         raise ValueError("Port must be in 1..65535")
     paths = run_paths(ROOT, args.dataset, args.run_id)
-    context = {"dataset": args.dataset, "run_id": args.run_id, "release_id": manifest["release_id"],
+    context = {"dataset": args.dataset, "run_id": args.run_id, "release_id": release_id,
                "api_mode": "rag", "model": json.loads((ROOT / "config/generation-m1.json").read_text(encoding="utf-8"))["model"]}
     if paths["context"].is_file() and json.loads(paths["context"].read_text(encoding="utf-8")) != context:
         raise ValueError("This run ID belongs to another release; choose a new run ID")
@@ -57,7 +66,7 @@ def main():
     paths["context"].write_text(json.dumps(context, indent=2) + "\n", encoding="utf-8")
     os.environ.update(API_MODE="rag", DATABASE_PATH=str(paths["database"]), RAG_RUNTIME_DIR=str(paths["runtime"]),
                       UPLOAD_DIRECTORY=str(paths["uploads"]), RESEARCH_DATASET=args.dataset, RESEARCH_RUN_ID=args.run_id,
-                      RESEARCH_RELEASE_ID=manifest["release_id"], RAG_INDEX_DIR=str(ROOT / "retrieval/index/hci-dsa-v1"),
+                      RESEARCH_RELEASE_ID=release_id, RAG_INDEX_DIR=str(ROOT / "retrieval/index/hci-dsa-v1"),
                       RAG_DATA_DIR=str(ROOT / "retrieval/data"), RAG_GENERATION_CONFIG=str(ROOT / "config/generation-m1.json"),
                       QUIZ_BANK_PATH=str(ROOT / "data/quiz-bank.json"), LIBRARY_DIR=str(ROOT / "data/library"),
                       PILOT_OPERATION_TIMEOUT_SECONDS=str(json.loads((ROOT / "config/research-runtime.json").read_text(encoding="utf-8"))["operation_timeout_seconds"]))

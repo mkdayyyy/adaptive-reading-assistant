@@ -43,6 +43,13 @@ class ResearchReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 run_paths(self.root, "rehearsal", run_id)
 
+    def test_compatible_check_allows_environment_changes_but_still_checks_files(self):
+        actual = {**self.manifest, "environment": {"python": "3.10.11"}}
+        self.assertTrue(verify(self.root, self.manifest, actual=actual))
+        self.assertEqual(verify(self.root, self.manifest, actual=actual, check_environment=False), [])
+        actual["files"] = {}
+        self.assertTrue(verify(self.root, self.manifest, actual=actual, check_environment=False))
+
     def test_missing_pilot_forms_and_team_rehearsal_block_research(self):
         problems = readiness(self.root, self.manifest, {"approvals": {}, "inputs": {}})
         for label in ("T24", "T28", "Team rehearsal", "Pilot blocker"):

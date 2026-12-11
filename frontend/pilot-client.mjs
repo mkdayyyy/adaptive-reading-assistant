@@ -22,7 +22,7 @@ export function createPilotClient({ request, onState }) {
   }
 
   function envelope() {
-    return { event_id: crypto.randomUUID(), occurred_at: new Date().toISOString(), versions: { contract: 't18.v1', app: 'T30:1.0.0-rc1' } };
+    return { event_id: crypto.randomUUID(), occurred_at: new Date().toISOString(), versions: { contract: 't18.v1', app: 'HexPrism:0.1.0-rc1' } };
   }
 
   function call(path, options = {}) {

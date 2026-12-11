@@ -1,4 +1,3 @@
-import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -23,6 +22,8 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(first["sha256"], second["sha256"])
             report = check_package.verify(path)
             self.assertTrue(report["passed"])
+            manifest = json.loads((ROOT / "config/research-manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["release_id"], manifest["release_id"])
             self.assertEqual(report["external_confirmation"], "pending")
             with zipfile.ZipFile(path) as archive:
                 for relative in ("pyproject.toml", "generation/pyproject.toml", "retrieval/pyproject.toml"):

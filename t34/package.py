@@ -1,17 +1,14 @@
-"""Create an internal T34 source ZIP from frozen T30 files, excluding session data."""
+"""Create an internal source ZIP from the release manifest, excluding session data."""
 import argparse
-from datetime import datetime
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
-import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_COMMIT = "aad17152bd9d10924e9fa4fdfee23c7bc5d07870"
-APP_TAG = "t30-research-rc.1"
-PACKAGE_TAG = "t34-repro-v0.1-rc.1"
+LEGACY_APP_COMMIT = "aad17152bd9d10924e9fa4fdfee23c7bc5d07870"
+PACKAGE_SCHEMA = "hexprism.package.v1"
 PREFIX = "adaptive-reading-assistant-t34/"
 
 
@@ -71,11 +68,8 @@ def collect(root):
         if expected and digest(normalized) != expected:
             raise ValueError("Frozen app input changed: " + name)
         contents[name] = content
-    metadata = {"schema": "t34.package.v1", "package_tag": PACKAGE_TAG, "application_commit": APP_COMMIT,
-                "application_tag": APP_TAG, "research_release_id": manifest["release_id"],
-                "application_changed_from_T30": False, "sharing_scope": "internal_course_team_only",
-                "created_on": "2026-12-04", "reviewer_assigned": "Hiếu", "external_confirmation": "pending",
-                "source_research_handoff": "candidate_pending_T24_T28_and_team_rehearsal",
+    metadata = {"schema": PACKAGE_SCHEMA, "research_release_id": manifest["release_id"],
+                "sharing_scope": "internal_course_team_only", "external_confirmation": "pending",
                 "excluded": ["real API keys", "databases", "participant/session logs", "browser storage", "Drive rosters", "historical evidence with identifiers"],
                 "files": {name: digest(content) for name, content in contents.items()}}
     contents["T34-PACKAGE.json"] = (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode()
@@ -93,12 +87,12 @@ def build(root, output):
     checksum = digest(output.read_bytes())
     output.with_suffix(output.suffix + ".sha256").write_text(checksum + "  " + output.name + "\n", encoding="utf-8")
     return {"path": str(output), "sha256": checksum, "file_count": len(contents), "size_bytes": output.stat().st_size,
-            "application_commit": APP_COMMIT, "release_id": metadata["research_release_id"]}
+            "release_id": metadata["research_release_id"]}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "deliverables/T34-aad1715-internal.zip")
+    parser.add_argument("--out", type=Path, default=ROOT / "output/HexPrism-internal.zip")
     args = parser.parse_args()
     print(json.dumps(build(ROOT, args.out.resolve()), ensure_ascii=False, indent=2))
 

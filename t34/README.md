@@ -1,5 +1,7 @@
 # T34 Cài và chạy lại Trạm đọc
 
+Hướng dẫn này áp dụng cho ZIP T34 gốc hoặc checkout tag `t34-repro-v0.1-rc.1`. Để cài và chạy HexPrism trên nhánh hiện tại, xem [README ở gốc repo](../README.md).
+
 Bộ bàn giao này dành cho Hiếu tự cài trên máy khác. Mã ứng dụng, prompt, model, policy, PDF và index giữ nguyên T30 `aad17152bd9d10924e9fa4fdfee23c7bc5d07870`, tag `t30-research-rc.1`, release ID `84da29fe2f77878ebe46ee52b33458ce477c79ac5416c7c4f551eb2cefb8b983`. T34 bổ sung công cụ đóng gói/cài đặt, lock dependency và hướng dẫn; không thay đổi phiên bản ứng dụng dùng đo.
 
 T30 vẫn là bản ứng viên chờ T24/T28 và phiên đối chiếu nhóm. Gói này phục vụ chạy lại nội bộ; xác nhận Hiếu cài được không tự thay thế nghiệm thu nghiên cứu T30.

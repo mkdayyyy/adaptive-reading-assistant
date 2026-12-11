@@ -1,33 +1,38 @@
-# Trạm đọc và bộ cài T34
+# HexPrism
 
-Để clone/giải nén và chạy trên máy khác, dùng [README T34](t34/README.md), [checklist dành cho Hiếu](t34/CHECKLIST.md) và [bảng tài nguyên](t34/RESOURCE-INVENTORY.md). T34 giữ nguyên mã ứng dụng T30 `aad1715`, thêm lock Python và công cụ cài/chạy/reset ở `t34/`.
+Trợ lý đọc hiểu PDF của Nhóm 4. Bạn có thể hỏi theo đoạn nguồn, mở trích dẫn trong PDF và làm quiz theo tài liệu đang đọc.
+
+## Cài và chạy
+
+Cần Python **3.10 trở lên** và Node.js **24.x** có npm. Dùng cùng một lệnh Python cho cả bước cài và chạy.
 
 ```powershell
 python t34/manage.py install
-python t34/manage.py run --mode mock --run-id hieu-mock-01 --port 3034
+python t34/manage.py run --mode mock --run-id hexprism-mock-01 --port 3034
 ```
 
-Mở http://127.0.0.1:3034. Muốn gọi Gemini thật, đặt key riêng trong `.env` rồi dùng `--mode rag --run-id hieu-rag-01`. ZIP nội bộ nằm trong `deliverables/`; gói không chứa key hay DB/log phiên cũ. Bước xác nhận trên máy khác của Hiếu còn chờ thực hiện.
-
-## Bản ứng dụng T30
-
-Bản hiện tại tích hợp T25 và bộ hồi quy T26, sửa lỗi mất trang khi reload nhanh và hai lỗi API biên. Code, model, prompt, policy, PDF và index được khóa bằng manifest. Đây là bản ứng viên: còn thiếu tệp T24/T28 và xác nhận phiên đối chiếu cùng nhóm để mở T32/T35.
-
-Xem [hướng dẫn T30](docs/T30.md), [checklist](docs/t30/CHECKLIST.md) và [nền T25](docs/T25.md).
+Mở <http://127.0.0.1:3034>. Chế độ mock dùng câu trả lời mẫu. Muốn dùng Gemini, điền key riêng trong `.env` được tạo khi cài rồi chạy:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements-dev.txt
-npm ci
-Copy-Item .env.example .env
-# Đặt GEMINI_API_KEY trong .env, không ghi key vào file mẫu.
-.venv\Scripts\python scripts/install-research-runtime.py
-.venv\Scripts\python scripts/research-release.py check
-.venv\Scripts\python scripts/research-release.py launch --dataset rehearsal --run-id rehearsal-01 --port 3030
+python t34/manage.py run --mode rag --run-id hexprism-rag-01 --port 3034
 ```
 
-Mở http://127.0.0.1:3030. Gói runtime dùng index đã khóa; không cần gọi embeddings lại. Kiểm tra Python/Node/dependency theo manifest nếu lệnh check báo khác phiên bản.
+Bộ cài tạo môi trường Python, cài dependency từ `requirements-dev.txt`, chạy `npm ci` và nạp 17 tệp dữ liệu/index từ gói runtime T30. Lệnh `python t34/manage.py check` kiểm tra các tệp của bản phát hành. Mỗi lượt chạy thử lưu dữ liệu riêng dưới `data/rehearsal/<run-id>/` và ghi mã bản phát hành theo môi trường thực tế. Khi đổi mode hoặc môi trường, dùng run ID mới.
 
-`npm run check` kiểm tra contract, PDF, cú pháp, backend và frontend unit. `npx playwright test` chạy hồi quy với mock có ghi nhãn; `npx playwright test -c playwright.live.config.mjs` chạy Gemini thật và dùng quota API.
+## Kiểm thử và đóng gói
 
-Dữ liệu chạy thử nằm ở `data/rehearsal/{run_id}/`, tách khỏi `data/research/{run_id}/`. Mỗi log phiên có dataset, run ID và release ID. Lệnh `research-release.py check --ready` kiểm tra thêm bàn giao T24/T28, lỗi pilot và phiên chạy cùng Quân/nhóm; launcher nghiên cứu chỉ mở khi các điều kiện này đạt.
+```powershell
+npm run check
+npx playwright test
+.venv\Scripts\python -m unittest discover -s t34/tests -p "test_*.py"
+python t34/package.py
+python t34/check_package.py output/HexPrism-internal.zip
+```
+
+ZIP chỉ dùng nội bộ nhóm. Bộ test trình duyệt mặc định chạy mock. Lệnh `npx playwright test -c playwright.live.config.mjs` gọi Gemini thật và sử dụng quota API.
+
+## Bản nghiên cứu
+
+Bản T30 và bộ bàn giao T34 gốc có hướng dẫn riêng tại [T30](docs/T30.md) và [T34](t34/README.md). Dùng tag `t34-repro-v0.1-rc.1` hoặc ZIP `deliverables/T34-aad1715-internal.zip` để cài lại bản từng dùng đối chiếu.
+
+`scripts/research-release.py check` kiểm tra đúng phiên bản môi trường đã khóa. Lệnh `check --ready` và launcher nghiên cứu còn kiểm tra đầu vào T24/T28, xác nhận của nhóm và báo cáo thuộc đúng bản phát hành.

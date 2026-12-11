@@ -1,4 +1,4 @@
-"""Install/check/run the unchanged T30 app, or archive one rehearsal run."""
+"""Install, check or run the packaged app, or archive one rehearsal run."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -11,7 +11,6 @@ import sys
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-FROZEN = ROOT / "config/research-manifest.json"
 
 
 def python():
@@ -23,17 +22,26 @@ def node_version():
 
 
 def check_versions():
-    expected = json.loads(FROZEN.read_text(encoding="utf-8"))["environment"]
-    actual = ".".join(map(str, sys.version_info[:3]))
-    if actual != expected["python"]:
-        raise ValueError(f"Python {expected['python']} required for this snapshot; found {actual}")
-    if node_version() != expected["node"]:
-        raise ValueError(f"Node {expected['node']} required for this snapshot; found {node_version()}")
+    if sys.version_info < (3, 10):
+        raise ValueError(f"Python 3.10 or newer is required, found {sys.version.split()[0]}")
+    node = node_version()
+    if not node.startswith("v24."):
+        raise ValueError(f"Node.js 24.x is required, found {node}")
 
 
 def run(command, *, env=None):
     print("Running:", " ".join(map(str, command)), flush=True)
     subprocess.run(list(map(str, command)), cwd=ROOT, env=env, check=True)
+
+
+def check_release():
+    result = subprocess.run(
+        [python(), "scripts/research-release.py", "check", "--compatible"],
+        cwd=ROOT, stdout=subprocess.PIPE, text=True, encoding="utf-8",
+    )
+    print(result.stdout.strip(), flush=True)
+    result.check_returncode()
+    return json.loads(result.stdout)["release_id"]
 
 
 def run_directory(run_id):
@@ -80,9 +88,7 @@ def main():
     if args.action == "install":
         if not python().exists():
             run([sys.executable, "-m", "venv", ROOT / ".venv"])
-        run([python(), "-m", "pip", "install", "-r", "t34/bootstrap.lock.txt"])
-        run([python(), "-m", "pip", "install", "-r", "t34/requirements.lock.txt"])
-        run([python(), "-m", "pip", "install", "--no-deps", "--no-build-isolation", "-e", "./retrieval", "-e", "./generation", "-e", "."])
+        run([python(), "-m", "pip", "install", "-r", "requirements-dev.txt"])
         run([python(), "-m", "pip", "check"])
         npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
         if not npm:
@@ -93,8 +99,8 @@ def main():
             with (ROOT / ".env").open("x", encoding="utf-8", newline="\n") as target:
                 target.write((ROOT / ".env.example").read_text(encoding="utf-8"))
     if args.action in ("install", "check"):
-        run([python(), "scripts/research-release.py", "check"])
-        print("T34 installation matches the frozen T30 app. Team handoff and the other-machine confirmation remain separate checks.")
+        check_release()
+        print("Installation matches the release manifest.")
         return 0
     if not python().is_file():
         raise ValueError("Run 'python t34/manage.py install' first")
@@ -103,10 +109,9 @@ def main():
     target = run_directory(args.run_id)
     if args.mode == "rag":
         run([python(), "scripts/research-release.py", "launch", "--dataset", "rehearsal", "--run-id", args.run_id,
-             "--port", args.port, "--env-file", args.env_file])
+             "--port", args.port, "--env-file", args.env_file, "--compatible"])
     else:
-        run([python(), "scripts/research-release.py", "check"])
-        release = json.loads(FROZEN.read_text(encoding="utf-8"))["release_id"]
+        release = check_release()
         context = {"dataset": "rehearsal", "run_id": args.run_id, "release_id": release, "api_mode": "mock", "model": "mock"}
         context_file = target / "run-context.json"
         if context_file.is_file() and json.loads(context_file.read_text(encoding="utf-8")) != context:

@@ -52,7 +52,7 @@ class PilotService:
         prompt_files = sorted((root / "generation/rag_generation/prompts").glob("*.txt"))
         prompt_hash = hashlib.sha256(b"".join(path.read_bytes() for path in prompt_files)).hexdigest()
         model = getattr(getattr(app.state.pipeline, "config", None), "model", "adapter-unspecified") if mode == "rag" else "mock"
-        self.versions = {"app": "T30:1.0.0-rc1", "contract": "t18.v1",
+        self.versions = {"app": "HexPrism:0.1.0-rc1", "contract": "t18.v1",
                          "pipeline": hashlib.sha256((root / "backend/pipeline.py").read_bytes()).hexdigest(),
                          "model": "configured:" + model, "prompt": prompt_hash}
 
@@ -202,7 +202,7 @@ class PilotService:
             async with httpx.AsyncClient(transport=transport, base_url="http://pilot-internal") as client:
                 response = await asyncio.wait_for(client.post(path, json=payload), self.timeout)
             status, result = response.status_code, response.json()
-        except TimeoutError:
+        except asyncio.TimeoutError:
             status, result = 504, {"error": {"code": "OPERATION_TIMEOUT", "message": "Lượt xử lý vượt thời gian chờ. Mã thao tác được giữ để kiểm tra kết quả."}}
         except Exception:
             status, result = 502, {"error": {"code": "OPERATION_FAILED", "message": "Chưa nhận được kết quả hợp lệ từ dịch vụ."}}

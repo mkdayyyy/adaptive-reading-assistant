@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from package import APP_COMMIT, PREFIX, scan
+from package import LEGACY_APP_COMMIT, PACKAGE_SCHEMA, PREFIX, scan
 
 
 def verify(path):
@@ -15,8 +15,14 @@ def verify(path):
             raise ValueError("Duplicate entries or wrong archive root")
         metadata = json.loads(archive.read(PREFIX + "T34-PACKAGE.json"))
         expected = {PREFIX + name for name in metadata["files"]} | {PREFIX + "T34-PACKAGE.json"}
-        if set(names) != expected or metadata["application_commit"] != APP_COMMIT:
-            raise ValueError("Archive files or application revision differ from the package manifest")
+        if set(names) != expected:
+            raise ValueError("Archive files differ from the package manifest")
+        schema = metadata["schema"]
+        if schema == "t34.package.v1":
+            if metadata["application_commit"] != LEGACY_APP_COMMIT:
+                raise ValueError("Application revision differs from T34")
+        elif schema != PACKAGE_SCHEMA:
+            raise ValueError("Unsupported package schema: " + schema)
         for name in names:
             content = archive.read(name)
             relative = name.removeprefix(PREFIX)
@@ -25,16 +31,18 @@ def verify(path):
                 raise ValueError("Package checksum mismatch: " + relative)
         frozen = json.loads(archive.read(PREFIX + "config/research-manifest.json"))
         if frozen["release_id"] != metadata["research_release_id"]:
-            raise ValueError("T30 release identity does not match package metadata")
+            raise ValueError("Release identity does not match package metadata")
         for name, expected_hash in frozen["files"].items():
             content = archive.read(PREFIX + name)
             if not name.endswith(".pdf"):
                 content = content.replace(b"\r\n", b"\n")
             if hashlib.sha256(content).hexdigest() != expected_hash:
-                raise ValueError("Frozen T30 content changed: " + name)
-    return {"passed": True, "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest(), "file_count": len(names),
-            "application_commit": APP_COMMIT, "release_id": frozen["release_id"],
-            "external_confirmation": metadata["external_confirmation"]}
+                raise ValueError("Frozen release content changed: " + name)
+    report = {"passed": True, "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest(), "file_count": len(names),
+              "release_id": frozen["release_id"], "external_confirmation": metadata["external_confirmation"]}
+    if schema == "t34.package.v1":
+        report["application_commit"] = metadata["application_commit"]
+    return report
 
 
 def extract(path, destination):
