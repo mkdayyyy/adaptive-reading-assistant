@@ -301,7 +301,7 @@ function updateReaderControls() {
   $('pdf-canvas').setAttribute('aria-label', `Trang ${state.page} của tài liệu ${state.document?.title || 'PDF'}`);
 }
 
-function queueRender(scrollToFocusedSource = false) {
+function queueRender(scrollToFocusedSource = false, { opening = false } = {}) {
   if (!state.pdf) return Promise.resolve();
   const version = ++renderVersion;
   renderTask?.cancel();
@@ -355,6 +355,7 @@ function queueRender(scrollToFocusedSource = false) {
     } catch (error) {
       if (error.name !== 'RenderingCancelledException' && version === renderVersion) {
         $('pdf-loading').hidden = true;
+        if (opening) throw error;
         setStatus(`Không hiển thị được trang PDF: ${error.message}`, true, () => queueRender());
       }
     } finally {
@@ -656,7 +657,7 @@ function setLevel(level, { persist = true } = {}) {
   if (state.recommendation?.kind === 'propose' && state.recommendation.to === level) hideRecommendation();
 }
 
-async function initialize(preferredId = null, { keepAnswer = false } = {}) {
+async function initialize(preferredId = null, { keepAnswer = false, requirePreferred = false, onReady } = {}) {
   state.ready = false;
   quiz.reset();
   $('ask-button').disabled = true;
@@ -671,7 +672,7 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     if (!state.documents.length) throw new Error('Chưa có tài liệu sẵn sàng.');
     if (!pilot.ready) await pilot.init(state.documents[0].id);
     const targetId = preferredId || pilot.session.document_id;
-    const sourceDocument = state.documents.find((d) => d.id === targetId) || state.documents[0];
+    const sourceDocument = state.documents.find((d) => d.id === targetId) || (requirePreferred ? null : state.documents[0]);
     if (!sourceDocument) throw new Error('Chưa có tài liệu sẵn sàng.');
     const [metadata, history] = await Promise.all([
       api(`/documents/${encodeURIComponent(sourceDocument.id)}/sources`),
@@ -719,7 +720,7 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
     state.pdf = await pdfjs.getDocument({ url: `/api/v1/documents/${encodeURIComponent(sourceDocument.id)}/content`,
       disableRange: true, disableStream: true, standardFontDataUrl: '/vendor/pdfjs/standard_fonts/' }).promise;
     $('page-total').textContent = String(state.pdf.numPages);
-    await queueRender();
+    await queueRender(false, { opening: true });
     await pilot.progress(sourceDocument.id, state.page);
     state.ready = true;
     $('ask-button').disabled = false;
@@ -742,12 +743,13 @@ async function initialize(preferredId = null, { keepAnswer = false } = {}) {
       applySessionState({ session: pilot.session, adaptation: pilot.adaptation });
       setStatus('Đã khôi phục kết quả của lượt xử lý trước.');
     }
+    onReady?.();
   } catch (error) {
     $('connection-text').textContent = 'Chưa kết nối';
     $('connection').classList.add('error');
     $('pdf-loading').hidden = true;
     quiz.setStatus('Chưa mở được tài liệu nên chưa tải quiz.', true);
-    setStatus(error.message, true, () => initialize(preferredId));
+    setStatus(error.message, true, () => initialize(preferredId, { keepAnswer, requirePreferred, onReady }));
   }
 }
 
@@ -764,9 +766,16 @@ $('upload-form').addEventListener('submit', async (event) => {
   setStatus('Đang tải và lập chỉ mục PDF. Vui lòng chờ…');
   try {
     const response = await api('/documents/upload', { method: 'POST', body: form });
-    await initialize(response.document_id);
     $('upload-form').reset();
-    setStatus(response.duplicate ? 'Tài liệu này đã có trong thư viện.' : `Đã thêm ${file.name}. PDF sẵn sàng để hỏi đáp.`);
+    const openDocument = () => initialize(response.document_id, {
+      requirePreferred: true,
+      onReady: () => setStatus(response.duplicate ? 'Đã mở tài liệu có sẵn trong thư viện.' : `Đã thêm ${file.name}. PDF sẵn sàng để hỏi đáp.`),
+    });
+    if (response.status === 'processing') {
+      setStatus('Tài liệu đang được lập chỉ mục. Bấm Thử lại để mở sau khi xử lý xong.', false, openDocument);
+    } else {
+      await openDocument();
+    }
   } catch (error) {
     setStatus(error.message, true);
   } finally {
