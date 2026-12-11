@@ -26,7 +26,8 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(report["release_id"], manifest["release_id"])
             self.assertEqual(report["external_confirmation"], "pending")
             with zipfile.ZipFile(path) as archive:
-                for relative in ("pyproject.toml", "generation/pyproject.toml", "retrieval/pyproject.toml"):
+                for relative in ("pyproject.toml", "generation/pyproject.toml", "retrieval/pyproject.toml",
+                                 "docs/T27-ai-dev.md", "scripts/evaluate-ai-dev.py", "scripts/replay-t17-dev.py"):
                     self.assertIn(package.PREFIX + relative, archive.namelist())
                 self.assertFalse(any(name.endswith((".sqlite", ".jsonl", ".csv", "/.env")) for name in archive.namelist()))
 

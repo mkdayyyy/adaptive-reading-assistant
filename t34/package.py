@@ -49,7 +49,7 @@ def collect(root):
     names = set(manifest["files"])
     names.update(supplement["files"])
     names.update(("README.md", "config/research-manifest.json", "config/t30-handoff.json", "vendor/t30-runtime.zip",
-                  "docs/T30.md", "docs/t30/CHECKLIST.md"))
+                  "docs/T27-ai-dev.md", "docs/T30.md", "docs/t30/CHECKLIST.md"))
     handoff = json.loads((root / "config/t30-handoff.json").read_text(encoding="utf-8"))
     names.update(item["path"] for item in handoff["verification"].values() if item)
     names.update(p.relative_to(root).as_posix() for p in (root / "t34").rglob("*")

@@ -14,7 +14,7 @@ $runner = './scripts/evaluate-ai-dev.py'
 & $python -X utf8 $runner run --mode replay --dev-file '../t03-bao/data/dev.json' --replay-dir '../output/ban-giao-t17' --out './output/replay-moi'
 ```
 
-Mặc định chạy `DEV-01`, `DEV-14` và `DEV-18` ở cả ba mức. Chọn ca và mức bằng `--case DEV-01 --level M1`. Lặp lại mỗi tùy chọn để chọn thêm. Replay dùng phản hồi Gemini đã lưu ở T17 và pipeline T21, với sáu câu có log gồm DEV-01, DEV-08, DEV-14, DEV-16, DEV-18 và DEV-20. Chọn một thư mục output mới cho mỗi lần chạy.
+Mặc định chạy `DEV-01`, `DEV-14` và `DEV-18` ở cả ba mức. Chọn ca và mức bằng `--case DEV-01 --level M1`. Lặp lại mỗi tùy chọn để chọn thêm. Replay dùng embedding, thứ tự đoạn nguồn và phản hồi Gemini đã lưu ở T17 để gửi lại đúng prompt qua API hiện tại. Sáu câu có log gồm DEV-01, DEV-08, DEV-14, DEV-16, DEV-18 và DEV-20. Kết quả replay kiểm tra luồng sinh câu trả lời và API. Dùng chế độ live để đánh giá thứ hạng truy xuất hiện tại. Chọn một thư mục output mới cho mỗi lần chạy.
 
 ### Chạy live
 

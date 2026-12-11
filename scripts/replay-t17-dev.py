@@ -30,12 +30,13 @@ def read(path):
 
 def attempts(run, case):
     record = read(run / "cases" / f"{case}.json")
-    (audit,) = (run / "raw/queries" / record["query_id"] / "generation").iterdir()
+    query = run / "raw/queries" / record["query_id"]
+    (audit,) = (query / "generation").iterdir()
     exchanges = [
         (read(path.with_name(path.name.replace("-response", "-request")))["request_without_credentials"], read(path))
         for path in sorted(audit.glob("attempt-*-response.json"))
     ]
-    return record, exchanges
+    return record, exchanges, read(query / "retrieval.json")["hits"]
 
 
 def replay(out, capture, case_ids, levels):
@@ -62,21 +63,21 @@ def replay(out, capture, case_ids, levels):
     for case_id in case_ids:
         for level in levels:
             case = f"{case_id}-{level}"
-            before, exchanges = attempts(original, case)
+            before, exchanges, hits = attempts(original, case)
             expected = before
             if case == "DEV-01-M1":
-                expected, recovered = attempts(capture / "live-dev-v2-retry", case)
-                if before["request"] != expected["request"]:
-                    raise ValueError(f"Recorded retry request differs for {case}")
+                expected, recovered, recovered_hits = attempts(capture / "live-dev-v2-retry", case)
+                if before["request"] != expected["request"] or hits != recovered_hits:
+                    raise ValueError(f"Recorded retry inputs differ for {case}")
                 exchanges.extend(recovered)
             statuses = []
 
             def send(request, **_):
                 if len(statuses) >= len(exchanges):
-                    raise ValueError(f"Unexpected extra request for {case}")
+                    raise AssertionError(f"Unexpected extra request for {case}")
                 expected_request, recorded = exchanges[len(statuses)]
                 if json.loads(request.data) != expected_request:
-                    raise ValueError(f"Generation request changed for {case}")
+                    raise AssertionError(f"Generation request changed for {case}")
                 status = recorded["http_status"]
                 statuses.append(status)
                 data = BytesIO(recorded["raw_response_text"].encode("utf-8"))
@@ -86,8 +87,14 @@ def replay(out, capture, case_ids, levels):
                 return data
 
             clock = SimpleNamespace(monotonic=lambda: 0.0, sleep=lambda _: None, perf_counter=lambda: 0.0)
-            with TestClient(app) as client, patch("rag_generation.client.urlopen", side_effect=send), patch(
-                "rag_generation.client.time", clock
+            index = pipeline.indexes[before["request"]["document_id"]]
+            # A recorded Gemini response is valid only for the original prompt,
+            # including source order. Keep ranking changes out of historical replay.
+            with (
+                TestClient(app) as client,
+                patch.object(index, "search_vector", return_value=hits),
+                patch("rag_generation.client.urlopen", side_effect=send),
+                patch("rag_generation.client.time", clock),
             ):
                 started = perf_counter()
                 response = client.post("/api/v1/questions", json=before["request"])
@@ -108,7 +115,7 @@ def replay(out, capture, case_ids, levels):
             results.append(record)
             print(case, response.status_code, statuses, matches, flush=True)
 
-    write_json(out / "summary.json", {"mode": "t17_http_replay", "config": effective_config,
+    write_json(out / "summary.json", {"mode": "t17_http_replay", "retrieval_source": "recorded_t17_hits", "config": effective_config,
                "embedding_cache_hits": embedder.cache_hits, "results": results})
     return 0 if embedder.cache_hits == len(results) and all(row["matches_t17_success"] for row in results) else 1
 

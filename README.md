@@ -31,6 +31,8 @@ python t34/check_package.py output/HexPrism-internal.zip
 
 ZIP chỉ dùng nội bộ nhóm. Bộ test trình duyệt mặc định chạy mock. Lệnh `npx playwright test -c playwright.live.config.mjs` gọi Gemini thật và sử dụng quota API.
 
+Công cụ T27 đánh giá câu trả lời M1/M2/M3 theo bộ câu hỏi dev T02. Đường dẫn đến bộ dữ liệu và log T17 dùng cho replay được truyền riêng khi chạy. Xem [hướng dẫn T27](docs/T27-ai-dev.md).
+
 ## Bản nghiên cứu
 
 Bản T30 và bộ bàn giao T34 gốc có hướng dẫn riêng tại [T30](docs/T30.md) và [T34](t34/README.md). Dùng tag `t34-repro-v0.1-rc.1` hoặc ZIP `deliverables/T34-aad1715-internal.zip` để cài lại bản từng dùng đối chiếu.

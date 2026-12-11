@@ -91,17 +91,19 @@
     "scripts/build-t18-contracts.py": "c5c54562ced1ac35ff4ca4a4f17bc367bb08119c07c00d5ee2507104a81f7c01",
     "scripts/check-syntax.mjs": "2b73089b05517b33800f5f05a443abf6cbb690519e7b2043332774c7b0e9a952",
     "scripts/e2e-server.py": "979c7af779e1225a7bf4ae69f0a6af687a29f3bf1a66a9bfa365f12bd190b70f",
+    "scripts/evaluate-ai-dev.py": "b4131a2d88bf5c3614216f09ad9c94d8c585c63d9b67c65500910eb991d25474",
     "scripts/generate-openapi.mjs": "bb93dda89bb5cdcaaeadc3045e79cb50560d75b14536c956ea6855bd2d5bcbdd",
     "scripts/install-research-runtime.py": "8dfba8f8a2e48231aa251578c08f3fcb3b15af209932c91e363f3237eea14641",
     "scripts/package-t16.py": "f751f55ed92cf3546e55d3ecbbb4b0c5d0cd7dbf676749b4e66ab8581f788ce6",
     "scripts/prepare-pilot.py": "18f93974ddd6f1346ea89f5462838c5fdd27642b8768ba899067ddb6cf3be7a6",
     "scripts/python.mjs": "c80dd36c66f592be6ff4dcc8d5e97949144deb31ce04960ffa21e4542991eaae",
+    "scripts/replay-t17-dev.py": "4f3383cf6a76827399200d7c75a6dbac5c94d63ada84c4d8e35a6e00f2840805",
     "scripts/research-release.py": "8a99ac93335e3e129bf7180b4f6a539418d3bb473fc6dc9eba6f159d392afb32",
     "scripts/review-session-logs.py": "156e9723ab94195f66c936645577239390fd57e47cd237e85a56b1d9311b6207",
     "scripts/verify-fixture.mjs": "7555aa7faf3205467395c2f3b702a3a353e85a029f4d941b461fd250a93b674b",
     "scripts/verify-pipeline-live.py": "05f7bd2311210dd74132ac946176819b6bd27e459279bace018a89289b682350",
     "scripts/verify-reader-live.mjs": "a43bcc0cc6523462a80dfd3e65ca8b7a4526de1e48197cf6695291a763e852d8",
-    "scripts/verify-t17-live.py": "77cd73e2e4648bdbeac9cc301588aa0998d82139550b64f8dde24ce32f21eabf",
+    "scripts/verify-t17-live.py": "eb87519973844b74283989aa531837edb7bc6f8005a2ca6032cfc770e75f4739",
     "scripts/verify-t18-integration.py": "e69eca024425bb7db8cc20e69c4e1abff5311021714019e3e7930c55491f5c9a",
     "scripts/verify-t18.py": "c10289c8d027b20be8c20fa58b9546051bb03977cbdd398e3f67cde625aea45d",
     "scripts/verify-t19-live.py": "be8c1432fc8a7a250c934b0d60641a6b1a9cf305df9f69106d99ce17f3dfe620",
@@ -172,5 +174,5 @@
       "anyio": "4.15.1"
     }
   },
-  "release_id": "0dfd131d5dca25f91546b1bc71846c5ea5bc3063123868cda38f21ca3990b980"
+  "release_id": "a12aad9d74fbc360972e5a43b05eb7b4ea561af82ce6e945ac039c5f97b3901b"
 }
