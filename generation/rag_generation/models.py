@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validat
 
 
 Level = Literal["M1", "M2", "M3"]
+AnswerStatus = Literal["answered", "insufficient_evidence", "needs_clarification"]
 LIST_OR_HEADING = re.compile(r"(?m)^\s*(?:[-*#]|\d+[.)])\s")
 EXAMPLE_START = re.compile(r"^(?:ví dụ|chẳng hạn)\b", re.IGNORECASE)
 EXAMPLE_LABEL = re.compile(r"^Ví dụ (?:giả định|trong tài liệu):\s+\w", re.IGNORECASE)
@@ -91,7 +92,7 @@ class ModelCitation(StrictModel):
 
 
 class ModelAnswer(StrictModel):
-    status: Literal["answered", "insufficient_evidence"]
+    status: AnswerStatus
     answer: str = Field(min_length=1, max_length=8000)
     citations: list[ModelCitation] = Field(max_length=30)
 
@@ -104,9 +105,9 @@ class ModelAnswer(StrictModel):
 
     @model_validator(mode="after")
     def status_and_format(self, info: ValidationInfo):
-        if self.status == "insufficient_evidence":
+        if self.status != "answered":
             if self.citations:
-                raise ValueError("insufficient_evidence requires empty citations")
+                raise ValueError(f"{self.status} requires empty citations")
             return self
         if not self.citations:
             raise ValueError("answered requires citations")
@@ -158,7 +159,7 @@ class GenerationResult(StrictModel):
     generation_id: str
     document_id: str | None
     level: Level = "M1"
-    status: Literal["answered", "insufficient_evidence"]
+    status: AnswerStatus
     answer: str
     citations: list[Citation]
     repair_count: int = Field(ge=0, le=1)

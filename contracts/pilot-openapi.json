@@ -1913,6 +1913,7 @@
             "enum": [
               "answered",
               "insufficient_evidence",
+              "needs_clarification",
               "failed"
             ],
             "title": "Status"

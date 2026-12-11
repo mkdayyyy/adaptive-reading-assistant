@@ -41,8 +41,6 @@ def load_cases(dataset_bytes, case_ids, pipeline):
                           all(" ".join(quote.split()) in " ".join(s["text"].split()) for quote in ref["quotes"]))
             request.update(source_id=source["id"], selected_text=source["text"])
         expected = row["expected_status"]
-        if expected == "needs_clarification":
-            expected = "insufficient_evidence"
         cases.append({"case_id": case_id, "request": request, "expected_status": expected,
                       "reference": {key: row[key] for key in (
                           "required_points", "reference_answer", "reference_sources", "related_sources",

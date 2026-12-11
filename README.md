@@ -2,6 +2,8 @@
 
 Trợ lý đọc hiểu PDF của Nhóm 4. Bạn có thể hỏi theo đoạn nguồn, mở trích dẫn trong PDF và làm quiz theo tài liệu đang đọc.
 
+Thư viện nhận tối đa 5 PDF, 100 trang cộng dồn và 5 MB mỗi tệp. Câu hỏi nối tiếp trong chế độ RAG dùng lượt trước cùng phiên và phạm vi nguồn. Nếu chưa rõ câu hỏi, HexPrism sẽ hỏi lại ở khung trả lời.
+
 ## Cài và chạy
 
 Cần Python **3.10 trở lên** và Node.js **24.x** có npm. Dùng cùng một lệnh Python cho cả bước cài và chạy.

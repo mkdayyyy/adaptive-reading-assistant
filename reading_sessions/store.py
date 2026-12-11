@@ -234,7 +234,14 @@ class SessionStore:
             if event_type == "query.completed":
                 request, response = payload["request"], payload["response"]
                 validate_upstream("t16", "QuestionRequest", request)
-                validate_upstream("t16", "QuestionResponse", response)
+                if response.get("status") == "needs_clarification":
+                    from backend.contracts import ContractError, validate
+                    try:
+                        validate("QuestionResponse", response)
+                    except ContractError as exc:
+                        raise SessionError(422, "UPSTREAM_CONTRACT_INVALID", "Invalid clarification response.") from exc
+                else:
+                    validate_upstream("t16", "QuestionResponse", response)
                 if response["mode"] == "rag" and any(not envelope["versions"][key] for key in ("pipeline", "model", "prompt")):
                     raise SessionError(422, "GENERATION_VERSION_REQUIRED", "RAG events require pipeline, model and prompt versions.")
                 if (request["question"] != response["question"] or request.get("document_id") != response["document_id"]

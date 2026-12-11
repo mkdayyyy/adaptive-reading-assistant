@@ -160,3 +160,24 @@ test('T25 lost operation response resumes after reload with one saved question a
   expect(log.filter((row) => row.event_type === 'query.completed' && row.record_type === 'event')).toHaveLength(1);
   expect(log.some((row) => row.record_type === 'operation_request' && ['replayed', 'pending'].includes(row.outcome))).toBe(true);
 });
+
+test('a clarification prompts a reply without displaying citations or adaptation feedback', async ({ page }) => {
+  await start(page);
+  await ask(page, 'M1');
+  await expect(page.getByTestId('citation-button').first()).toBeVisible();
+  await page.route('**/api/v1/pilot/**/operations**', async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    if (body.kind === 'question' && body.status === 'completed' && body.http_status === 201) {
+      body.result = { ...body.result, status: 'needs_clarification', citations: [],
+        answer: 'Bạn muốn hỏi về đoạn nào?' };
+      return route.fulfill({ response, json: body });
+    }
+    return route.fulfill({ response });
+  });
+  await ask(page, 'M1', 'Bạn giải thích phần đó giúp mình?');
+  await expect(page.getByTestId('answer')).toHaveText('Bạn muốn hỏi về đoạn nào?');
+  await expect(page.locator('#citations')).toContainText('Cần làm rõ câu hỏi.');
+  await expect(page.getByTestId('citation-button')).toHaveCount(0);
+  await expect(page.locator('#feedback-area')).toBeHidden();
+});

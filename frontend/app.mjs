@@ -485,13 +485,14 @@ function hideRecommendation() {
 function showAnswer(answer) {
   state.answer = answer;
   hideRecommendation();
-  const insufficient = answer.status === 'insufficient_evidence';
+  const clarification = answer.status === 'needs_clarification';
+  const ungrounded = answer.status !== 'answered';
   $('answer-empty').hidden = true;
   $('answer-card').hidden = false;
   refreshAnswerLevel();
   $('answer-question').textContent = answer.question;
   $('answer-text').textContent = answer.answer;
-  $('answer-text').classList.toggle('insufficient', insufficient);
+  $('answer-text').classList.toggle('insufficient', ungrounded);
   $('feedback-status').textContent = '';
   $('feedback-status').classList.remove('note');
   $('feedback-area').hidden = answer.status !== 'answered';
@@ -502,10 +503,12 @@ function showAnswer(answer) {
   }
   const container = $('citations');
   container.replaceChildren();
-  if (insufficient) {
+  if (ungrounded) {
     // No fabricated citations: say plainly there is not enough evidence and
     // clear any lingering highlight from a previous answer.
-    container.append(makeElement('p', 'citations-empty', 'Chưa đủ căn cứ trong tài liệu để dẫn nguồn cho câu hỏi này.'));
+    container.append(makeElement('p', 'citations-empty', clarification
+      ? 'Cần làm rõ câu hỏi. Bạn có thể trả lời ở ô đặt câu hỏi.'
+      : 'Chưa đủ căn cứ trong tài liệu để dẫn nguồn cho câu hỏi này.'));
     state.focusSource = null;
     drawOverlays();
     return;

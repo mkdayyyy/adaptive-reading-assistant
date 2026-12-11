@@ -2383,7 +2383,8 @@
             "type": "string",
             "enum": [
               "answered",
-              "insufficient_evidence"
+              "insufficient_evidence",
+              "needs_clarification"
             ]
           },
           "answer": {
@@ -2424,7 +2425,10 @@
             "if": {
               "properties": {
                 "status": {
-                  "const": "insufficient_evidence"
+                  "enum": [
+                    "insufficient_evidence",
+                    "needs_clarification"
+                  ]
                 }
               },
               "required": [
@@ -4260,6 +4264,7 @@
             "enum": [
               "answered",
               "insufficient_evidence",
+              "needs_clarification",
               "failed"
             ],
             "title": "Status"

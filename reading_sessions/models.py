@@ -228,7 +228,7 @@ class SavedQuery(StrictModel):
     query_id: str
     session_id: str
     event_id: str
-    status: Literal["answered", "insufficient_evidence", "failed"]
+    status: Literal["answered", "insufficient_evidence", "needs_clarification", "failed"]
     requested_level: Level
     answer_level: Level | None
     request: dict

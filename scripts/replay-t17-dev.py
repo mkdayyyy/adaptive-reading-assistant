@@ -28,6 +28,13 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def replay_input(request):
+    # Prompt instructions and output schema belong to the archived provider run.
+    # Still compare the complete captured question, sources, repair and settings.
+    config = {key: value for key, value in request["generationConfig"].items() if key != "responseJsonSchema"}
+    return {**{key: value for key, value in request.items() if key != "systemInstruction"}, "generationConfig": config}
+
+
 def attempts(run, case):
     record = read(run / "cases" / f"{case}.json")
     query = run / "raw/queries" / record["query_id"]
@@ -76,7 +83,7 @@ def replay(out, capture, case_ids, levels):
                 if len(statuses) >= len(exchanges):
                     raise AssertionError(f"Unexpected extra request for {case}")
                 expected_request, recorded = exchanges[len(statuses)]
-                if json.loads(request.data) != expected_request:
+                if replay_input(json.loads(request.data)) != replay_input(expected_request):
                     raise AssertionError(f"Generation request changed for {case}")
                 status = recorded["http_status"]
                 statuses.append(status)
@@ -115,7 +122,8 @@ def replay(out, capture, case_ids, levels):
             results.append(record)
             print(case, response.status_code, statuses, matches, flush=True)
 
-    write_json(out / "summary.json", {"mode": "t17_http_replay", "retrieval_source": "recorded_t17_hits", "config": effective_config,
+    write_json(out / "summary.json", {"mode": "t17_http_replay", "retrieval_source": "recorded_t17_hits",
+               "provider_contract": "recorded_t17_prompt_and_schema", "config": effective_config,
                "embedding_cache_hits": embedder.cache_hits, "results": results})
     return 0 if embedder.cache_hits == len(results) and all(row["matches_t17_success"] for row in results) else 1
 

@@ -75,7 +75,7 @@ class PilotService:
         prompt_files = sorted((root / "generation/rag_generation/prompts").glob("*.txt"))
         prompt_hash = hashlib.sha256(b"".join(path.read_bytes() for path in prompt_files)).hexdigest()
         model = getattr(getattr(app.state.pipeline, "config", None), "model", "adapter-unspecified") if mode == "rag" else "mock"
-        self.versions = {"app": "HexPrism:0.1.0-rc1", "contract": "t18.v1",
+        self.versions = {"app": "HexPrism:0.1.0-rc2", "contract": "t18.v1",
                          "pipeline": hashlib.sha256((root / "backend/pipeline.py").read_bytes()).hexdigest(),
                          "model": "configured:" + model, "prompt": prompt_hash}
 

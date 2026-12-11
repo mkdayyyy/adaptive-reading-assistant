@@ -253,6 +253,22 @@ class PilotRagTests(unittest.TestCase):
         self.assertEqual(self.operation(payload={"question": followup, "scope": "collection"})["http_status"], 201)
         self.assertNotIn("previous_turn", self.transport.inputs[-1])
 
+    def test_clarification_is_saved_without_citations_and_the_next_reply_uses_it(self):
+        for mode, expected in (("answered", "answered"), ("clarify", "needs_clarification"),
+                               ("insufficient", "insufficient_evidence")):
+            self.transport.mode = mode
+            response = self.operation(payload={"question": "Bạn giải thích phần đó giúp mình?"})
+            self.assertEqual((response["http_status"], response["result"]["status"]), (201, expected))
+            self.assertEqual(bool(response["result"]["citations"]), expected == "answered")
+            self.assertEqual(response["session"]["queries"][-1]["status"], expected)
+        self.assertEqual(self.transport.inputs[-1]["previous_turn"]["status"], "needs_clarification")
+        self.transport.mode = "clarify_with_citation"
+        response = self.operation(payload={"question": "Mình đang nói đến mục nào?"})
+        self.assertEqual((response["http_status"], response["result"]["error"]["code"]), (502, "INVALID_MODEL_OUTPUT"))
+        logs = self.client.get(f"{BASE}/pilot/sessions/{self.sid}/logs?format=jsonl", headers=self.headers)
+        self.assertEqual(logs.status_code, 200)
+        self.assertIn("needs_clarification", logs.text)
+
     def test_t04_t09_t17_levels_sources_selection_collection_and_insufficient(self):
         for level in ("M1", "M2", "M3"):
             self.event("level.changed", {"level": level})

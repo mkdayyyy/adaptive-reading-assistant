@@ -52,6 +52,10 @@ class OfflineClient:
                   "citations": [{"source_id": source["source_id"], "quote": source["text"]}]}
         if self.mode == "insufficient":
             answer = {"status": "insufficient_evidence", "answer": "Chưa đủ nguồn. Hãy bổ sung tài liệu phù hợp.", "citations": []}
+        elif self.mode == "clarify":
+            answer = {"status": "needs_clarification", "answer": "Bạn muốn hỏi về giai đoạn nào?", "citations": []}
+        elif self.mode == "clarify_with_citation":
+            answer.update(status="needs_clarification", answer="Bạn muốn hỏi về giai đoạn nào?")
         elif self.mode == "bad_quote":
             answer["citations"][0]["quote"] = "A fabricated quote which is not in the PDF."
         elif self.mode == "bad_id":

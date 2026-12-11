@@ -87,7 +87,7 @@ def capture_record(out, case, level, versions, mode):
         check = None
     technical_error = capture["http_status"] != 201 or bool(api_error) or check == "api_contract_invalid"
     expected = case["expected_status"]
-    if expected == "needs_clarification":
+    if mode == "replay" and expected == "needs_clarification":
         expected = "insufficient_evidence"
     answer, citations = body.get("answer"), body.get("citations")
     return {
